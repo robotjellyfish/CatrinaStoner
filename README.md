@@ -3,7 +3,7 @@
 ![jellybanner](https://robotjellyfish.github.io/CatrinaStoner/jellybanner.png)
 ![contamimagination](https://robotjellyfish.github.io/CatrinaStoner/contamimagination.jpg)
 CATRINA STONER
-###### •ᴀʀᴛɪsᴛ•ᴘʜᴏᴛᴏɢʀᴀᴘʜᴇʀ•ʀᴇsᴇᴀʀᴄʜᴇʀ•ᴀʀᴄʜɪᴠɪsᴛ•
+###### ᴀʀᴛɪsᴛ•ᴘʜᴏᴛᴏɢʀᴀᴘʜᴇʀ•ʀᴇsᴇᴀʀᴄʜᴇʀ•ᴀʀᴄʜɪᴠɪsᴛ
 
 
 </div>
