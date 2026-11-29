@@ -11,5 +11,5 @@ contam༏ᴍⴷɢⵂɴⴷᴛɪ࿂ɴ
 
 ----
 ----
-Copyright © 2026 Catrina Stoner.
+!Copyright © 2026 Catrina Stoner.
 Some rights reserved. Licensed under the CC BY-NC-ND 4.0 International License.
