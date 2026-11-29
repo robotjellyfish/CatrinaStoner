@@ -1,4 +1,4 @@
-> [!WARNING]
+> [!CONTAMIMAGINATION WARNING]
 > CONTAMIMAGINATION
 
 <div align="center">
