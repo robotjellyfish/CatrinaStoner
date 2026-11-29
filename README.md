@@ -1,10 +1,9 @@
-![jellybanner](https://robotjellyfish.github.io/CatrinaStoner/jellybanner.png)
-![contamimagination](https://robotjellyfish.github.io/CatrinaStoner/contamimagination.jpg)
-
 <div align="center">
 
-# CATRINA STONER
+![jellybanner](https://robotjellyfish.github.io/CatrinaStoner/jellybanner.png)
 ###### ᴀʀᴛɪsᴛ ᴘʜᴏᴛᴏɢʀᴀᴘʜᴇʀ ʀᴇsᴇᴀʀᴄʜᴇʀ ᴀʀᴄʜɪᴠɪsᴛ
+# CATRINA STONER
+![contamimagination](https://robotjellyfish.github.io/CatrinaStoner/contamimagination.jpg)
 
 </div>
 
