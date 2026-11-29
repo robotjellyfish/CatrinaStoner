@@ -2,6 +2,7 @@
 
 > [!WARNING]
 > ᴅᴏ ɴᴏᴛ ᴏᴠᴇʀᴛʜɪɴᴋ ᴛʜɪs ᴏʀ ʏᴏᴜ ᴡɪʟʟ ʟᴏsᴇ ʏᴏᴜʀ ᴍɪɴᴅ
+> CATRINA STONER
 
 <div align="center">
 
