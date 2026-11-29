@@ -9,13 +9,11 @@
 
 </div>
 
-![contamimagination](https://robotjellyfish.github.io/CatrinaStoner/contamimagination.jpg)
-
 | ![icon](https://robotjellyfish.github.io/CatrinaStoner/icon.png) | ![robotlogo](https://robotjellyfish.github.io/CatrinaStoner/robotlogo.png) | ![snakeicon](https://robotjellyfish.github.io/CatrinaStoner/snakeicon.png) |
 | :-: | :-: | :-: |
 
-</div>
-
+2e
+am me the
 ----
 ----
 ###### *Copyright © 2026 Catrina Stoner. Licensed under CC BY-NC-ND 4.0 International License*
