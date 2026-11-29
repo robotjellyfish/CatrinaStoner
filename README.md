@@ -1,6 +1,6 @@
 <div align="center">
 
-![contamimagination](https://robotjellyfish.github.io/CatrinaStoner/contamimagination.png)
+![contamimagination](https://robotjellyfish.github.io/CatrinaStoner/contamimagination.jpg)
 
 ![header](https://robotjellyfish.github.io/CatrinaStoner/header.png)
 
