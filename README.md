@@ -18,4 +18,4 @@
  
 ----
 ----
-###### 𐍂❍ᖲ꩜ᡶ•Ꭻ℮𝕃ꛚჄꝻⅈ𑂘H © 2026 Catrina Stoner. Licensed under CC BY-NC-ND 4.0 International License*
+###### *Copyright © 2026 Catrina Stoner. Licensed under CC BY-NC-ND 4.0 International License*
