@@ -1,4 +1,5 @@
 ![jellybanner](https://robotjellyfish.github.io/CatrinaStoner/jellybanner.png)
+![contamimagination](https://robotjellyfish.github.io/CatrinaStoner/contamimagination.png)
 
 <div align="center">
 
