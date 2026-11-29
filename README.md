@@ -1,7 +1,6 @@
 
 
-> CATRINA STONER
-[!WARNING]
+> [!WARNING]
 > ᴅᴏ ɴᴏᴛ ᴏᴠᴇʀᴛʜɪɴᴋ ᴛʜɪs ᴏʀ ʏᴏᴜ ᴡɪʟʟ ʟᴏsᴇ ʏᴏᴜʀ ᴍɪɴᴅ
 
 <div align="center">
@@ -16,8 +15,8 @@
 </div>
 
 
-
-
+----
+*Creator removes any and all legal liabilities for any epiphanies, paranoias, obsessions, inspirations, or any other potential effects of the mind that can trigger behaviours that may or may not result from the contamimaginations therein regardless if said effects are deemed beneficial or harmful to any future person(s) or their property and any type of group(s) entity whether  officially organized or independently sovereign.* 
 ----
 ----
 ###### Copyright © 2026 Catrina Stoner. Licensed under CC BY-NC-ND 4.0 International License.
