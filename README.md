@@ -16,4 +16,4 @@
 
 ----
 
-###### *Copyright © 2026 Catrina Stoner. Licensed under the [CC BY-NC-ND](https://creativecommons.org/licenses/by-nc-nd/4.0/)*
+###### *Copyright © 2026 Catrina Stoner. Licensed under the [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)*
