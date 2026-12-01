@@ -16,6 +16,7 @@
 
 # 𐍂❍ᖲ꩜ᡶ•Ꭻ℮𝕃ꛚჄꝻⅈ𑂘𐪘
 
+[PHOTOGRAPHY]( [THE ARTHIVE](https://robotjellyfish.github.io/CatrinaStoner/arthive.html) [BRAIN VOMIT](https://robotjellyfish.github.io/CatrinaStoner/brainvomit.html) [POEMS](https://robotjellyfish.github.io/CatrinaStoner/poems.html) [BLOG](https://catrinastoner.blogspot.com) [THE VESPA VEDA](https://sites.google.com/view/thevespaveda) [ALPHABET IMAGINARIUM] (https://robotjellyfish.github.io/alphabet-imaginarium) 
 </div>
 
 ----
