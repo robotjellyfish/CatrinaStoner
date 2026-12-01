@@ -1,9 +1,9 @@
 <div align="center">
 
-[𝗛𝗢𝗠𝗘](https://robotjellyfish.github.io/CatrinaStoner/) • [𝗣𝗛𝗢𝗧𝗢𝗚𝗥𝗔𝗣𝗛𝗬](https://photos.app.goo.gl/pp1PdFq5dbE7Q2XaA) • [ᵀᴴᴱ𝗔𝗥𝗧HIVE](https://robotjellyfish.github.io/CatrinaStoner/arthive.html) • [𝗕𝗥𝗔𝗜𝗡 𝗩𝗢𝗠𝗜𝗧](https://robotjellyfish.github.io/CatrinaStoner/brainvomit.html) • [𝗣𝗢𝗘𝗠𝗦](https://robotjellyfish.github.io/CatrinaStoner/poems.html) • [𝗕𝗟𝗢𝗚](https://catrinastoner.blogspot.com) • [ᵀᴴᴱ𝗩𝗘𝗦𝗣𝗔 𝗩𝗘𝗗𝗔](https://sites.google.com/view/thevespaveda)
-
+𝓐 𝓓𝒊𝒈𝒊𝒕𝒂𝒍𝒍𝒚 ℱ𝒐𝒔𝒔𝒊𝒍𝒊𝒛𝒆𝒅 𝓜𝒐𝒏𝒕𝒂𝒈𝒂𝒍𝒐𝒈𝒖𝒆 𝒐𝒇
 ![contamimagination](https://robotjellyfish.github.io/CatrinaStoner/contamimagination.jpg)
-𝓣𝒉𝒆 𝓓𝒊𝒈𝒊𝒕𝒂𝒍𝒍𝒚 ℱ𝒐𝒔𝒔𝒊𝒍𝒊𝒛𝒆𝒅 𝓜𝒐𝒏𝒕𝒂𝒈𝒂𝒍𝒐𝒈𝒖𝒆 𝒐𝒇 𝓒𝒂𝒕𝒓𝒊𝒏𝒂 𝓢𝒕𝒐𝒏𝒆𝒓
+
+[𝗛𝗢𝗠𝗘](https://robotjellyfish.github.io/CatrinaStoner/) • [𝗣𝗛𝗢𝗧𝗢𝗚𝗥𝗔𝗣𝗛𝗬](https://photos.app.goo.gl/pp1PdFq5dbE7Q2XaA) • [ᵀᴴᴱ𝗔𝗥𝗧HIVE](https://robotjellyfish.github.io/CatrinaStoner/arthive.html) • [𝗕𝗥𝗔𝗜𝗡 𝗩𝗢𝗠𝗜𝗧](https://robotjellyfish.github.io/CatrinaStoner/brainvomit.html) • [𝗣𝗢𝗘𝗠𝗦](https://robotjellyfish.github.io/CatrinaStoner/poems.html) • [𝗕𝗟𝗢𝗚](https://catrinastoner.blogspot.com) • [ᵀᴴᴱ𝗩𝗘𝗦𝗣𝗔 𝗩𝗘𝗗𝗔](https://sites.google.com/view/thevespaveda)
 
 #   
  ⸨̬͜⸨̹̜̹̜̹̜̥̥̊̈͜͡⸨̬̬̬̬̥̬̬̥̥̊̈͜͜͡͡⸩̬̬̬̥̬̬̥̥̬̬̥̈̈̈͜͡͡⸩̰̬̬̥̬̬̬̬̈̈͜⸩  ⬤•  ⸨͜⸨̰̬̬̥̹̹̟̹̟̹̟̹̩̥̥̥͜⸨̹̜̹̜̹̜̥̥̬̥̬̥̥̟̥̬̊͜͡ˌ⸨̬̬̬̬̥̬̬̥̥̥̥̥̥̥̬̬̥̬̥̬̊͜͜͡͡⸩̬̬̬̥̬̬̥̥̬̬̥̈͜͡͡⸩̰̬̬̥̥̥̥̬̥̟̹̟̹̟͜⸩   ཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾ𔒥  ⸨̹̜̹̜̹̜̥̥̊͜͡⸨̬̬̬̬̥̬̬̥̥̊͜͜͡͡⸩̬̬̬̥̬̬̥̥̬̬̥̈͜͡͡⸩̜̹̜̹̜̹̥̊
