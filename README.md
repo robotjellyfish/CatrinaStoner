@@ -17,6 +17,23 @@
 
 
 
+
+
+</div>
+
+<div align="left">
+
+
+⸨̹̜̹̜̹̜̥̥̊͜͡⸨̬̬̬̬̥̬̬̥̥̊͜͜͡͡⸩̬̬̬̥̬̬̥̥̬̬̥̈͜͡͡⸩̜̹̜̹̜̹̥̊ •°
+
+</div>
+
+<div align="right">
+ ⸨̹̜̹̜̹̜̥̥̊͜͡⸨̬̬̬̬̥̬̬̥̥̊͜͜͡͡⸩̬̬̬̥̬̬̥̥̬̬̥̈͜͡͡⸩̜̹̜̹̜̹̥̊
+</div>
+
+<div align="center">
+  
 ----
 > !WARNING: DO NOT OVERTHINK THIS OR YOU WILL LOSE YOUR MIND
 ----
@@ -31,6 +48,6 @@
 
 ----
 ----
-<img src="https://robotjellyfish.github.io/CatrinaStoner/icon.png" width="20" valign="middle" alt="" /> *Copyright © 2026 Catrina Stoner. Some rights reserved. Licensed under the [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)*
+<img src="https://robotjellyfish.github.io/CatrinaStoner/icon.png" width="40" valign="middle" alt="" /> *Copyright © 2026 Catrina Stoner. Some rights reserved. Licensed under the [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)*
 
 </div>
