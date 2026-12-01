@@ -30,7 +30,7 @@
 <div align="center">
   
 ----
-[CONTACT](https://gravatar.com/catrinastoner) | [ABOUT](https://robotjellyfish.github.io/CatrinaStoner/about.html)
+----
 
 [![Facebook](https://img.shields.io/badge/-catrinastoner-1877F2?style=flat&logo=facebook&logoColor=white)](https://facebook.com/robotjellyfish)
 [![Instagram](https://img.shields.io/badge/-robot__jellyfish-E4405F?style=flat&logo=instagram&logoColor=white)](https://www.instagram.com/robot_jellyfish/)
@@ -39,8 +39,6 @@
 [![Telegram](https://img.shields.io/badge/-robotjellyfish-26A5E4?style=flat&logo=telegram&logoColor=white)](https://t.me/robotjellyfish)
 [![Reddit](https://img.shields.io/badge/-Carnidendrophiliac-FF4500?style=flat&logo=reddit&logoColor=white)](https://reddit.com/user/Carnidendrophiliac)
 
-----
-----
 [CONTACT](https://gravatar.com/catrinastoner) | [ABOUT](https://robotjellyfish.github.io/CatrinaStoner/about.html)
 
 <img src="https://robotjellyfish.github.io/CatrinaStoner/white%20icon.png" width="40" valign="middle" alt="" /> *Copyright © 2026 Catrina Stoner. Some rights reserved. Licensed under CC BY-NC-ND 4.0* <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/"><img src="https://licensebuttons.net/l/by-nc-nd/4.0/88x31.png" width="88" valign="middle" alt="CC BY-NC-ND 4.0" /></a>
