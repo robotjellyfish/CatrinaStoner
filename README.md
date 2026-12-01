@@ -1,4 +1,3 @@
-![jellybanner](https://robotjellyfish.github.io/CatrinaStoner/jellybanner.png)
 ![contamimagination](https://robotjellyfish.github.io/CatrinaStoner/contamimagination.jpg)
 
 <div align="center">
@@ -11,9 +10,8 @@
 
 </div>
 
-| ![icon](https://robotjellyfish.github.io/CatrinaStoner/icon.png) | ![robotlogo](https://robotjellyfish.github.io/CatrinaStoner/robotlogo.png) | ![snakeicon](https://robotjellyfish.github.io/CatrinaStoner/snakeicon.png) |
-| :-: | :-: | :-: |
+# 𐍂❍ᖲ꩜ᡶ•Ꭻ℮𝕃ꛚჄꝻⅈ𑂘𐪘
 
 ----
-
+![icon](https://robotjellyfish.github.io/CatrinaStoner/icon.png)
 ###### *Copyright © 2026 Catrina Stoner. Some rights reserved. Licensed under the [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)*
