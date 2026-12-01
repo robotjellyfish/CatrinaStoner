@@ -1,6 +1,6 @@
 <div align="center">
 
-# 𐍂❍ᖲ꩜ᡶ•Ꭻ℮𝕃ꛚჄꝻⅈ𑂘𐪘
+# ROBOT•JELLYFISH 𐍂❍ᖲ꩜ᡶ•Ꭻ℮𝕃ꛚჄꝻⅈ𑂘𐪘
 
 [𝗛𝗢𝗠𝗘](https://robotjellyfish.github.io/CatrinaStoner/) • [𝗣𝗛𝗢𝗧𝗢𝗚𝗥𝗔𝗣𝗛𝗬](https://photos.app.goo.gl/pp1PdFq5dbE7Q2XaA) • [ᵀᴴᴱ𝗔𝗥𝗧HIVE](https://robotjellyfish.github.io/CatrinaStoner/arthive.html) • [𝗕𝗥𝗔𝗜𝗡 𝗩𝗢𝗠𝗜𝗧](https://robotjellyfish.github.io/CatrinaStoner/brainvomit.html) • [𝗣𝗢𝗘𝗠𝗦](https://robotjellyfish.github.io/CatrinaStoner/poems.html) • [𝗕𝗟𝗢𝗚](https://catrinastoner.blogspot.com) • [ᵀᴴᴱ𝗩𝗘𝗦𝗣𝗔 𝗩𝗘𝗗𝗔](https://sites.google.com/view/thevespaveda)
 
