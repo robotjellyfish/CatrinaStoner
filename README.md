@@ -41,6 +41,6 @@
 [![Reddit](https://img.shields.io/badge/-Carnidendrophiliac-FF4500?style=flat&logo=reddit&logoColor=white)](https://reddit.com/user/Carnidendrophiliac)
 
 ----
-<img src="https://robotjellyfish.github.io/CatrinaStoner/white%20icon.png" width="60" valign="middle" alt="" /> *Copyright © 2026 Catrina Stoner. Some rights reserved. Licensed under the CC BY-NC-ND 4.0 [![CC BY-NC-ND](https://creativecommons.org/licenses/by-nc-nd/4.0/)*
+<img src="https://robotjellyfish.github.io/CatrinaStoner/white%20icon.png" width="60" valign="middle" alt="" /> *Copyright © 2026 Catrina Stoner. Some rights reserved. Licensed under the CC BY-NC-ND 4.0 img src="https://licensebuttons.net/l/by-nc-nd/4.0/88x31.png" />href="https://creativecommons.org/licenses/by-nc-nd/4.0/"
 
 </div>
