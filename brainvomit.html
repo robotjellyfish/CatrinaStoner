@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BRAIN VOMIT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aboreto&family=Aclonica&family=Acme&family=Agu+Display&family=Alata&family=Alkatra&family=Amaranth&family=Amatic+SC:wght@400;700&family=Anton&family=Antonio:wght@400;700&family=Architects+Daughter&family=Arimo&family=Atma&family=B612+Mono&family=Bad+Script&family=Bahiana&family=Barriecito&family=Barrio&family=Bayon&family=Bebas+Neue&family=Big+Shoulders+Text:wght@400;700&family=Bigelow+Rules&family=Black+And+White+Picture&family=Bokor&family=Bubblegum+Sans&family=Bungee&family=Cabin+Sketch:wght@400;700&family=Caveat&family=Caveat+Brush&family=Chelsea+Market&family=Chewy&family=Cinzel&family=Cinzel+Decorative&family=Combo&family=Crushed&family=Cuprum&family=Dela+Gothic+One&family=Denk+One&family=Dokdo&family=Eagle+Lake&family=Emilys+Candy&family=Englebert&family=Ewert&family=Faster+One&family=Federant&family=Finger+Paint&family=Fjalla+One&family=Fleur+De+Leah&family=Fredericka+the+Great&family=Frijole&family=Girassol&family=Gugi&family=Happy+Monkey&family=Imperial+Script&family=Jacques+Francois+Shadow&family=Jim+Nightshade&family=Jolly+Lodger&family=Julee&family=Julius+Sans+One&family=Krona+One&family=Lacquer&family=Londrina+Solid&family=Major+Mono+Display&family=Mansalva&family=Marcellus&family=Michroma&family=Montserrat:wght@400;700&family=Mouse+Memoirs&family=Neucha&family=Nosifer&family=Noto+Sans:wght@400;500;700&family=Paprika&family=Phudu&family=Playfair+Display&family=Poppins&family=Princess+Sofia&family=REM&family=Rampart+One&family=Road+Rage&family=Aladin&family=Noto+Sans+Canadian+Aboriginal&family=Noto+Sans+Egyptian+Hieroglyphs&family=Noto+Sans+Javanese&family=Noto+Sans+Kharoshthi&family=Noto+Sans+Linear+B&family=Noto+Sans+Symbols&family=Noto+Serif+Tibetan&family=Roboto:wght@400;500;700&family=Rubik+Burned&family=Rubik+Vinyl&family=Rubik+Wet+Paint&family=Rum+Raisin&family=Sail&family=Sancreek&family=Staatliches&family=Stick&family=Syncopate&family=Tapestry&family=Unica+One&family=Unlock&family=Vina+Sans&family=Voltaire&family=Zilla+Slab+Highlight:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #000;
+      --white: #ffffff;
+      --text-main: #f0f0f5;
+      --acid: #c4ff00;
+      --pink: #ff1493;
+      --cyan: #007BA7;
+      --gold: #ffcc00;
+      --display: "Fjalla One", Impact, sans-serif;
+      --body: "Noto Sans", Arial, sans-serif;
+      --shadow-text: 0 2px 8px rgba(0, 0, 0, .85);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: transparent !important; overflow-x: hidden; }
+    body {
+      position: relative;
+      isolation: isolate;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--text-main);
+      background: transparent !important;
+      font-family: var(--body);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: var(--ink) url("https://raw.githubusercontent.com/robotjellyfish/CatrinaStoner/refs/heads/main/background.jpg") center / cover no-repeat;
+      pointer-events: none;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+
+    .skip-link {
+      position: fixed;
+      top: -5rem;
+      left: 1rem;
+      z-index: 2000;
+      padding: .7rem 1rem;
+      color: var(--ink);
+      background: var(--acid);
+      font-weight: 700;
+      text-decoration: none;
+      transition: top .2s ease;
+    }
+    .skip-link:focus { top: 1rem; }
+    :focus-visible { outline: 3px solid var(--acid); outline-offset: 4px; }
+
+    .container { width: min(1180px, calc(100% - 2rem)); margin-inline: auto; }
+    nav { position: sticky; top: 0; z-index: 1000; background: rgba(5,4,8,.9); backdrop-filter: blur(10px); padding: .6rem 0; border-bottom: 1px solid rgba(255,255,255,.12); box-shadow: 0 10px 30px rgba(0,0,0,.26); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: .45rem; }
+    .nav-logo { display: inline-flex; align-items: center; min-width: 48px; margin-right: 0; }
+    .nav-logo img { height: 48px; width: auto; transition: transform .25s ease, filter .25s ease; }
+    .nav-logo:hover img { transform: rotate(-5deg) scale(1.06); filter: drop-shadow(0 0 12px rgba(215,255,0,.55)); }
+    .nav-links { display: flex; align-items: center; gap: 1.25rem; font-family: var(--display); font-size: 1.1rem; margin-left: auto; }
+    .nav-links a { position: relative; padding: .65rem 0; color: white; text-decoration: none; transition: color .3s; }
+    .nav-links a:hover { color: #fff700; }
+    .nav-links > a::after, .dropdown > a::after { content: ""; position: absolute; left: 0; right: 0; bottom: .2rem; height: 2px; background: var(--acid); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+    .nav-links > a:hover::after, .dropdown > a:hover::after, .nav-links > a:focus-visible::after, .dropdown > a:focus-visible::after { transform: scaleX(1); }
+    .dropdown { position: relative; }
+    .dropdown-content { display: none; position: absolute; top: 100%; left: 0; min-width: 180px; background: rgba(0,0,0,.92); box-shadow: 0 8px 16px rgba(0,0,0,.6); z-index: 1; border-radius: 8px; overflow: hidden; }
+    .dropdown:hover .dropdown-content { display: block; }
+    .dropdown-content a { display: block; padding: 12px 16px; }
+    .dropdown-content a:hover { background: rgba(255,255,255,.08); }
+    .nav-toggle { display: none; border: 1px solid rgba(255,255,255,.45); padding: .55rem .75rem; color: var(--white); background: transparent; font: 1rem var(--display); text-transform: uppercase; cursor: pointer; }
+
+
+    .rainbow-divider {
+      width: 100%;
+      height: 14px;
+      background: linear-gradient(90deg, #ff00aa, #ff8a3c, #fff700, #92cc00, #03a6f7, #8702f4, #ff00aa);
+      background-size: 240% 100%;
+      animation: rainbowFlowLTR 21s linear infinite;
+    }
+    @keyframes rainbowFlowLTR {
+      0%   { background-position: 0% center; }
+      100% { background-position: 600% center; }
+    }
+
+    .header-banner {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      object-position: center;
+      background: #000;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: rgba(0, 0, 0, .45);
+    }
+    .hero-top {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(150px, .48fr);
+      align-items: center;
+      min-height: clamp(430px, 62vw, 680px);
+      overflow: hidden;
+    }
+    .hero-top::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(180deg, transparent 30%, rgba(0, 0, 0, .25) 52%, rgba(0, 0, 0, .75) 100%);
+      pointer-events: none;
+    }
+    .hero-top > .background {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      width: min(1180px, calc(100% - 2rem));
+      margin-inline: auto;
+      padding: clamp(3rem, 8vw, 7rem) 1rem;
+    }
+    .hero-title-row { display: flex; align-items: flex-end; gap: .35rem; }
+    .hero-title-row h1 {
+      margin: 0;
+      color: var(--white) !important;
+      font: 400 clamp(4rem, 10vw, 8.5rem)/.9 var(--display);
+      letter-spacing: -.055em;
+      text-shadow: var(--shadow-text);
+    }
+    .hero-accent {
+      padding-left: 1rem;
+      border-left: 3px solid var(--pink);
+    }
+    .hero-intro {
+      max-width: 30ch;
+      margin: 0 0 .35rem;
+      color: var(--gold);
+      font: clamp(1.25rem, 2.4vw, 2.5rem)/1.1 var(--display);
+      text-shadow: var(--shadow-text);
+    }
+
+    main {
+      min-height: 420px;
+      padding: clamp(1.5rem, 4vw, 3.5rem) 0;
+    }
+    .content-container {
+      width: calc(100% - 1rem);
+      max-width: none;
+      margin-inline: auto;
+    }
+
+    @media (max-width: 780px) {
+      .nav-inner { position: relative; flex-wrap: wrap; align-items: center; gap: .25rem; padding: .65rem 0; }
+      .nav-toggle { display: block; margin-left: auto; }
+      .nav-links { display: none; width: 100%; margin: .7rem 0 0; padding-top: .7rem; border-top: 1px solid rgba(255,255,255,.16); flex-direction: column; align-items: stretch; gap: .15rem; font-size: .68rem; }
+      .nav-links.is-open { display: flex; }
+      .nav-links a { display: block; padding: .7rem .35rem; }
+      .dropdown-content { display: block; position: static; min-width: 0; box-shadow: none; border-left: 2px solid #470176; border-radius: 0; }
+      .dropdown:hover .dropdown-content { display: block; }
+      .dropdown.is-open .dropdown-content { display: block; }
+      .hero-top { grid-template-columns: minmax(0, 1fr) minmax(105px, .42fr); min-height: 0; }
+      .hero-copy { padding: 3.5rem .35rem 3.5rem 1rem; }
+      .hero-title-row h1 { font-size: clamp(2.4rem, 10.5vw, 5rem); color: var(--white) !important; }
+      .hero-intro { margin-top: .75rem; font-size: clamp(.85rem, 3.2vw, 1.35rem); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+
+  <style type="text/css">
+    .lst-kix_pcn3lcoq5rdb-0>li:before{content:"\0025cf   "}
+    .lst-kix_ejqnubfqzocx-0>li:before{content:"" counter(lst-ctn-kix_ejqnubfqzocx-0,decimal) ". "}
+    .lst-kix_ejqnubfqzocx-0>li{counter-increment:lst-ctn-kix_ejqnubfqzocx-0}
+    ol.lst-kix_ejqnubfqzocx-0{list-style-type:none}
+    li.li-bullet-0:before{margin-left:-18pt;white-space:nowrap;display:inline-block;min-width:18pt}
+    ol.lst-kix_ejqnubfqzocx-0.start{counter-reset:lst-ctn-kix_ejqnubfqzocx-0 0}
+    ul.lst-kix_pcn3lcoq5rdb-0{list-style-type:none}
+    .c164{padding-top:15pt;border-top-width:0pt;padding-bottom:15pt;line-height:1.0;border-top-style:solid;margin-right:-1pt;margin-left:-1pt;border-bottom-width:0pt;border-bottom-style:solid;orphans:2;widows:2;text-align:center}
+    .c104{padding-top:18pt;border-top-width:0pt;padding-bottom:6pt;line-height:1.0;border-top-style:solid;border-bottom-width:0pt;border-bottom-style:solid;orphans:2;widows:2;text-align:left;height:16pt}
+    .c47{margin-left:-1pt;padding-top:-1pt;padding-bottom:-1pt;line-height:1.0;orphans:2;widows:2;text-align:center;margin-right:-1pt}
+    .c33{margin-left:-1pt;padding-top:-1pt;padding-bottom:-1pt;line-height:1.0;orphans:2;widows:2;text-align:left;margin-right:-1pt}
+    .c40{margin-left:-1pt;padding-top:-1pt;padding-bottom:-1pt;line-height:1.0;orphans:2;widows:2;text-align:right;margin-right:-1pt}
+    .c28{margin-left:36pt;padding-top:0pt;padding-left:0pt;padding-bottom:0pt;line-height:1.0;orphans:2;widows:2;text-align:left}
+    .c8{padding-top:0pt;padding-bottom:0pt;line-height:1.0;orphans:2;widows:2;text-align:left;height:11pt}
+    .c30{color:#f0f0f5;font-weight:400;text-decoration:none;vertical-align:baseline;font-size:clamp(0.914rem, 3.24vw, 1.92rem);font-family:"Crushed";font-style:normal}
+    .c29{color:#f0f0f5;font-weight:400;text-decoration:none;vertical-align:baseline;font-size:clamp(0.914rem, 3.24vw, 1.92rem);font-family:"Anton";font-style:normal}
+    .c7{color:#f0f0f5;font-weight:400;text-decoration:none;vertical-align:baseline;font-size:clamp(0.8rem, 1.52vw, 0.906rem);font-family:"Arial";font-style:normal}
+    .c21{color:#f0f0f5;font-weight:700;text-decoration:none;vertical-align:baseline;font-size:clamp(0.914rem, 3.24vw, 1.92rem);font-family:"Arial";font-style:normal}
+    .c0{color:#f0f0f5;font-weight:700;text-decoration:none;vertical-align:baseline;font-size:clamp(0.914rem, 3.24vw, 1.92rem);font-family:"Cal Sans";font-style:normal}
+    .c2{color:#f0f0f5;font-weight:400;text-decoration:none;vertical-align:baseline;font-size:clamp(0.8rem, 1.97vw, 1.174rem);font-family:"Arial";font-style:normal}
+    .c12{color:#f0f0f5;font-weight:700;text-decoration:none;vertical-align:baseline;font-size:clamp(1.075rem, 5.49vw, 3.84rem);font-family:"Bayon";font-style:normal}
+    .c34{-webkit-text-decoration-skip:none;color:#f0f0f5;font-weight:400;text-decoration:underline;text-decoration-skip-ink:none;font-size:clamp(0.914rem, 3.24vw, 1.92rem);font-family:"Big Shoulders"}
+    .c6{color:#f0f0f5;font-weight:400;text-decoration:none;vertical-align:baseline;font-size:clamp(1.254rem, 4.53vw, 2.986rem);font-family:"Arial";font-style:normal}
+    .c9{color:#f0f0f5;font-weight:700;text-decoration:none;vertical-align:baseline;font-size:clamp(0.914rem, 3.24vw, 1.92rem);font-family:"Comic Sans MS";font-style:normal}
+    .c3{color:#f0f0f5;font-weight:700;text-decoration:none;vertical-align:baseline;font-size:clamp(0.8rem, 1.97vw, 1.174rem);font-family:"Comic Sans MS";font-style:normal}
+    .c5{color:#f0f0f5;font-weight:400;text-decoration:none;vertical-align:baseline;font-size:clamp(1.075rem, 3.88vw, 2.56rem);font-family:"Arial";font-style:normal}
+    .c4{color:#f0f0f5;font-weight:400;text-decoration:none;vertical-align:baseline;font-size:clamp(1.008rem, 3.64vw, 2.4rem);font-family:"Arial";font-style:normal}
+    .c19{color:#f0f0f5;font-weight:400;text-decoration:none;vertical-align:baseline;font-size:clamp(0.8rem, 1.97vw, 1.174rem);font-family:"Federant";font-style:normal}
+    .c18{color:#f0f0f5;font-weight:400;text-decoration:none;vertical-align:baseline;font-size:clamp(0.8rem, 2.15vw, 1.28rem);font-family:"Comic Sans MS";font-style:normal}
+    .c23{color:#f0f0f5;font-weight:700;text-decoration:none;vertical-align:baseline;font-size:clamp(0.837rem, 2.42vw, 1.44rem);font-family:"Arial";font-style:normal}
+    .c26{color:#f0f0f5;font-weight:400;text-decoration:none;vertical-align:baseline;font-size:clamp(0.914rem, 3.24vw, 1.92rem);font-family:"Bubblegum Sans";font-style:normal}
+    .c14{color:#f0f0f5;font-weight:400;text-decoration:none;vertical-align:baseline;font-size:clamp(0.868rem, 2.51vw, 1.494rem);font-family:"Jacques Francois Shadow";font-style:normal}
+    .c16{color:#f0f0f5;font-weight:700;text-decoration:none;vertical-align:baseline;font-size:clamp(0.914rem, 3.24vw, 1.92rem);font-family:"Bayon";font-style:normal}
+    .c1{padding-top:0pt;padding-bottom:0pt;line-height:1.0;orphans:2;widows:2;text-align:center}
+    .c50{font-weight:400;text-decoration:none;vertical-align:baseline;font-size:clamp(0.914rem, 3.24vw, 1.92rem);font-family:"Big Shoulders";font-style:normal}
+    .c92{padding-top:0pt;padding-bottom:0pt;line-height:1.0;orphans:2;widows:2;text-align:left}
+    .c39{font-weight:400;text-decoration:none;vertical-align:baseline;font-size:clamp(0.914rem, 3.24vw, 1.92rem);font-family:"Emilys Candy";font-style:normal}
+    .c38{font-weight:400;text-decoration:none;vertical-align:baseline;font-size:clamp(0.8rem, 1.79vw, 1.066rem);font-family:"Aboreto";font-style:normal}
+    .c58{font-weight:400;text-decoration:none;vertical-align:baseline;font-size:clamp(1.075rem, 5.49vw, 3.84rem);font-family:"Jacques Francois Shadow";font-style:normal}
+    .c48{font-weight:700;text-decoration:none;vertical-align:baseline;font-size:clamp(0.9rem, 3.24vw, 2.134rem);font-family:"Alkatra";font-style:normal}
+    .c131{-webkit-text-decoration-skip:none;text-decoration:underline;vertical-align:baseline;text-decoration-skip-ink:none;font-family:"Chelsea Market";font-style:normal}
+    .c121{padding-top:0pt;padding-bottom:0pt;line-height:1.15;orphans:2;widows:2;text-align:left}
+    .c60{padding-top:0pt;padding-bottom:0pt;line-height:1.0;orphans:2;widows:2;text-align:right}
+    .c93{padding-top:0pt;padding-bottom:0pt;line-height:1.15;orphans:2;widows:2;text-align:center}
+    .c138{-webkit-text-decoration-skip:none;text-decoration:underline;vertical-align:baseline;text-decoration-skip-ink:none;font-family:"Neucha";font-style:normal}
+    .c171{padding-top:0pt;padding-bottom:0pt;line-height:1.5;orphans:2;widows:2;text-align:center}
+    .c32{font-weight:700;text-decoration:none;vertical-align:baseline;font-family:"Arial";font-style:normal}
+    .c25{font-weight:400;text-decoration:none;vertical-align:baseline;font-family:"Arial";font-style:normal}
+    .c20{font-size:clamp(0.8rem, 1.52vw, 0.906rem);font-family:"Material Symbols";color:#f0f0f5;font-weight:400}
+    .c17{font-size:clamp(0.914rem, 3.24vw, 1.92rem);font-family:"Arial Narrow";color:#f0f0f5;font-weight:700}
+    .c24{font-size:clamp(1.075rem, 3.88vw, 2.56rem);font-family:"Aboreto";color:#f0f0f5;font-weight:700}
+    .c13{font-size:clamp(0.914rem, 3.24vw, 1.92rem);font-family:"Cabin Sketch";color:#f0f0f5;font-weight:700}
+    .c96{text-decoration:none;font-size:clamp(0.8rem, 1.61vw, 0.96rem);font-family:"Arial";font-style:normal}
+    .c27{font-size:clamp(0.914rem, 3.24vw, 1.92rem);font-family:"Impact";color:#f0f0f5;font-weight:400}
+    .c10{font-size:clamp(0.868rem, 2.51vw, 1.494rem);font-family:"Bad Script";color:#f0f0f5;font-weight:400}
+    .c191{-webkit-text-decoration-skip:none;text-decoration:line-through;text-decoration-skip-ink:none;font-family:"Arial"}
+    .c61{text-decoration:none;vertical-align:baseline;font-family:"Comic Sans MS";font-style:normal}
+    .c31{font-size:clamp(0.914rem, 3.24vw, 1.92rem);font-family:"Comic Sans MS";color:#f0f0f5;font-weight:400}
+    .c100{-webkit-text-decoration-skip:none;text-decoration:underline;text-decoration-skip-ink:none;font-family:"Arial Black"}
+    .c75{font-weight:400;font-size:clamp(0.8rem, 2.15vw, 1.28rem);font-family:"Anton"}
+    .c154{text-decoration-skip-ink:none;-webkit-text-decoration-skip:none;text-decoration:underline}
+    .c45{font-size:clamp(0.8rem, 1.43vw, 0.854rem);font-family:"Aboreto";font-weight:700}
+    .c65{font-size:clamp(1.075rem, 5.49vw, 3.84rem);font-family:"Jacques Francois Shadow";font-weight:400}
+    .c54{font-size:clamp(0.837rem, 2.42vw, 1.44rem);font-family:"Bebas Neue";font-weight:400}
+    .c53{font-size:clamp(0.914rem, 3.24vw, 1.92rem);font-family:"Amatic SC";font-weight:700}
+    .c59{font-size:clamp(0.8rem, 2.15vw, 1.28rem);font-family:"Times New Roman";font-weight:400}
+    .c68{font-size:clamp(1.075rem, 3.88vw, 2.56rem);font-family:"Staatliches";font-weight:400}
+    .c105{text-decoration:none;vertical-align:baseline;font-family:"Arial"}
+    .c43{font-size:clamp(0.8rem, 2.15vw, 1.28rem);font-family:"Rampart One";font-weight:700}
+    .c55{font-size:clamp(1.344rem, 4.85vw, 3.2rem);font-family:"Boldonse";font-weight:700}
+    .c103{text-decoration:none;font-size:clamp(1.434rem, 7.34vw, 5.12rem);font-style:normal}
+    .c41{font-size:clamp(0.914rem, 3.24vw, 1.92rem);font-family:"Aboreto";font-weight:700}
+    .c74{text-decoration:none;vertical-align:baseline;font-style:normal}
+    .c42{font-size:clamp(1.075rem, 3.88vw, 2.56rem);font-family:"Anton";font-weight:400}
+    .c71{font-family:"Big Shoulders";font-weight:400}
+    .c73{font-family:"Londrina Solid";font-weight:400}
+    .c36{font-family:"Chelsea Market";font-weight:700}
+    .c66{font-family:"Boldonse";font-weight:400}
+    .c63{font-family:"Antonio";font-weight:400}
+    .c46{font-family:"Antonio";font-weight:700}
+    .c86{font-size:clamp(1.434rem, 7.34vw, 5.12rem);font-family:"Bebas Neue"}
+    .c22{color:#f0f0f5;font-size:clamp(0.868rem, 2.51vw, 1.494rem)}
+    .c114{vertical-align:sub;font-family:"REM"}
+    .c35{font-family:"Bad Script";font-weight:700}
+    .c143{text-decoration:none;font-style:normal}
+    .c15{color:#f0f0f5;font-size:clamp(0.914rem, 2.88vw, 1.706rem)}
+    .c76{font-family:"Caveat Brush";font-weight:400}
+    .c173{padding:0;margin:0}
+    .c112{font-size:clamp(0.8rem, 1.97vw, 1.174rem)}
+    .c119{font-family:"Boldonse"}
+    .c97{font-family:"Cinzel Decorative"}
+    .c117{font-family:"Comic Sans MS"}
+    .c125{font-family:"Black And White Picture"}
+    .c165{font-family:"Gugi"}
+    .c62{font-family:"Cal Sans"}
+    .c140{font-family:"Princess Sofia"}
+    .c178{font-family:"Michroma"}
+    .c141{font-family:"Marcellus"}
+    .c69{font-family:"Amatic SC"}
+    .c172{font-style:normal}
+    .c83{font-size:clamp(1.344rem, 4.85vw, 3.2rem)}
+    .c163{font-family:"Emilys Candy"}
+    .c127{font-family:"Bokor"}
+    .c128{font-family:"Finger Paint"}
+    .c180{font-family:"Mansalva"}
+    .c78{font-size:clamp(0.837rem, 2.42vw, 1.44rem)}
+    .c133{font-family:"Architects Daughter"}
+    .c139{font-family:"Chelsea Market"}
+    .c101{font-family:"Algerian"}
+    .c151{font-family:"Major Mono Display"}
+    .c44{font-size:clamp(1.165rem, 4.2vw, 2.774rem)}
+    .c161{font-family:"Mouse Memoirs"}
+    .c192{font-family:"Poppins"}
+    .c91{font-size:clamp(0.8rem, 2.15vw, 1.28rem)}
+    .c120{font-family:"Happy Monkey"}
+    .c162{font-family:"Cabin Sketch"}
+    .c95{font-family:"Playfair Display"}
+    .c72{font-size:clamp(1.075rem, 3.88vw, 2.56rem)}
+    .c99{font-size:clamp(0.8rem, 1.52vw, 0.906rem)}
+    .c106{font-family:"Crushed"}
+    .c64{font-size:clamp(1.254rem, 4.53vw, 2.986rem)}
+    .c11{height:11pt}
+    .c37{color:#f0f0f5}
+    .c150{font-size:clamp(1.434rem, 5.17vw, 3.414rem)}
+    .c98{font-family:"Bayon"}
+    .c90{font-family:"Big Shoulders"}
+    .c111{font-size:clamp(0.8rem, 1.43vw, 0.854rem)}
+    .c175{vertical-align:baseline}
+    .c94{font-family:"Bubblegum Sans"}
+    .c130{color:#000000}
+    .c167{font-family:"Agu Display"}
+    .c88{font-family:"Fredericka the Great"}
+    .c144{font-family:"Jolly Lodger"}
+    .c85{font-family:"Zilla Slab Highlight";font-weight:700}
+    .c166{font-size:clamp(0.914rem, 2.7vw, 1.6rem)}
+    .c79{font-style:italic}
+    .c181{text-decoration:none}
+    .c135{font-family:"Lacquer"}
+    .c193{font-family:"Faster One"}
+    .c179{font-family:"Cinzel"}
+    .c189{font-family:"Unlock"}
+    .c186{font-size:clamp(1.05rem, 5.19vw, 3.626rem)}
+    .c146{font-family:"Denk One"}
+    .c177{font-family:"Rubik Wet Paint"}
+    .c89{font-family:"Anton"}
+    .c122{font-family:"Arial Narrow"}
+    .c70{vertical-align:super}
+    .c109{font-size:clamp(1.21rem, 4.37vw, 2.88rem)}
+    .c183{font-family:"Frijole"}
+    .c110{margin-left:36pt}
+    .c115{font-family:"Tapestry"}
+    .c123{font-family:"Dokdo"}
+    .c153{font-size:clamp(0.8rem, 1.79vw, 1.066rem)}
+    .c77{font-weight:400}
+    .c168{font-family:"Paprika"}
+    .c156{font-family:"Phudu"}
+    .c136{font-family:"Acme"}
+    .c52{font-size:clamp(0.8rem, 1.88vw, 1.12rem)}
+    .c182{font-family:"Unica One"}
+    .c187{font-family:"Combo"}
+    .c84{font-family:"Times New Roman"}
+    .c82{font-family:"Vina Sans"}
+    .c124{font-family:"Impact"}
+    .c118{font-family:"Imperial Script"}
+    .c134{font-family:"Jacques Francois Shadow"}
+    .c184{font-family:"Nosifer"}
+    .c51{font-size:clamp(1.008rem, 3.64vw, 2.4rem)}
+    .c132{font-size:clamp(0.8rem, 1.61vw, 0.96rem)}
+    .c170{font-family:"Atma"}
+    .c142{font-family:"B612 Mono"}
+    .c80{font-family:"Girassol"}
+    .c147{font-family:"Rampart One"}
+    .c157{font-family:"Krona One"}
+    .c108{font-family:"Bigelow Rules"}
+    .c160{font-family:"REM"}
+    .c116{font-family:"Bahiana"}
+    .c149{vertical-align:sub}
+    .c188{font-family:"Ewert"}
+    .c176{font-family:"Englebert"}
+    .c158{font-family:"Barrio"}
+    .c126{font-family:"Aclonica"}
+    .c174{font-family:"Bungee"}
+    .c152{font-family:"Dela Gothic One"}
+    .c159{font-family:"Sancreek"}
+    .c102{font-family:"Arial Black"}
+    .c155{font-family:"Rum Raisin"}
+    .c169{font-family:"Bebas Neue"}
+    .c113{font-family:"Fjalla One"}
+    .c148{font-family:"Material Symbols"}
+    .c49{font-size:clamp(0.9rem, 3.24vw, 2.134rem)}
+    .c81{font-family:"Aboreto"}
+    .c137{font-family:"Caveat"}
+    .c129{font-family:"Fleur De Leah"}
+    .c145{font-family:"Voltaire"}
+    .c87{font-family:"Julee"}
+    .c57{font-weight:700}
+    .c185{font-family:"Jim Nightshade"}
+    .c67{font-size:clamp(1.075rem, 5.49vw, 3.84rem)}
+    .c56{font-size:clamp(0.914rem, 3.24vw, 1.92rem)}
+    .c190{font-family:"Rubik Vinyl"}
+    li{color:#f0f0f5;font-size:clamp(0.8rem, 1.97vw, 1.174rem);font-family:"Arial"}
+    p{margin:0;color:#f0f0f5;font-size:clamp(0.8rem, 1.97vw, 1.174rem);font-family:"Arial"}
+    h1{padding-top:20pt;color:#f0f0f5;font-size:clamp(0.9rem, 3.24vw, 2.134rem);padding-bottom:6pt;font-family:"Arial";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:left}
+    h2{padding-top:18pt;color:#f0f0f5;font-size:clamp(0.914rem, 2.88vw, 1.706rem);padding-bottom:6pt;font-family:"Arial";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:left}
+
+    .doc-content {
+      background-color: transparent !important;
+      max-width: 100% !important;
+      width: 100%;
+      margin-inline: auto;
+      padding: clamp(0.75rem, 2vw, 1.5rem) clamp(0.5rem, 1.5vw, 1rem) !important;
+      color: var(--text-main);
+    }
+    .doc-content p,
+    .doc-content span,
+    .doc-content li,
+    .doc-content h1,
+    .doc-content h2 {
+      max-width: 100%;
+      overflow-wrap: normal;
+      word-break: normal;
+      hyphens: none;
+      line-height: 1.35;
+    }
+
+    .doc-content .glyph-art-line {
+      overflow-wrap: anywhere;
+      word-break: break-all;
+    }
+    .doc-content .c28,
+    .doc-content .c110 {
+      margin-left: clamp(0.75rem, 3vw, 2.25rem);
+    }
+    .doc-content .c164,
+    .doc-content .c47,
+    .doc-content .c33,
+    .doc-content .c40 {
+      margin-left: 0;
+      margin-right: 0;
+    }
+
+
+    /* SlabCity.pdf exact typography & proportions */
+    .slabcity-block {
+      text-align: center;
+      margin: 1.5rem auto;
+      padding: 0.75rem 0;
+      color: #f0f0f5;
+    }
+    .slabcity-block p {
+      margin: 0.35rem 0;
+      text-align: center;
+      line-height: 1.15;
+    }
+    .slabcity-border-top {
+      font-family: "Noto Sans Symbols", sans-serif;
+      font-size:clamp(0.968rem, 3.49vw, 2.304rem);
+      color: #f0f0f5;
+      letter-spacing: 0.02em;
+    }
+    .slabcity-border-bottom {
+      font-family: "Noto Sans Symbols", sans-serif;
+      font-size:clamp(0.8rem, 1.97vw, 1.174rem);
+      color: #f0f0f5;
+      margin-top: 1.25rem !important;
+    }
+    .slabcity-questions {
+      font-family: "Aladin", cursive;
+      color: #d4d4d8;
+      margin: 1rem 0 0.5rem !important;
+    }
+    .slabcity-q-14 { font-size:clamp(0.845rem, 2.59vw, 1.536rem); }
+    .slabcity-q-18 { font-size:clamp(0.914rem, 3.24vw, 1.92rem); }
+    .slabcity-q-24 { font-size:clamp(1.075rem, 3.88vw, 2.56rem); }
+    .slabcity-q-30 { font-size:clamp(1.344rem, 4.85vw, 3.2rem); }
+    .slabcity-q-36 { font-size:clamp(1.075rem, 5.49vw, 3.84rem); }
+    .slabcity-q-glyph {
+      font-family: "Noto Sans Linear B", sans-serif;
+      font-size:clamp(1.075rem, 5.49vw, 3.84rem);
+      color: #b7b7b7;
+    }
+    .slabcity-title {
+      font-family: "Roboto", "Noto Sans Symbols", sans-serif;
+      font-weight: 700;
+      font-size:clamp(1.05rem, 5.52vw, 3.6rem);
+      color: #f0f0f5;
+      text-decoration: underline;
+      text-underline-offset: 0.12em;
+      text-decoration-thickness: 0.06em;
+      line-height: 1.05 !important;
+    }
+    .slabcity-trailmix {
+      font-family: "Rubik Burned", cursive;
+      font-size:clamp(1.075rem, 5.49vw, 3.84rem);
+      color: #e4e4e7;
+      margin: 0.25rem 0 0.75rem !important;
+    }
+    .slabcity-sun {
+      font-family: "Noto Sans Symbols", sans-serif;
+      font-size:clamp(1.29rem, 6.6vw, 4.608rem);
+      color: #f0f0f5;
+      line-height: 1 !important;
+    }
+    .slabcity-eyes {
+      color: #f0f0f5;
+      line-height: 1 !important;
+    }
+    .slabcity-swirl {
+      font-family: "Noto Sans Javanese", serif;
+      font-size:clamp(1.075rem, 5.49vw, 3.84rem);
+      color: #b7b7b7;
+    }
+    .slabcity-dots {
+      font-family: "Aladin", cursive;
+      font-size:clamp(1.075rem, 5.49vw, 3.84rem);
+    }
+    .slabcity-oo-14 { font-family: "Noto Sans Canadian Aboriginal", sans-serif; font-size:clamp(0.845rem, 2.51vw, 1.494rem); }
+    .slabcity-oo-18 { font-family: "Noto Sans Canadian Aboriginal", sans-serif; font-size:clamp(0.914rem, 3.24vw, 1.92rem); }
+    .slabcity-eye {
+      font-family: "Noto Sans Egyptian Hieroglyphs", sans-serif;
+      font-size:clamp(1.792rem, 9.16vw, 6.4rem);
+    }
+    .slabcity-mountains {
+      font-family: "Noto Sans Symbols", "Noto Sans Canadian Aboriginal", sans-serif;
+      color: #f0f0f5;
+      line-height: 1.05 !important;
+      margin: 0.75rem 0 !important;
+    }
+    .slabcity-m-18 { font-size:clamp(0.914rem, 3.24vw, 1.92rem); }
+    .slabcity-m-21 { font-size:clamp(0.968rem, 3.49vw, 2.304rem); }
+    .slabcity-m-28 { font-size:clamp(1.29rem, 4.65vw, 3.072rem); }
+    .slabcity-m-30 { font-size:clamp(1.344rem, 4.85vw, 3.2rem); }
+    .slabcity-m-36 { font-size:clamp(1.075rem, 5.49vw, 3.84rem); }
+    .slabcity-highlight-24 {
+      font-family: "Zilla Slab Highlight", serif;
+      font-weight: 700;
+      font-size:clamp(1.075rem, 3.88vw, 2.56rem);
+      color: #f0f0f5;
+    }
+    .slabcity-highlight-36 {
+      font-family: "Zilla Slab Highlight", serif;
+      font-weight: 700;
+      font-size:clamp(1.075rem, 5.49vw, 3.84rem);
+      color: #f0f0f5;
+    }
+    .slabcity-highlight-30 {
+      font-family: "Zilla Slab Highlight", serif;
+      font-weight: 700;
+      font-size:clamp(1.344rem, 4.85vw, 3.2rem);
+      color: #f0f0f5;
+    }
+    .slabcity-waves {
+      font-family: "Noto Serif Tibetan", "Noto Sans Kharoshthi", sans-serif;
+      font-size:clamp(1.434rem, 7.34vw, 5.12rem);
+      color: #f0f0f5;
+      line-height: 1.05 !important;
+    }
+    .slabcity-soul {
+      font-family: "Antonio", sans-serif;
+      font-weight: 700;
+      font-size:clamp(1.344rem, 4.85vw, 3.2rem);
+      color: #f0f0f5;
+      margin-top: 0.75rem !important;
+    }
+
+    /* Footer styles from index.html */
+    footer { padding: 0; background: #000; border-top: 0; overflow: hidden; }
+    .footer-wrap { width: min(1180px, calc(100% - 2rem)); margin-inline: auto; }
+    .footer-logo-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; gap: clamp(.25rem, 2.2vw, 2rem); padding: clamp(1.25rem, 4vw, 3rem) .25rem clamp(1.25rem, 4vw, 2.5rem); }
+    .footer-logo-row a { display: grid; place-items: center; min-width: 0; overflow: hidden; }
+    .footer-logo-row img { width: 100%; max-width: 100%; height: clamp(68px, 13vw, 190px); object-fit: contain; filter: drop-shadow(0 0 12px rgba(255,20,147,.22)); transition: transform .3s, filter .3s; }
+    .footer-logo-row .footer-wordmark { max-width: 440px; height: clamp(60px, 12vw, 170px); }
+    .footer-logo-row a:hover img { transform: translateY(-5px) scale(1.04); filter: drop-shadow(0 0 22px rgba(0,207,255,.62)); }
+    .footer-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 2rem; align-items: end; padding: 1.5rem 0 2rem; border-top: 1px solid rgba(255,255,255,.18); }
+    .follow-panel { display: flex; align-items: center; gap: 1.25rem; min-width: 0; }
+    .follow-copy h2 { margin: 0; padding: 0; color: #fff; font: 400 clamp(2.18rem, 4.68vw, 4.13rem)/.82 var(--display); letter-spacing: .02em; text-transform: uppercase; text-shadow: 0 3px 0 rgba(255,255,255,.18); }
+    .follow-copy .eyebrow { margin: .8rem 0 0; color: #92cc00; font: 400 clamp(.74rem, 1.56vw, 1.13rem)/1 var(--display); letter-spacing: .22em; text-transform: uppercase; }
+    .footer-social-col { display: grid; gap: 1.15rem; justify-items: end; }
+    .socials { display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; gap: clamp(.7rem, 2vw, 1.45rem); }
+    .socials a { display: grid; place-items: center; width: 54px; height: 54px; border: 0; border-radius: 50%; background: #000; color: #fff; transition: transform .25s, background .25s; }
+    .socials a:hover { transform: translateY(-4px); background: rgba(255,20,147,.18); }
+    .socials img { width: 31px; height: 31px; object-fit: contain; }
+    .social-icon { width: 31px; height: 31px; display: block; color: #fff; }
+    .footer-links { margin: 0; padding: 0; border: 0; display: flex; gap: 1.6rem; font: 1.05rem/1 var(--display); }
+    .footer-links a { color: var(--cyan); text-decoration: none; text-transform: uppercase; }
+    .footer-links a:hover { color: #ffd800; }
+    .footer-links a:visited { color: #ff1493; }
+    .footer-links a + a::before { content: '|'; margin-right: 1.6rem; color: var(--cyan); }
+    .footer-location-bar { border-top: 2px solid rgba(255,255,255,.7); padding: .9rem 0 1.1rem; }
+    .footer-bottom-bar { padding: 0; border-top: 0; background: transparent; }
+    .copyright { margin: 0; color: #aaa; font-family: var(--body); font-size: .82rem; text-align: center; }
+    .cc-badge { display: inline-block; height: 1.4em; width: auto; vertical-align: middle; }
+
+    @media (max-width: 780px) {
+      .footer-wrap { width: calc(100% - 1rem); }
+      .footer-logo-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(.2rem, 1.5vw, .65rem); padding: 1.1rem .15rem 1.5rem; }
+      .footer-logo-row img, .footer-logo-row .footer-wordmark { height: clamp(62px, 18vw, 118px); }
+      .footer-logo-row .footer-wordmark { height: clamp(56px, 16vw, 108px); }
+      .footer-main { grid-template-columns: 1fr; gap: 1.25rem; padding-top: 1.1rem; }
+      .footer-social-col { width: 100%; justify-items: center; }
+      .socials { width: 100%; justify-content: center; gap: .25rem; }
+      .socials a { width: clamp(36px, 10.8vw, 46px); height: clamp(36px, 10.8vw, 46px); }
+      .socials img { width: 58%; height: 58%; }
+      .footer-links { justify-content: center; }
+    }
+    @media (max-width: 340px) {
+      .footer-logo-row { gap: .1rem; }
+      .footer-logo-row img, .footer-logo-row .footer-wordmark { height: 58px; }
+      .footer-logo-row .footer-wordmark { height: 52px; }
+      .footer-links { font-size: .85rem; gap: .8rem; }
+      .footer-links a + a::before { margin-right: .8rem; }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-66F3QLKXBY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-66F3QLKXBY');
+  </script>
+
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <nav aria-label="Primary navigation">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="#top" aria-label="Catrina Stoner home"><img src="https://raw.githubusercontent.com/robotjellyfish/CatrinaStoner/refs/heads/main/icon.png" alt="Catrina Stoner icon" height="54"></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-links">Menu</button>
+      <div class="nav-links" id="primary-links">
+        <a href="https://robotjellyfish.github.io/CatrinaStoner/">HOME</a>
+        <div class="dropdown"><a href="https://robotjellyfish.github.io/CatrinaStoner/arthive.html">GALLERIES</a><div class="dropdown-content"><a href="https://photos.app.goo.gl/pp1PdFq5dbE7Q2XaA">PHOTOGRAPHY</a><a href="https://robotjellyfish.github.io/CatrinaStoner/arthive.html">THE ARTHIVE</a></div></div>
+        <div class="dropdown"><a href="https://robotjellyfish.github.io/CatrinaStoner/poems.html">JOURNALS</a><div class="dropdown-content"><a href="https://sites.google.com/view/thevespaveda">THE VESPA VEDA</a><a href="https://robotjellyfish.github.io/CatrinaStoner/brainvomit.html">BRAIN VOMIT</a><a href="https://catrinastoner.blogspot.com/">BLOG</a><a href="https://robotjellyfish.github.io/CatrinaStoner/poems.html">POEMS</a></div></div>
+        <a href="https://robotjellyfish.github.io/CatrinaStoner/about.html">ABOUT</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="rainbow-divider"></div>
+
+  <header class="site-header">
+    <img class="header-banner" src="https://raw.githubusercontent.com/robotjellyfish/CatrinaStoner/refs/heads/main/jellybanner.png" alt="Header banner">
+  </header>
+
+  <div class="hero">
+    <div class="hero-top">
+      <img class="background" src="https://raw.githubusercontent.com/robotjellyfish/CatrinaStoner/refs/heads/main/background.jpg" alt="" aria-hidden="true">
+      <div class="wrap hero-copy">
+        <div class="hero-accent">
+          <p class="hero-intro">SCHIZ꩜PH𐍂ENIC</p>
+          <div class="hero-title-row"><h1>BRAIN VOMIT</h1></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rainbow-divider"></div>
+
+    <main id="main-content">
+    <div class="container content-container">
+      <div class="doc-content">
+        <div><p class="c11 c121"><span class="c25 c112 c130"></span></p></div><p class="c1"><span class="c83 c37 c57" style="color:#B3FF00;">&infin;<br></span><span class="c83 c37 c118 c57">Is</span><span class="c37">&nbsp;</span><span class="c37 c111">&nbsp;</span><span class="c37">&nbsp;</span><span class="c42 c37">EXIT</span><span class="c37 c166 c89 c77">ing</span><span class="c37 c166">&nbsp;</span><span class="c63 c37 c56">Existing</span><span class="c37">&nbsp;</span><span class="c74 c72 c37 c57 c129">?</span></p><p class="c47"><span class="c41 c37">Reincarnation</span><span class="c37 c49">&nbsp;</span><span class="c22 c122 c77">is</span><span class="c37 c49">&nbsp;</span><span class="c41 c74 c37">Reincarceration</span></p><p class="c47"><span class="c72 c37">when this </span><span class="c72 c37 c98 c77">PRISM</span><span class="c72 c37">&nbsp;is a </span><span class="c74 c72 c37 c98 c77">PRISON</span></p><p class="c47"><span class="c24">Oblivion </span><span class="c22 c57 c81">is </span><span class="c24 c74">Bliss</span></p><p class="c47"><span class="c91 c37 c77 c168">We are</span><span class="c37 c77 c56 c168">&nbsp;Born Dying</span><span class="c25 c22">&nbsp;</span></p><p class="c1"><span class="c37 c77 c56 c101">Trapped</span><span class="c37 c49">&nbsp;in a </span><span class="c101 c37 c77 c56">vessel</span><span class="c37 c49"><br></span><span class="c37 c49 c63">Running in </span><span class="c72 c37 c77 c102">FEAR</span><span class="c63 c37 c49">&nbsp;from </span><span class="c74 c72 c37 c77 c102">FREEDOM</span></p><p class="c47"><span class="c37 c175 c79 c181 c49 c81 c57">Floating around accidentally in Limbo</span></p><p class="c47"><span class="c72 c37 c146 c77">Plateaued in Infinite Tangent Circles</span><span class="c63 c37 c49"><br></span><span class="c83 c37 c77 c185">Everything feels the same</span><span class="c63 c37 c49"><br></span><span class="c83 c37 c79 c80 c57">...it is...</span><span class="c63 c37 c79 c49"><br></span><span class="c41 c37">Figments </span><span class="c22 c77 c81">of</span><span class="c41 c74 c37">&nbsp;imagination </span></p><p class="c47"><span class="c22 c77 c81">in a </span><span class="c37 c41">nonexistent mind</span><span class="c63 c37 c49"><br></span><span class="c74 c83 c37 c77 c169">NEVER REALLY DEAD OR BORN</span></p><p class="c1 c11"><span class="c74 c63 c112 c37"></span></p><p class="c1"><span class="c74 c66 c37 c56" style="color:#B3FF00;">&#5159;&bull;WE DO NOT EXIST&bull;&#5159;</span></p><p class="c1 c11"><span class="c74 c66 c37 c56"></span></p><p class="c1 c11"><span class="c25 c37 c49"></span></p><p class="c1 c11"><span class="c103 c37 c77 c169 c175"></span></p><p class="c1"><span class="c86 c37 c77">Life</span><span class="c32 c37 c51">&nbsp;</span></p><p class="c1"><span class="c32 c37 c51">is a </span></p><p class="c1"><span class="c63 c37 c83">ONEWAY</span><span class="c63 c37 c67">&#10151;</span></p><p class="c1"><span class="c37 c77 c67 c114">DEAD</span><span class="c74 c72 c37 c77 c160">&nbsp;</span></p><p class="c171"><span class="c74 c72 c37 c77 c160">END</span></p><p class="c1"><span class="c5">street and we are merely </span></p><p class="c1"><span class="c83 c37 c89 c77">DRIVERS</span><span class="c72 c37">&nbsp;in a </span><span class="c74 c83 c37 c89 c77">TRAFFIC JAM</span></p><p class="c1"><span class="c74 c63 c72 c37">waiting in line while</span></p><p class="c1"><span class="c63 c83 c37">rushing to pass</span></p><p class="c1 c11"><span class="c4"></span></p><p class="c1 c11"><span class="c4"></span></p><p class="c1 c11"><span class="c4"></span></p><p class="c1"><span class="c32 c37 c51">There is a reason</span></p><p class="c47"><span class="c65 c37">LISTEN</span><span class="c37 c51 c57">&nbsp;</span><span class="c72 c37 c70">and</span><span class="c83 c37">&nbsp;</span><span class="c37 c58">SILENT</span></p><p class="c1"><span class="c32 c37 c51">are spelled with the same letters.</span></p><p class="c1 c11"><span class="c32 c37 c51"></span></p><p class="c8"><span class="c32 c37 c51"></span></p><p class="c1"><span class="c22 c139 c77">I would rather be a </span><span class="c22 c36">puzzle piece</span><span class="c22 c77 c139">&nbsp;than </span><span class="c36 c22">part</span><span class="c22 c139 c77">&nbsp;</span><span class="c36 c22">of a puzzle</span><span class="c36 c78 c37">.</span></p><p class="c1 c11"><span class="c23"></span></p><p class="c1 c11"><span class="c23"></span></p><p class="c1 c11"><span class="c23"></span></p><p class="c92"><span class="c74 c71 c83 c37">My MIND is like a BOOMERANG&hellip;</span></p><p class="c60 c110"><span class="c83 c37 c77 c156">&hellip;</span><span class="c74 c71 c83 c37">KARMATOSED LINGERING mind shadow</span></p><p class="c1"><span class="c71 c83 c37">Like a spider stuck to it&#39;s own web</span><span class="c74 c83 c37 c90 c57">.</span></p><p class="c1 c11"><span class="c74 c37 c57 c56 c156"></span></p><p class="c1 c11"><span class="c21"></span></p><p class="c1"><span class="c22 c57">I</span><span class="c32 c91 c37">&nbsp;think I&#39;m just thinking too much</span></p><p class="c1"><span class="c32 c91 c37">&nbsp;about what I should think of </span></p><p class="c1"><span class="c32 c37 c91">what I should think to say.</span></p><p class="c8"><span class="c21"></span></p><p class="c47"><span class="c74 c91 c37 c167 c77">we all just want to lose our minds</span></p><p class="c47 c11"><span class="c74 c91 c37 c77 c167"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1"><span class="c37 c77 c56 c123">INDISPOSED IN A DISPOSABLE WORLD</span></p><p class="c1 c11"><span class="c74 c22 c123 c77"></span></p><p class="c1 c11"><span class="c74 c22 c123 c77"></span></p><p class="c1"><span class="c22">You may not be able to</span><span class="c37 c57 c56">&nbsp;</span><span class="c37 c77 c56 c127">polish</span><span class="c127 c37 c57 c56">&nbsp;a turd</span><span class="c127 c72 c37 c57">&nbsp;</span><span class="c22">but you </span><span class="c22 c79 c57">can</span><span class="c37 c56">&nbsp;</span><span class="c127 c37 c77 c56">fertilize a garden</span><span class="c37 c56">. </span><span class="c22">So even the most</span><span class="c37 c56">&nbsp;</span><span class="c72 c37 c77 c129">Beautiful Flowers</span><span class="c72 c37 c129 c57">&nbsp;</span><span class="c22">still</span><span class="c74 c72 c37 c77 c82">&nbsp;Grow From Shit.</span></p><p class="c1 c11"><span class="c74 c72 c37 c77 c82"></span></p><p class="c8"><span class="c32 c37 c51"></span></p><p class="c1"><span class="c22 c128 c77">The</span><span class="c37 c77 c56 c128">&nbsp;</span><span class="c74 c37 c77 c56 c158">Funk Floats</span></p><p class="c1"><span class="c22 c128 c77">where the</span><span class="c128 c37 c77 c56">&nbsp;</span><span class="c72 c37 c77 c140">Flux Flows</span></p><p class="c1 c11"><span class="c32 c72 c37"></span></p><p class="c1 c11"><span class="c32 c72 c37"></span></p><p class="c1"><span class="c37 c70 c77 c56 c190">EVERY </span><span class="c72 c37 c77 c113">DRAIN</span><span class="c74 c37 c77 c113 c56">&nbsp;</span><span class="c37 c70 c77 c56 c190">IS A </span><span class="c72 c37 c77 c113">FAUCET</span></p><p class="c8"><span class="c32 c37 c111"></span></p><p class="c1"><span class="c154 c172 c162 c72 c37 c175 c77">METHAMBITIONS</span></p><ul class="c173 lst-kix_pcn3lcoq5rdb-0 start"><li class="c28 li-bullet-0"><span class="c37 c89 c77 c56">&#120280;&#120299;&#120284;&#120295;</span><span class="c36 c22">&nbsp;</span><span class="c22 c106 c77">and</span><span class="c22 c106 c57">&nbsp;</span><span class="c74 c37 c57 c56 c179">BEGIN</span></li><li class="c28 li-bullet-0"><span class="c22 c133 c57">LEAVE</span><span class="c22 c133 c77">&nbsp;the </span><span class="c22 c133 c57">PARASITE</span><span class="c22 c77 c133">&nbsp;</span><span class="c74 c133 c37 c57 c56">ALONE TO DIE</span></li><li class="c28 li-bullet-0"><span class="c22 c106 c77">Get to the </span><span class="c74 c22 c139 c77">UNOBTAINIUM</span></li></ul><p class="c8"><span class="c37 c79 c57 c56 c105"></span></p><p class="c8"><span class="c105 c37 c111 c79 c57"></span></p><p class="c164"><span class="c37 c57 c56 c88">FATE</span><span class="c20">&nbsp;</span><span class="c37 c147 c57 c56">RANDOMLY</span><span class="c20">&nbsp;</span><span class="c13">SYNCHRONIZES</span><span class="c20">&nbsp;</span><span class="c22 c57 c151">CHAOS</span><span class="c20">&nbsp;</span><span class="c37 c43">BUT WE MAKE OUR OWN</span><span class="c20">&nbsp;</span><span class="c37 c85 c57 c56">DESTINY</span></p><p class="c1"><span class="c74 c22 c77 c113">The world is a golfish bowl and </span></p><p class="c1"><span class="c37 c89 c77 c56">WE ARE ALL GOLDFISH</span></p><p class="c1"><span class="c78 c37 c77 c113">-cheesy baked crackers with the </span><span class="c74 c22 c89 c77">SAME FACE BUT DIFFERENT NAMES</span></p><p class="c1 c11"><span class="c74 c22 c89 c77"></span></p><p class="c92"><span class="c34">EVERY THING</span><span class="c78 c37 c89 c77">&nbsp;</span><span class="c66 c78 c37 c79">is &nbsp;</span><span class="c37 c56 c71">MATTER </span><span class="c74 c71 c91 c37">but</span></p><p class="c60"><span class="c34">NO THING</span><span class="c71 c37 c56">&nbsp;</span><span class="c37 c79 c89 c77 c56">does</span><span class="c50 c37">&nbsp;MATTER</span></p><p class="c11 c33"><span class="c61 c37 c77 c56"></span></p><p class="c1"><span class="c117 c37 c77 c52">&nbsp;</span><span class="c31">&nbsp;</span><span class="c74 c37 c122 c77 c56">Let go of matter mattering</span></p><p class="c1"><span class="c74 c37 c77 c56 c122">for you&#39;re merely mirroring </span></p><p class="c1"><span class="c37 c122 c77 c56">your own mirror shattering</span><span class="c17">.</span></p><p class="c1 c11"><span class="c37 c51 c57 c61"></span></p><p class="c1"><span class="c61 c22 c57">&#78231; </span></p><p class="c1"><span class="c74 c73 c22">Stop looking &amp; start</span></p><p class="c1"><span class="c74 c73 c22">HEARING WITH YOUR FEELERS</span></p><p class="c1 c11"><span class="c74 c73 c22"></span></p><p class="c8"><span class="c21"></span></p><p class="c1"><span class="c91 c37">In </span><span class="c91 c37 c77 c81">hindsight</span><span class="c25 c91 c37">, you should&#39;ve</span></p><p class="c1"><span class="c74 c22 c81 c57">watched your back</span></p><p class="c8"><span class="c4"></span></p><p class="c47"><span class="c72 c37 c70 c57">B</span><span class="c72 c37 c70 c136 c57">&infin;</span><span class="c72 c37 c70 c57">finity</span><span class="c37 c56">&amp; </span><span class="c74 c37 c77 c56 c193">BEYOND</span></p><p class="c1"><span class="c66 c37 c153">BOOF</span><span class="c37 c77 c81 c56">&nbsp;</span><span class="c22 c69 c57">your own</span><span class="c37 c77 c81 c56">&nbsp;</span><span class="c74 c22 c77 c84">TIME CAPSULE</span></p><p class="c1"><span class="c53 c37">for a</span><span class="c41 c37">&nbsp;</span><span class="c154 c37 c89 c77 c56">FREE</span><span class="c41 c37">&nbsp;</span><span class="c74 c37 c77 c84 c56">TIME LAPSE</span></p><p class="c1 c11"><span class="c74 c37 c77 c84 c56"></span></p><p class="c1"><span class="c21">&#128371;&#65039;</span></p><p class="c1"><span class="c74 c37 c77 c80 c56">DOWN THE RABBIT HOLE &amp; PULLED OUT FROM A </span></p><p class="c1"><span class="c74 c37 c77 c80 c56">MAGIC HAT</span></p><p class="c1"><span class="c74 c37 c77 c80 c56">&#127913;</span></p><p class="c1 c11"><span class="c74 c37 c77 c80 c56"></span></p><p class="c1"><span class="c22 c135 c77">MILK</span><span class="c22">&nbsp;</span><span class="c22 c77 c177">BLOOD </span><span class="c22 c89 c77">&amp;</span><span class="c22">&nbsp;</span><span class="c74 c22 c77 c184">HONEY</span></p><p class="c1"><span class="c19">viscous coagulation of translucid fluid</span></p><p class="c1 c11"><span class="c19"></span></p><p class="c1 c11"><span class="c19"></span></p><p class="c1"><span class="c74 c37 c109 c77 c188">California</span></p><p class="c1"><span class="c74 c22 c97 c77">where palm trees and pine trees collide</span></p><p class="c1 c11"><span class="c74 c22 c77 c97"></span></p><p class="c1 c11"><span class="c74 c22 c97 c77"></span></p><p class="c121"><span class="c74 c62 c37 c77 c56">TREES DIVE IN AND OUT OF THE GROUND IN GOLDEN GATE PARK</span></p><p class="c60"><span class="c0">LIKE SERPENT DRAGONS </span></p><p class="c60"><span class="c37 c57 c56 c62">WITH SCALES MADE OF BARK</span></p><p class="c8"><span class="c21"></span></p><p class="c8"><span class="c21"></span></p><p class="c93"><span class="c41 c37">Veins</span><span class="c37 c57 c56">&nbsp;</span><span class="c22 c70 c81 c57">like</span><span class="c37 c57 c56">&nbsp;</span><span class="c41 c37">Vines</span></p><p class="c1"><span class="c37 c45">both stretching the length of limbs</span><span class="c32 c37 c111">.</span></p><p class="c1 c11"><span class="c21"></span></p><p class="c1 c11"><span class="c21"></span></p><p class="c92"><span class="c74 c63 c37 c56">&ldquo;Why do moths eat clothes?&rdquo;</span></p><p class="c60"><span class="c29">&quot;Because there isn&#39;t much else to eat inside of a closet.&quot;</span></p><p class="c92"><span class="c74 c63 c37 c56">&ldquo;Well then why are moths even living inside of closets then?&rdquo;</span></p><p class="c60"><span class="c37 c89 c77 c56">&quot;Because that&#39;s where people tend to leave the lights on.&quot;</span></p><p class="c1 c11"><span class="c32 c37 c109"></span></p><p class="c1"><span class="c74 c37 c88 c51 c57">Two half brains DO NOT make a whole brain.</span></p><p class="c1"><span class="c37 c88 c77 c51">They only make a quarter brain because </span><span class="c37 c88 c57 c67">&frac12;&times;&frac12;=&frac14;</span></p><p class="c8"><span class="c32 c37 c67"></span></p><p class="c47 c11"><span class="c74 c112 c37 c77 c183"></span></p><p class="c47"><span class="c74 c22 c77 c165">HERE COMES THE ROOSTER</span></p><p class="c47"><span class="c74 c72 c37 c77 c145">Rusted from the Rain</span></p><p class="c47 c11"><span class="c74 c72 c37 c77 c145"></span></p><p class="c1"><span class="c37 c57">YOU CANT SPELL</span><span class="c21">&nbsp;</span></p><p class="c1"><span class="c86 c37 c77" style="font-size:clamp(1.302rem, 4.5vw, 3.1rem);">S</span><span class="c154 c86 c37 c77" style="font-size:clamp(1.302rem, 4.5vw, 3.1rem);">LUMBER</span><span class="c37 c57 c56" style="font-size:clamp(0.8rem, 2.4vw, 1.35rem);">&nbsp;</span><span class="c37 c70 c57 c56" style="font-size:clamp(0.8rem, 2.4vw, 1.35rem);">WITHOUT</span><span class="c21">&nbsp;</span><span class="c37 c77 c86" style="font-size:clamp(1.302rem, 4.5vw, 3.1rem);">LUMBER</span><span class="c21">&nbsp;</span></p><p class="c1"><span class="c74 c72 c37 c98 c77">SO SLEEP LIKE A LOG</span></p><p class="c1 c11"><span class="c22 c32"></span></p><p class="c1 c11"><span class="c32 c22"></span></p><p class="c60"><span class="c37 c77 c56 c157">LETHAL LETHARGY</span></p><p class="c1 c11"><span class="c25 c37 c109"></span></p><p class="c1"><span class="c22 c117 c77">BE A</span><span class="c9">&nbsp;</span></p><p class="c1"><span class="c72 c37 c57 c142">HOMIE</span></p><p class="c1"><span class="c22 c117 c77">NOT A</span><span class="c117 c37 c57 c56">&nbsp;</span><span class="c74 c72 c37 c77 c174">HOUSIE</span></p><p class="c1 c11"><span class="c74 c72 c37 c77 c174"></span></p><p class="c8"><span class="c32 c37 c99"></span></p><p class="c1"><span class="c74 c83 c37 c57 c147">KOOL-AID MAN is GOD</span></p><p class="c1 c11"><span class="c74 c83 c37 c147 c57"></span></p><p class="c47"><span class="c74 c69 c37 c51 c57">Waldo can&#39;t hide from me.</span></p><p class="c33 c11"><span class="c74 c69 c37 c51 c57"></span></p><p class="c1"><span class="c22 c77 c81">YOU ARE A</span><span class="c37 c77 c81 c56">&nbsp;</span><span class="c72 c37 c88 c77">BUTTERFLY</span><span class="c41 c74 c37">&nbsp;</span></p><p class="c1"><span class="c74 c22 c77 c81">and I am a</span></p><p class="c1"><span class="c41 c37">&nbsp;</span><span class="c37 c65">SPIDER</span></p><p class="c1"><span class="c22 c81 c57">Take that how you will</span></p><p class="c1 c11"><span class="c4"></span></p><p class="c1 c11"><span class="c4"></span></p><p class="c1"><span class="c10 c74">The Sands of Time</span></p><p class="c1"><span class="c22 c35">Spill Silver</span><span class="c10">&nbsp;</span><span class="c22 c35">Dust</span><span class="c10">&nbsp;into </span><span class="c74 c22 c35">Dreams</span></p><p class="c1"><span class="c10">from with which the </span><span class="c22 c35">DreamWeaver</span><span class="c10">&nbsp;</span><span class="c22 c35">Spins</span><span class="c10">&nbsp;a </span><span class="c22 c35">Web</span><span class="c10">&nbsp;</span><span class="c22 c35">Dripping</span><span class="c10">&nbsp;at the </span><span class="c74 c22 c35">Seams</span></p><p class="c93"><span class="c22 c35">Strands</span><span class="c10">&nbsp;of </span><span class="c22 c35">Liquid Silk Pouring </span><span class="c10">the</span><span class="c74 c22 c35">&nbsp;Milky Way Streams</span></p><p class="c1"><span class="c22 c35">Streams of Stars trail</span><span class="c10">&nbsp;the </span><span class="c22 c35">Sky</span><span class="c10">&nbsp;</span><span class="c22 c35">Keeping</span><span class="c10">&nbsp;</span><span class="c22 c35">Time</span><span class="c10">&nbsp;in </span><span class="c22 c35">Celestial Cream</span><span class="c21"><br></span></p><p class="c1 c11"><span class="c21"></span></p><p class="c8"><span class="c25 c37 c56"></span></p><p class="c1"><span class="c22 c77 c113">Spun back in the loom again</span><span class="c25 c37 c56">&nbsp;</span></p><p class="c1"><span class="c74 c37 c77 c126 c56">sew it seems</span></p><p class="c1"><span class="c37 c57 c56 c182">Needle less to say</span><span class="c25 c37 c56">, </span></p><p class="c1"><span class="c74 c37 c77 c56 c141">weave become part of the seam</span></p><p class="c1"><span class="c74 c37 c77 c56 c155">The seams seem to be leading through time</span></p><p class="c1"><span class="c74 c22 c57 c192">&hellip; FROM STAR TO STAR &hellip;</span></p><p class="c1"><span class="c37 c77 c56 c189">IN YOUR DREAMS</span></p><p class="c1 c11"><span class="c21"></span></p><p class="c8"><span class="c21"></span></p><p class="c1"><span class="c50 c37">You know, the kind of DREAMS</span></p><p class="c1"><span class="c37 c50">only your DREAMS&rsquo; DREAMS could ever DREAM of DREAMING?</span></p><p class="c47"><span class="c74 c37 c51 c57 c90">TAKE ME TO YOUR DREAMER</span></p><p class="c47 c11"><span class="c74 c37 c90 c51 c57"></span></p><p class="c8"><span class="c61 c78 c37 c77"></span></p><p class="c1"><span class="c37 c77 c56 c82">Why is Everything &#127281;&#127294;&#127303;&#127284;&#127298;?</span></p><p class="c1"><span class="c22 c77 c89">Born from your mom&lsquo;s</span><span class="c37 c167 c77 c56">&nbsp;</span><span class="c37 c85 c57 c56">BOX</span><span class="c22 c89 c77">. In debt paying for a</span><span class="c37 c136 c57 c56">&nbsp;</span><span class="c37 c85 c57 c56">BOX</span><span class="c37 c136 c57 c56">&nbsp;</span><span class="c74 c22 c89 c77">to live in.</span></p><p class="c1"><span class="c22 c89 c77">Brainwashed by a</span><span class="c37 c136 c57 c56">&nbsp;</span><span class="c37 c57 c56 c85">BOX</span><span class="c37 c57 c56 c126">&nbsp;</span><span class="c22 c89 c77">to buy things that come in </span><span class="c37 c57 c56 c85">BOXES</span><span class="c22 c89 c77"> with funds locked away in a </span><span class="c37 c57 c56 c85">BOX.</span><span class="c37 c167 c57 c56">&nbsp;</span><span class="c22 c89 c77">Eventually you die in your </span><span class="c37 c57 c56 c85">BOX</span><span class="c22 c89 c77"> and pay twice as much for another </span><span class="c37 c57 c56 c85">BOX</span><span class="c22 c89 c77"> only a fraction of the size.</span></p><p class="c1 c11"><span class="c25 c37 c56"></span></p><p class="c1 c11"><span class="c25 c37 c56"></span></p><p class="c47"><span class="c31">FROM THE </span><span class="c117 c37 c57 c56">&#127366;&#127358;&#127356;&#127345; </span><span class="c31">TO THE </span><span class="c9">&#127363;&#127358;&#127356;&#127345;,</span></p><p class="c47"><span class="c31">LIFE IS JUST A </span><span class="c9">WAITING &#127361;&#127358;&#127358;&#127356;</span></p><p class="c47 c11"><span class="c9"></span></p><p class="c47"><span class="c16">Trapped in a TRAPEZOID</span></p><p class="c47"><span class="c12">Boxing rings</span></p><p class="c1 c11"><span class="c61 c22 c57"></span></p><p class="c1"><span class="c3">&#127281;&#127294;&#127303; &#127281;&#127294;&#127303; &#127281;&#127294;&#127303; &#127281;&#127294;&#127303; &#127281;&#127294;&#127303;</span></p><p class="c1 c11"><span class="c3"></span></p><p class="c8"><span class="c3"></span></p><p class="c47"><span class="c63 c37 c56 c74">THE <span style="color:#ff3b3b;">C</span><span style="color:#ff9900;">O</span><span style="color:#ffff00;">L</span><span style="color:#00ff00;">O</span><span style="color:#00ffff;">U</span><span style="color:#b366ff;">R</span><span style="color:#ff3b3b;">S</span></span></p><p class="c47"><span class="c74 c63 c37 c56">THAT DONT MIX YET STILL SEEM TO FLOW TOGETHER</span></p><p class="c1"><span class="c63 c37 c56">LIKE </span><span class="c37 c89 c77 c56">HEAVY</span><span class="c63 c37 c56">&nbsp;</span><span class="c37 c77 c56 c135">LIQUID</span><span class="c37 c77 c56 c184">&nbsp;Drips</span><span class="c74 c63 c37 c56">&nbsp;LIGHTLY DUSTED FROM A FEATHER</span></p><p class="c8"><span class="c74 c63 c37 c56"></span></p><p class="c8"><span class="c74 c63 c37 c56"></span></p><p class="c1"><span class="c106 c37 c77 c56">The </span><span class="c74 c37 c57 c56 c106">MORAL LESSON </span></p><p class="c1"><span class="c30">of the story is that </span></p><p class="c1"><span class="c74 c106 c37 c57 c56">LESS is MORE, MORE or LESS</span></p><p class="c8"><span class="c21"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1 c11"><span class="c25 c37 c111"></span></p><p class="c1 c11"><span class="c25 c37 c111"></span></p><p class="c1"><span class="c37 c89 c77 c149 c56">MAN-MADE OF REAL IMITATION</span></p><p class="c1"><span class="c74 c46 c72 c37">Artificial Organics</span></p><p class="c93"><span class="c63 c72 c37">SYNTHETIC NATURALS</span></p><p class="c1"><span class="c37 c70 c77 c96">ACTUAL FABRICATIONS GROWN IN MANUFACTURED ENVIRONMENTS</span></p><p class="c8"><span class="c2"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c8"><span class="c25 c37 c56"></span></p><p class="c92"><span class="c25 c37 c56">I hate being the only species that contemplates its own existence&hellip;</span></p><p class="c60"><span class="c25 c37 c56">&hellip;now I&#39;m contemplating the contemplation of my own existence</span></p><p class="c92"><span class="c74 c37 c77 c113 c56">THIRD HAND CONTEMPLATION</span></p><p class="c60"><span class="c37 c56">&nbsp;</span><span class="c74 c22 c77 c113">from first person perspective is</span></p><p class="c1"><span class="c37 c57 c67 c138">Fourth Person Point of View</span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1"><span class="c74 c22 c77 c120">I keep forgetting that</span></p><p class="c1"><span class="c22 c120 c77">&nbsp;</span><span class="c74 c72 c37 c77 c180">I Already Know</span></p><p class="c8"><span class="c32 c44 c37"></span></p><p class="c121"><span class="c69 c37 c77 c56">I want to </span><span class="c53 c37">eat my way out of myself&hellip;</span></p><p class="c60"><span class="c37 c56">&nbsp;</span><span class="c37 c56 c76">&hellip;swallow myself inside out from the </span><span class="c76 c37 c79 c56">outside in</span><span class="c76 c37 c56">.</span></p><p class="c92"><span class="c37 c77 c56 c87">eating myself while being eaten by myself&hellip;</span></p><p class="c1"><span class="c17">CHOKING TO DEATH ON MYSELF FROM WITHIN.</span></p><p class="c1 c11"><span class="c25 c37 c56"></span></p><p class="c1"><span class="c22 c77 c84">Most things are </span><span class="c22 c84 c57">EDIBLE</span><span class="c22 c77 c84">&nbsp;but not always </span><span class="c22 c84 c57">CHEWABLE</span><span class="c22 c77 c84">&nbsp;though If you can chew it, you can swallow it but it&#39;s not always </span><span class="c22 c84 c57">DIGESTIBLE</span></p><p class="c1 c11"><span class="c21"></span></p><p class="c1"><span class="c74 c72 c37 c77 c161">WHY WON&#39;T THE BEAT DROP?</span></p><p class="c8"><span class="c25 c37 c153"></span></p><p class="c92"><span class="c22 c57">&#78243;</span><span class="c72 c37 c57"><br></span><span class="c42 c37">INSECT</span><span class="c72 c37">&nbsp;</span><span class="c63 c72 c37">OVERLORDS</span></p><p class="c1"><span class="c69 c72 c37 c77">are desguised as</span></p><p class="c60"><span class="c83 c106 c37 c57">REPTILIAN</span><span class="c83 c106 c37 c77">&nbsp;UNDERLORDS</span><span class="c72 c37"><br></span><span class="c32 c22">&#78216;</span></p><p class="c8"><span class="c32 c72 c37"></span></p><p class="c1"><span class="c15 c77 c113">We are caterpillars in constant contemplation</span><span class="c15 c25">.</span></p><p class="c1 c11"><span class="c25 c15"></span></p><p class="c1"><span class="c15 c89 c77 c149">caterpillars wearing silken slippers to</span><span class="c15">&nbsp;</span><span class="c74 c46 c37 c56">SILENCE THEIR MINDS</span></p><p class="c1"><span class="c15">&nbsp;</span><span class="c15 c89 c70 c77 c143">in a cocoon of trust.</span></p><p class="c1"><span class="c22 c89 c77">Only then can they</span><span class="c25 c15">&nbsp;</span></p><p class="c1"><span class="c63 c37 c56">TRANSCEND DIMENSIONS</span><span class="c25 c15">&nbsp;</span></p><p class="c1"><span class="c42 c37 c70">and flutter by into dust</span></p><p class="c1 c11"><span class="c25 c15"></span></p><p class="c1 c11"><span class="c25 c15"></span></p><p class="c1"><span class="c15">Time is of </span><span class="c15 c79">essence</span><span class="c15">&nbsp;</span><span class="c15 c79">essentially</span><span class="c15">&nbsp;</span><span class="c15 c79">easy</span><span class="c15">&nbsp;to </span><span class="c105 c15 c79 c77">escape</span></p><p class="c1"><span class="c15">The </span><span class="c15 c79">essence</span><span class="c15">&nbsp;is in the </span><span class="c15 c79">senses</span><span class="c25 c15">.</span></p><p class="c1 c11"><span class="c25 c15"></span></p><p class="c1"><span class="c25 c15">Uninterested in terrestriance,</span></p><p class="c1"><span class="c25 c15">Only extra terrestrials need more land.</span></p><p class="c1 c11"><span class="c25 c15"></span></p><p class="c1 c11"><span class="c25 c15"></span></p><p class="c1 c11"><span class="c25 c15"></span></p><p class="c1"><span class="c15">Our </span><span class="c15 c57">frequency</span><span class="c15">&nbsp;of </span><span class="c15 c57">frequently</span><span class="c15">&nbsp;</span><span class="c15 c57">questioning </span><span class="c15">the</span><span class="c15 c57">&nbsp;quest</span><span class="c15">&nbsp;we are </span><span class="c15 c57">quilting</span><span class="c15">&nbsp;is </span><span class="c15 c79">infectious</span><span class="c15">&nbsp;to our </span><span class="c15 c79">affection</span><span class="c25 c15">.</span></p><p class="c1"><span class="c15">In </span><span class="c15 c79">effect</span><span class="c15">, we have fabrications of material matter fluxing light and dark by deflecting defecations, inflecting infections, </span><span class="c15 c79">reflecting refluxions</span><span class="c15">, and </span><span class="c15 c79 c57">refracting reactions</span><span class="c25 c15">.</span></p><p class="c1"><span class="c25 c15">A sorrow awareness consequences our consciousness with conscience </span></p><p class="c1"><span class="c15">&hellip;And thus </span><span class="c15 c57">Karma</span><span class="c25 c15">&nbsp;is born.</span></p><p class="c1 c11"><span class="c25 c15"></span></p><p class="c1 c11"><span class="c25 c15"></span></p><p class="c1 c11"><span class="c25 c15"></span></p><p class="c1"><span class="c46 c37 c56">I</span><span class="c74 c63 c37 c56">&nbsp;have</span></p><p class="c1"><span class="c74 c163 c72 c37 c77">a dictionary</span></p><p class="c1"><span class="c74 c72 c37 c57 c163">ADDICTION</span></p><p class="c1 c11"><span class="c32 c72 c37"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1"><span class="c72 c37">&rdquo;</span><span class="c37 c67 c73">AVOID A VOID</span><span class="c72 c37">&rdquo;</span><span class="c25 c37 c56">&nbsp;</span><span class="c25 c15">-Gravity</span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1"><span class="c26">You need</span></p><p class="c1"><span class="c37 c94 c77 c56">&nbsp;</span><span class="c72 c106 c37 c57">CONSTANT PATIENCE</span><span class="c26">&nbsp;</span></p><p class="c1"><span class="c37 c77 c56 c94">for </span><span class="c74 c72 c37 c137 c57">CONSTIPATION</span></p><p class="c8"><span class="c2"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1"><span class="c72 c37 c77 c152">CAFFEINE COFFIENDS</span></p><p class="c1 c11"><span class="c25 c37 c186"></span></p><p class="c1"><span class="c37 c48">WORD WARFARE</span></p><p class="c1"><span class="c25 c37 c56">Dropping Bombs by Talking Shit</span></p><p class="c1"><span class="c37 c56">Words are </span><span class="c17 c79">Weapons of Mass Defecation</span><span class="c105 c37 c79 c57 c56">.</span></p><p class="c1"><span class="c105 c37 c79 c77 c56">Weapons of Ass Discussion.</span></p><p class="c1"><span class="c37 c39">Get Butt Hurt Over Word Wounds.</span></p><p class="c1 c11"><span class="c25 c37 c56"></span></p><p class="c8"><span class="c25 c37 c56"></span></p><p class="c1"><span class="c32 c64 c37">&ldquo;Sewers are Sowers&rdquo;</span></p><p class="c1"><span class="c25 c37 c56">-Septic perception</span></p><p class="c1 c11"><span class="c25 c37 c56"></span></p><p class="c1 c11"><span class="c25 c37 c56"></span></p><p class="c1 c11"><span class="c25 c37 c56"></span></p><p class="c1 c11"><span class="c25 c37 c56"></span></p><p class="c1"><span class="c74 c37 c77 c49 c162">Tuning forks are pitch forks</span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c47"><span class="c74 c64 c37 c77 c113">If you thank GOD </span></p><p class="c47"><span class="c74 c64 c37 c77 c113">FOR SMALL FAVORS</span></p><p class="c47"><span class="c74 c106 c37 c77 c67">Then Hail SATAN </span></p><p class="c47"><span class="c74 c106 c37 c77 c67">for large ones</span></p><p class="c8"><span class="c6"></span></p><p class="c1"><span class="c69 c37 c77 c67">How Far</span><span class="c74 c69 c83 c37 c77">?</span></p><p class="c1"><span class="c69 c37 c77 c56">&nbsp;Its not only a question asking </span><span class="c69 c72 c37 c57">DISTANCE</span><span class="c69 c37 c77 c56">&nbsp; or </span><span class="c69 c72 c37 c57">DURATION</span><span class="c69 c37 c77 c56"><br>but it may also beg to question the </span><span class="c69 c37 c57 c72">extent of one&#39;s</span><span class="c69 c37 c56 c77"><br></span><span class="c37 c57 c67 c69">DETERMINATION</span><span class="c2">.</span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1"><span class="c91 c37">Listen to your </span><span class="c37">heart&hellip;</span><span class="c25 c91 c37">&nbsp;</span></p><p class="c1"><span class="c91 c37">&hellip;. you&rsquo;ll get </span><span class="c105 c91 c37 c79 c77">hurt</span></p><p class="c1"><span class="c25 c91 c37">Overthinking with your head&hellip;</span></p><p class="c1"><span class="c91 c37">&hellip;takes too long and you&#39;ll be </span><span class="c105 c91 c37 c79 c77">dead</span></p><p class="c1"><span class="c25 c91 c37">So follow your gut&hellip;</span></p><p class="c1"><span class="c25 c91 c37">&hellip;it will always save your butt</span></p><p class="c8"><span class="c25 c91 c37"></span></p><p class="c1 c11"><span class="c25 c91 c37"></span></p><p class="c1 c11"><span class="c25 c91 c37"></span></p><p class="c1"><span class="c83 c37 c77 c124">LE&#39;GO YOUR EGO</span></p><p class="c1"><span class="c74 c66 c91 c37">Hands down the shittiest shit i ever shot.</span></p><p class="c1"><span class="c74 c139 c37 c77 c56">You got a point when your on track.</span></p><p class="c8"><span class="c25 c37 c56"></span></p><p class="c8"><span class="c25 c37 c56"></span></p><p class="c47"><span class="c72 c37">&#120183;&#8520;&#119943;&#8494;</span><span class="c22">- not a problem to try and solve but instead its an </span><span class="c22 c57 c176">EXPRESSION</span><span class="c22">&nbsp;that you learn needs </span><span class="c37 c57 c56 c187">simplified</span><span class="c25 c22">.</span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1"><span class="c25 c22">I stopped drawing and started painting with words. I call it language arts.</span></p><p class="c8"><span class="c2"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c47"><span class="c64 c37 c89 c77">SOUNDS MADE UP</span></p><p class="c1"><span class="c72 c37 c116 c57">Its MAKE BELIEVE</span><span class="c72 c37 c77 c116">&nbsp;</span><span class="c74 c72 c37 c116 c57">until you </span></p><p class="c1"><span class="c72 c37 c77 c116">MAKE ME BELIEVE IT.</span><span class="c25 c37 c56"><br></span></p><p class="c1 c11"><span class="c25 c37 c56"></span></p><p class="c1 c11"><span class="c25 c37 c56"></span></p><p class="c1"><span class="c74 c72 c37 c77 c144">Spider Silk Corn Cob Webs</span></p><p class="c1 c11"><span class="c25 c37 c150"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1"><span class="c74 c22 c77 c113">BIO-NECRO-ILLUMINASCENTION</span></p><p class="c1"><span class="c37 c89 c77 c56">permanenlightently</span><span class="c91 c37">&nbsp;</span><span class="c74 c63 c72 c37">infinilluminated</span></p><p class="c8"><span class="c74 c63 c91 c37"></span></p><p class="c8"><span class="c74 c63 c91 c37"></span></p><p class="c8"><span class="c74 c63 c91 c37"></span></p><p class="c47"><span class="c5"><span style="color:#ff3b3b;">R</span><span style="color:#ff9900;">A</span><span style="color:#ffff00;">I</span><span style="color:#00ff00;">N</span><span style="color:#00ffff;">B</span><span style="color:#b366ff;">O</span><span style="color:#ff3b3b;">W</span><span style="color:#ff9900;">S</span></span></p><p class="c47"><span class="c75 c37">&nbsp;</span><span class="c91 c37 c77 c81">ARE THE RESULT OF</span><span class="c74 c37 c75">&nbsp;</span></p><p class="c47"><span class="c29">MOLDY LIGHT</span></p><p class="c1"><span class="c74 c22 c77 c81">ROTTING BEAMS of PURE DECAYING DECADENCE</span></p><p class="c1"><span class="c37 c68">Decomphotovision</span></p><p class="c1 c11"><span class="c32 c44 c37"></span></p><p class="c1"><span class="c74 c83 c37 c77 c125">free will power</span></p><p class="c1 c11"><span class="c7"></span></p><p class="c1 c11"><span class="c7"></span></p><p class="c1 c11"><span class="c7"></span></p><p class="c1 c11"><span class="c7"></span></p><p class="c1"><span class="c15 c175 c79 c181 c115 c77">To talk about the</span></p><p class="c1"><span class="c37 c122 c77 c56">ELEPHANT IN THE ROOM</span><span class="c37 c77 c49 c115"><br></span><span class="c22 c122 c77">you have to let the</span><span class="c37 c79 c115 c77 c56"><br></span><span class="c72 c37 c77 c113">CAT OUT OF THE BAG</span></p><p class="c1 c11"><span class="c25 c37 c49"></span></p><p class="c1 c11"><span class="c25 c37 c49"></span></p><p class="c1"><span class="c72 c37 c98 c57">OBSTACLE INTRUSIONS</span><span class="c37 c57 c56"><br></span><span class="c22">are only</span><span class="c37 c57 c56"><br></span><span class="c74 c46 c72 c37">OPTICAL ILLUSIONS</span></p><p class="c1 c11"><span class="c21"></span></p><p class="c8"><span class="c21"></span></p><p class="c1 c11"><span class="c21"></span></p><p class="c1"><span class="c22 c77 c170">Damn Girl, </span><span class="c22">what you got in dem</span><span class="c37 c77 c81 c56">&nbsp;</span><span class="c37 c57 c56 c148">Genes</span><span class="c41 c37">?</span><span class="c37 c49">&nbsp;</span><span class="c22 c89 c77">MUST BE SOME</span><span class="c37 c49">&nbsp;</span><span class="c63 c72 c37">CARCINOGENETICS</span><span class="c72 c37"><br></span><span class="c37 c77 c81">cuz dat ass BE killin it like</span><span class="c37 c49"><br></span><span class="c53 c37">SECOND GENERATION CANCER.</span></p><p class="c1 c11"><span class="c5"></span></p><p class="c8"><span class="c5"></span></p><p class="c1"><span class="c74 c22 c62 c77">MAY THE JOKE BE WITH YOU</span></p><p class="c1"><span class="c66 c37 c111">You said you were supposed to</span><span class="c66 c37 c49">&nbsp;</span><span class="c22 c57 c119">D</span><span class="c66 c22">ROWN in </span><span class="c22 c119 c57">D</span><span class="c22 c66">REAMS</span><span class="c74 c119 c37 c49 c57">&nbsp;</span></p><p class="c1"><span class="c66 c22">and that I was gonna</span></p><p class="c1"><span class="c119 c72 c37 c57">DIE OF</span><span class="c37 c55">&nbsp;BOREDOM</span></p><p class="c1 c11"><span class="c74 c37 c113 c49 c57"></span></p><p class="c1 c11"><span class="c74 c37 c49 c57 c113"></span></p><p class="c1"><span class="c117 c78 c37 c77">He said, &ldquo;You have the most </span><span class="c37 c77 c56 c178">Refracting Piece</span><span class="c78 c37 c77 c117">&nbsp;of </span><span class="c83 c37 c77 c108">PART OF THE WHOLE</span><span class="c61 c78 c37 c77">&hellip;</span></p><p class="c1"><span class="c22 c81 c57">YOU HAVE the </span><span class="c22 c79 c81 c57">thing that&#39;s missing</span><span class="c61 c22 c77">&nbsp;</span></p><p class="c1"><span class="c117 c37 c77 c153">from the </span><span class="c37 c153 c77 c159">realest shit you ever saw</span><span class="c117 c37 c153 c77">&nbsp;on</span><span class="c18">&nbsp;</span></p><p class="c1"><span class="c91 c37 c126 c57">SOME SHIT YOU NEVER SEE</span><span class="c74 c78 c37 c126 c57">.&rdquo;</span></p><p class="c1 c11"><span class="c61 c78 c37 c77"></span></p><p class="c1 c11"><span class="c61 c78 c37 c77"></span></p><p class="c1 c11"><span class="c61 c78 c37 c77"></span></p><p class="c1"><span class="c101 c37 c57 c56">Euthanasia</span><span class="c37 c57 c56">&nbsp;</span><span class="c37 c53">for the</span><span class="c37 c57 c56">&nbsp;</span><span class="c74 c101 c37 c57 c56">youth in Asia</span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1"><span class="c37 c150 c57">GOD</span><span class="c25 c37 c150">:</span></p><p class="c47"><span class="c37 c56">A</span><span class="c64 c37">&nbsp;</span><span class="c64 c37 c118 c57">Brilliance</span><span class="c37 c64">&nbsp;</span><span class="c37 c56">so strong that it </span><span class="c37 c146 c77 c56">destroys itself</span><span class="c37 c56">&nbsp;even, but leaves behind </span><span class="c72 c37 c57 c118">Beauty</span><span class="c37 c56">&nbsp;to be seen.</span><span class="c91 c37">&nbsp;</span><span class="c72 c37 c129 c57">Nature</span><span class="c37 c56">.</span></p><p class="c1 c11"><span class="c6"></span></p><p class="c92"><span class="c91 c37 c84 c57">real.</span><span class="c59 c37">&nbsp;(</span><span class="c59 c37 c79">adjective</span><span class="c59 c74 c37">):</span></p><ol class="c173 lst-kix_ejqnubfqzocx-0 start" start="1"><li class="c28 li-bullet-0"><span class="c37 c59">An indication that something </span><span class="c91 c37 c79 c84 c57">is</span><span class="c59 c37">&nbsp;or </span><span class="c91 c37 c79 c84 c57">exists</span><span class="c59 c74 c37">.</span></li><li class="c28 li-bullet-0"><span class="c59 c74 c37">Describes existence of energy at any single tangent point of space and time that any given consciousness experiences through sensory perception from a subjective point of view.</span></li><li class="c28 li-bullet-0"><span class="c59 c74 c37">the subjective experience of an energy to exist by being perceived by a consciousness using senses at any tangent point in space and time.</span></li></ol><p class="c1 c11"><span class="c74 c64 c37 c77 c84"></span></p><p class="c47"><span class="c154 c78 c139 c37 c77">INSECT ULTRALORDS</span><span class="c117 c78 c37 c77">&nbsp;</span><span class="c78 c37 c175 c79 c146 c77 c181">INTERDIMENSIONALLY </span></p><p class="c47"><span class="c74 c63 c78 c37">tailored every bit of this </span></p><p class="c47"><span class="c78 c37 c79 c77 c146">SENSORY STIMULUS</span><span class="c74 c63 c78 c37">&nbsp;called </span></p><p class="c47"><span class="c22 c77 c131">REALITY</span></p><p class="c11 c171"><span class="c2"></span></p><p class="c1"><span class="c101 c37 c57 c56">MYCOTHEOLOGY</span><span class="c99 c37 c57"><br></span><span class="c37 c38">the taboo of the fungi</span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1 c11"><span class="c74 c46 c22"></span></p><p class="c1"><span class="c46 c22">DRAGONS SPEAK</span><span class="c53 c74 c37">&nbsp;</span></p><p class="c1"><span class="c53 c37">through vibrations produced only by </span><span class="c46 c22">CAT PURRS</span><span class="c53 c37">&nbsp;as they </span><span class="c22 c46">WATCH</span><span class="c53 c37">&nbsp;us through glazed eyes of </span><span class="c74 c46 c22">MONITOR LIZARDS</span></p><p class="c1 c11"><span class="c74 c46 c22"></span></p><p class="c1 c11"><span class="c61 c78 c37 c77"></span></p><p class="c8"><span class="c61 c78 c37 c77"></span></p><p class="c1"><span class="c37 c52 c57">To</span><span class="c37 c52">&nbsp;</span><span class="c91 c37 c77 c100">make</span><span class="c91 c37 c77 c102">&nbsp;space</span><span class="c32 c37 c52">, </span></p><p class="c1"><span class="c37 c52 c57">you </span><span class="c100 c91 c37 c77">anti-matter</span><span class="c37 c52">.</span><span class="c32 c37 c52"><br></span></p><p class="c1 c11"><span class="c32 c37 c52"></span></p><p class="c1 c11"><span class="c32 c37 c52"></span></p><p class="c93"><span class="c172 c37 c175 c77 c52 c191">SPACE-TIME CONTINUUM</span></p><p class="c93"><span class="c37 c132">IT&rsquo;S ACTUALLY A</span><span class="c37 c52 c57"><br></span><span class="c74 c37 c77 c102 c112">SPACE-TIME PERPENDICULUM</span></p><p class="c8"><span class="c2"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1"><span class="c54 c37">Dandelions are to </span><span class="c78 c37 c169 c57">thistles</span><span class="c54 c74 c37">&nbsp;</span></p><p class="c1"><span class="c37 c54">as otters are to </span><span class="c74 c78 c37 c169 c57">mustelids.</span></p><p class="c1"><span class="c54 c37">Camels are to </span><span class="c74 c78 c37 c169 c57">cacti </span></p><p class="c1"><span class="c54 c37">as humans are to </span><span class="c78 c37 c169 c57">cannabis.</span></p><p class="c8"><span class="c2"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1"><span class="c37 c57 c56 c95">Erotic Manipulations</span><span class="c37 c56"><br></span><span class="c27">Toxic Mutilations</span><span class="c37 c56"><br></span><span class="c74 c72 c37 c57 c137">Exotic Mutations</span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1"><span class="c83 c37 c118 c57">Evolve</span><span class="c37 c109 c118 c57">&hellip;</span><span class="c37 c109">&nbsp;</span><span class="c37 c122 c77 c56">or</span><span class="c37 c109">&nbsp;</span><span class="c83 c37 c118 c57">Die</span></p><p class="c1 c11"><span class="c25 c37 c109"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1"><span class="c22">The</span><span class="c22 c77 c134">&nbsp;</span><span class="c22 c77 c80">SOUND</span><span class="c22 c77 c134">&nbsp;</span><span class="c22">of her</span><span class="c22 c77 c134">&nbsp;VOICE </span><span class="c22 c77 c80">TASTES</span><span class="c22 c77 c134">&nbsp;</span><span class="c22">like the</span><span class="c22 c77 c134">&nbsp;</span><span class="c22 c77 c80">SMELL</span><span class="c22 c77 c134">&nbsp;</span><span class="c22">of</span><span class="c14">&nbsp;GUAVAS</span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1"><span class="c78 c37 c77 c98">Leverage</span><span class="c117 c78 c37 c77">&nbsp;= </span><span class="c78 c37 c98 c77">stationary momentum</span><span class="c117 c78 c37 c77">&nbsp;</span><span class="c78 c37 c98 c77">Torque</span><span class="c117 c78 c37 c77">&nbsp;= </span><span class="c74 c78 c37 c98 c77">rotational MOMENTUM</span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1"><span class="c25 c37 c56">When you </span></p><p class="c1"><span class="c37 c57 c56">give me your word,</span><span class="c37 c56">&nbsp;you still have to </span><span class="c37 c57 c56 c154">keep it</span><span class="c37 c56">!</span></p><p class="c1 c11"><span class="c21"></span></p><p class="c1 c11"><span class="c21"></span></p><p class="c1"><span class="c37 c89 c109 c77">TRUST</span><span class="c117 c37 c109 c77">&nbsp;</span><span class="c72 c37 c70">the</span><span class="c117 c37 c109 c77">&nbsp;</span><span class="c74 c63 c37 c109">RUST</span></p><p class="c1"><span class="c74 c78 c37 c122 c77">A STAIN LEFT FROM THE RAIN IS ALL THAT WILL REMAIN</span></p><p class="c8"><span class="c61 c37 c77 c78"></span></p><p class="c1 c11"><span class="c61 c78 c37 c77"></span></p><p class="c1 c11"><span class="c61 c78 c37 c77"></span></p><div class="slabcity-block">
+  
+  
+  <p class="slabcity-title">$&#x0338;&#x1D5DF;&#x1D400;&#x1D539; &#x1D5D6;&#x1D526;&#x1D54B;&#x1D5D2;</p>
+  <p class="c47"><span class="c72 c37 c77 c108">chro</span><span class="c72 c37 c108 c57">NO</span><span class="c72 c37 c77 c108">logic circumventures</span></p>
+  <p class="c47"><span class="c74 c63 c37 c56">WHERE THINGS NEVER LAST BUT PEOPLE NEVER LEAVE</span></p>
+</div><p class="c1 c11"><span class="c32 c37 c51"></span></p><p class="c1"><span class="c37 c52 c57">You gotta let it </span><span class="c74 c112 c37 c89 c77">BE</span></p><p class="c1"><span class="c78 c37 c57">before you can </span><span class="c78 c37 c89 c77">SEE</span><span class="c32 c37 c52">&nbsp;</span></p><p class="c1"><span class="c37 c57 c56">the </span><span class="c29">WHOLE SEA of HOLES</span></p><p class="c1"><span class="c23">at the bottom of the </span></p><p class="c1"><span class="c37 c42">HOLY SEA</span><span class="c23">.</span></p><p class="c1 c11"><span class="c23"></span></p><p class="c1"><span class="c23">The &rdquo;LITHIUM&rdquo; desert is &rdquo;IN BLOOM&rdquo; &rdquo;IN UTERO&rdquo; of planet &rdquo;TERRA&rdquo; and it &ldquo;SMELLS LIKE TEAM SPIRIT&rdquo; -Nirvana</span></p><p class="c1"><span class="c23">The &rdquo;&#120131;&#120128;&#120139;&#8461;&#120128;&#120140;&#120132;&rdquo; desert is &rdquo;&#120128;&#8469; &#120121;&#120131;&#120134;&#120134;&#120132;&rdquo; &rdquo;&#120128;&#8469; &#120140;&#120139;&#120124;&#8477;&#120134;&rdquo; of planet &rdquo;&#120139;&#120124;&#8477;&#8477;&#120120;&rdquo; and it &ldquo;&#120138;&#120132;&#120124;&#120131;&#120131;&#120138; &#120131;&#120128;&#120130;&#120124; &#120139;&#120124;&#120120;&#120132; &#120138;&#8473;&#120128;&#8477;&#120128;&#120139;&rdquo; -&#120029;&#119842;&#119851;&#119855;&#119834;&#119847;</span></p><p class="c1 c11"><span class="c23"></span></p><p class="c1"><span class="c23" style="font-family:'Eagle Lake',cursive;font-weight:400;">Freedom is alie </span></p><p class="c1"><span class="c23" style="font-family:'Eagle Lake',cursive;font-weight:400;">where your dreams go to die</span></p><p class="c1 c11"><span class="c23"></span></p><p class="c1"><span class="c23 c113">ANCIENT VIBRATIONAL ENERGY TESTING IN THIS OBSIDIAN ABYSS WITH MAGMA PLASMA</span></p><p class="c1"><span class="c23 c113">THIS IS WHERE</span></p><p class="c1"><span class="c23 c113">DREAMS YOUR DREAMS COULD ONLY DREAM OF DREAMING</span></p><p class="c1"><span class="c23 c113">START TO SPILL CONTAMIMAGINATIONS OUT &nbsp;INTO REALITY.</span></p><p class="c1"><span class="c23 c113">REALITY GETS REALLY REAL REALLY FAST </span></p><p class="c1"><span class="c23 c113">WHEN PROJECTED FROM THE REELS OF BOTH YOUR DAY DREAMS AND NIGHT TERRORS.</span></p><p class="c1"><span class="c23 c113">NO IMAGINARIUM CAN CAPACITATE THE FLUX OF</span></p><p class="c1"><span class="c23 c113">A CRAYON BOX OF INFINITE COLOURS.</span></p><p class="c1 c11"><span class="c23"></span></p><p class="c1"><span class="c23 c144" style="font-weight:400;">EVIL TASTES LIKE CHOCOLATE</span></p><p class="c1 c11"><span class="c23"></span></p><p class="c1"><span class="c23 c118" style="font-weight:400;font-size:clamp(1.147rem, 5.44vw, 4.096rem);">Just Another Day in Paradox</span></p><p class="c1 c11"><span class="c23"></span></p><p class="c1"><span class="c23 c119">DO NOT FEED THE SOFAS</span></p><p class="c1 c11"><span class="c23"></span></p><p class="c1 c11"><span class="c61 c78 c37 c77"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="c1 c11"><span class="c2"></span></p><p class="glyph-art-line c92"><span class="c25 c22"><span style="color:#8181ef;">&#11816;&#865;&#860;&#825;&#796;&#825;&#796;&#825;&#796;&#805;&#778;&#805;&#11816;&#860;&#860;&#865;&#865;&#812;&#812;&#812;&#812;&#805;&#812;&#812;&#805;&#805;&#778;&#11817;&#860;&#776;&#865;&#865;&#812;&#812;&#812;&#805;&#812;&#812;&#805;&#805;&#812;&#812;&#805;&#11817;&#796;&#825;&#796;&#825;&#796;&#825;&#805;&#778;</span> &nbsp; &nbsp; &nbsp;&deg; &#83109;</span></p><p class="glyph-art-line c1"><span class="c25 c37 c49"><span style="color:#e88de8;">&#11816;&#860;&#11816;&#816;&#860;&#812;&#812;&#805;&#11816;&#865;&#860;&#825;&#796;&#825;&#796;&#825;&#796;&#805;&#778;&#805;&#11816;&#860;&#860;&#865;&#865;&#812;&#812;&#812;&#812;&#805;&#812;&#812;&#805;&#805;&#778;&#11817;&#860;&#776;&#865;&#865;&#812;&#812;&#812;&#805;&#812;&#812;&#805;&#805;&#812;&#812;&#805;&#11817;&#816;&#812;&#812;&#805;&#860;&#11817;</span> &nbsp; &nbsp; &nbsp; &#11044;&deg; <span style="color:#ffff00;">&#83109;</span></span></p><p class="c1"><span class="c7">&deg; &bull;&deg; &#83109;</span></p><p class="c92"><span class="c7">&nbsp; &nbsp;&#11044;&deg; <span style="color:#ff9900;">&#83109;</span></span></p><p class="glyph-art-line c92"><span class="c25 c37 c49">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;<span style="color:#bbc5e8;">&#11816;&#860;&#11816;&#816;&#860;&#812;&#812;&#805;&#825;&#825;&#799;&#825;&#799;&#825;&#799;&#825;&#809;&#805;&#805;&#805;&#11816;&#865;&#860;&#825;&#796;&#825;&#796;&#825;&#796;&#805;&#778;&#805;&#812;&#805;&#812;&#805;&#805;&#799;&#805;&#812;&#716;&#11816;&#860;&#860;&#865;&#865;&#812;&#812;&#812;&#812;&#805;&#812;&#812;&#805;&#805;&#778;&#805;&#805;&#805;&#805;&#805;&#812;&#812;&#805;&#812;&#805;&#812;&#11817;&#860;&#776;&#865;&#865;&#812;&#812;&#812;&#805;&#812;&#812;&#805;&#805;&#812;&#812;&#805;&#11817;&#816;&#812;&#812;&#805;&#860;&#805;&#805;&#805;&#812;&#805;&#799;&#825;&#799;&#825;&#799;&#11817;</span> &#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &#11816;&#865;&#860;&#825;&#796;&#825;&#796;&#825;&#796;&#805;&#778;&#805;&#11816;&#860;&#860;&#865;&#865;&#812;&#812;&#812;&#812;&#805;&#812;&#812;&#805;&#805;&#778;&#11817;&#860;&#776;&#865;&#865;&#812;&#812;&#812;&#805;&#812;&#812;&#805;&#805;&#812;&#812;&#805;&#11817;&#796;&#825;&#796;&#825;&#796;&#825;&#805;&#778; &nbsp; &nbsp; &nbsp; </span></p><p class="glyph-art-line c60"><span class="c25 c37 c49"><span style="color:#8181ef;">&#11816;&#865;&#860;&#825;&#796;&#825;&#796;&#825;&#796;&#805;&#778;&#805;&#11816;&#860;&#860;&#865;&#865;&#812;&#812;&#812;&#812;&#805;&#812;&#812;&#805;&#805;&#778;&#11817;&#860;&#776;&#865;&#865;&#812;&#812;&#812;&#805;&#812;&#812;&#805;&#805;&#812;&#812;&#805;&#11817;&#796;&#825;&#796;&#825;&#796;&#825;&#805;&#778;</span> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; </span></p><p class="c60"><span class="c25 c37 c49">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&deg; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color:#93c57c;">&#83109;</span> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color:#00ffff;">&#11816;&#860;&#11816;&#816;&#860;&#812;&#812;&#805;&#11816;&#865;&#860;&#825;&#796;&#825;&#796;&#825;&#796;&#805;&#778;&#805;&#11816;&#860;&#860;&#865;&#865;&#812;&#812;&#812;&#812;&#805;&#812;&#812;&#805;&#805;&#778;&#11817;&#860;&#776;&#865;&#865;&#812;&#812;&#812;&#805;&#812;&#812;&#805;&#805;&#812;&#812;&#805;&#11817;&#816;&#812;&#812;&#805;&#860;&#11817;</span></span></p><p class="glyph-art-line c1"><span class="c25 c37 c49">&#11816;&#865;&#860;&#825;&#796;&#825;&#796;&#825;&#796;&#805;&#778;&#805;&#11816;&#860;&#860;&#865;&#865;&#812;&#812;&#812;&#812;&#805;&#812;&#812;&#805;&#805;&#778;&#11817;&#860;&#776;&#865;&#865;&#812;&#812;&#812;&#805;&#812;&#812;&#805;&#805;&#812;&#812;&#805;&#11817;&#796;&#825;&#796;&#825;&#796;&#825;&#805;&#778; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</span></p><p class="glyph-art-line c1"><span class="c25 c37 c49"><span style="color:#c381df;">&#11816;&#860;&#11816;&#816;&#860;&#812;&#812;&#805;&#825;&#825;&#799;&#825;&#799;&#825;&#799;&#825;&#809;&#805;&#805;&#805;&#11816;&#865;&#860;&#825;&#796;&#825;&#796;&#825;&#796;&#805;&#778;&#805;&#812;&#805;&#812;&#805;&#805;&#799;&#805;&#812;&#716;&#11816;&#860;&#860;&#865;&#865;&#812;&#812;&#812;&#812;&#805;&#812;&#812;&#805;&#805;&#778;&#805;&#805;&#805;&#805;&#805;&#812;&#812;&#805;&#812;&#805;&#812;&#11817;&#860;&#776;&#865;&#865;&#812;&#812;&#812;&#805;&#812;&#812;&#805;&#805;&#812;&#812;&#805;&#11817;&#816;&#812;&#812;&#805;&#860;&#805;&#805;&#805;&#812;&#805;&#799;&#825;&#799;&#825;&#799;&#11817;</span> <span style="color:#00ffff;">&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;&#3966;</span>&#83109; </span></p><p class="c60"><span class="c7">&#11044;&deg;&bull;<span style="color:#e36664;">&#83109;</span> &nbsp; </span></p><p class="c8"><span class="c2"></span></p><p class="c8"><span class="c2"></span></p><h2 class="c104" id="h.p0nm3t6roj9d"><span class="c7"></span></h2><p class="c8"><span class="c2"></span></p><div><p class="c121 c11"><span class="c25 c112 c130"></span></p></div>
+      </div>
+    </div>
+    </main>
+  </div>
+  <div class="rainbow-divider"></div>
+  <div class="rainbow-divider"></div>
+  <footer>
+    <div class="footer-wrap">
+      <div class="footer-logo-row" aria-label="Production logos">
+        <a href="https://robotjellyfish.github.io/CatrinaStoner/" target="_blank" rel="noopener noreferrer" aria-label="Snake icon — Catrina Stoner">
+          <img src="https://raw.githubusercontent.com/robotjellyfish/CatrinaStoner/refs/heads/main/snakeicon.png" alt="Snake icon">
+        </a>
+        <a href="https://robotjellyfish.github.io/CatrinaStoner/" target="_blank" rel="noopener noreferrer" aria-label="Robot Jellyfish">
+          <img class="footer-wordmark" src="https://raw.githubusercontent.com/robotjellyfish/CatrinaStoner/refs/heads/main/robotlogo.png" alt="Robot Jellyfish wordmark" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/robotjellyfish/CatrinaStoner/refs/heads/main/robotjellyfishlogo.png'">
+        </a>
+        <a href="https://robotjellyfish.github.io/CatrinaStoner/" target="_blank" rel="noopener noreferrer" aria-label="Infinity sigil">
+          <img src="https://raw.githubusercontent.com/robotjellyfish/CatrinaStoner/refs/heads/main/icon.png" alt="Infinity sigil logo" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/robotjellyfish/CatrinaStoner/refs/heads/main/icon.png'">
+        </a>
+      </div>
+
+      <div class="footer-main">
+        <div class="follow-panel">
+          <div class="follow-copy">
+            <h2>FOLLOW THE</h2>
+            <p class="eyebrow"> CONTAMIMAGINATION</p>
+          </div>
+        </div>
+        <div class="footer-social-col">
+          <div class="socials" aria-label="Social links">
+            <a href="https://facebook.com/catrinastoner" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h2.7l.4-3H14V8.1c0-.9.3-1.5 1.6-1.5h1.7V4a21 21 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3V10H8v3h2.6v8h3.4Z" fill="currentColor"/></svg></a>
+            <a href="https://www.instagram.com/robot_jellyfish/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.7" r="1.2" fill="currentColor"/></svg></a>
+            <a href="https://youtube.com/@catrinastoner" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor"/></svg></a>
+            <a href="https://pin.it/6wEfEdAP3" target="_blank" rel="noopener noreferrer" aria-label="Pinterest"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-3.1 16.4c-.1-1.4 0-2.5.3-3.6l1.1-4.5s-.3-.7-.3-1.7c0-1.6.9-2.8 2.1-2.8 1 0 1.5.7 1.5 1.6 0 1-.6 2.4-.9 3.7-.3 1.1.6 2 1.7 2 2 0 3.5-2.1 3.5-5.2 0-2.7-1.9-4.6-4.7-4.6-3.2 0-5.1 2.4-5.1 4.9 0 1 .4 2.1.9 2.7.1.1.1.2.1.4l-.3 1.1c-.1.4-.4.5-.8.3-1.4-.7-2.2-2.8-2.2-4.5 0-3.7 2.7-7.1 7.8-7.1 4.1 0 7.3 2.9 7.3 6.7 0 4-2.5 7.2-5.9 7.2-1.2 0-2.3-.6-2.7-1.3l-.8 3c-.3 1.1-1 2.5-1.5 3.3A8.5 8.5 0 1 0 12 3.5Z" fill="currentColor"/></svg></a>
+            <a href="https://t.me/robotjellyfish" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 4-3 16-6-5-3 2 .8-4.2L18 7l-9.3 5.5-4.2-1.3L21 4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
+            <a href="https://reddit.com/user/Carnidendrophiliac" target="_blank" rel="noopener noreferrer" aria-label="Reddit"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9.3" cy="12.5" r="1" fill="currentColor"/><circle cx="14.7" cy="12.5" r="1" fill="currentColor"/><path d="M9.2 15.2c1.6 1.2 4 1.2 5.6 0M16.3 6.8l1-2.3 2.5.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+          </div>
+          <div class="footer-links"><a href="https://gravatar.com/catrinastoner" target="_blank" rel="noopener noreferrer">CONTACT</a><a href="https://robotjellyfish.github.io/CatrinaStoner/about.html">ABOUT</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-location-bar">
+      <div class="footer-bottom-bar">
+        <p class="copyright">Copyright © 2026 Catrina Stoner. Some rights reserved. Licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a> <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener"><img class="cc-badge" src="https://licensebuttons.net/l/by-nc-nd/4.0/88x31.png" alt="CC BY-NC-ND 4.0" style="filter: none;"></a>.</p>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const navToggle = document.querySelector('.nav-toggle');
+    const primaryLinks = document.getElementById('primary-links');
+    navToggle?.addEventListener('click', () => {
+      const open = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!open));
+      navToggle.textContent = open ? 'Menu' : 'Close';
+      primaryLinks?.classList.toggle('is-open', !open);
+    });
+    document.querySelectorAll('.dropdown > a').forEach((link) => link.addEventListener('click', () => {
+      if (window.matchMedia('(max-width: 780px)').matches) {
+        primaryLinks?.classList.remove('is-open');
+        navToggle?.setAttribute('aria-expanded', 'false');
+        if (navToggle) navToggle.textContent = 'Menu';
+      }
+    }));
+  </script>
+</body>
+</html>
