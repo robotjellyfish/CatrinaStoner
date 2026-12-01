@@ -1,9 +1,6 @@
 ![contamimagination](https://robotjellyfish.github.io/CatrinaStoner/contamimagination.jpg)
 
 <div align="center">
-  
-| ![icon](https://robotjellyfish.github.io/CatrinaStoner/black%20icon.png) | ![icon](https://robotjellyfish.github.io/CatrinaStoner/snakeicon.png) | ![icon](https://robotjellyfish.github.io/CatrinaStoner/icon.png) |
-| :-: | :-: | :-: |
 
 
   
