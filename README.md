@@ -5,7 +5,6 @@
 [𝗛𝗢𝗠𝗘](https://robotjellyfish.github.io/CatrinaStoner/) • [𝗣𝗛𝗢𝗧𝗢𝗚𝗥𝗔𝗣𝗛𝗬](https://photos.app.goo.gl/pp1PdFq5dbE7Q2XaA) • [ᵀᴴᴱ𝗔𝗥𝗧HIVE](https://robotjellyfish.github.io/CatrinaStoner/arthive.html) • [𝗕𝗥𝗔𝗜𝗡 𝗩𝗢𝗠𝗜𝗧](https://robotjellyfish.github.io/CatrinaStoner/brainvomit.html) • [𝗣𝗢𝗘𝗠𝗦](https://robotjellyfish.github.io/CatrinaStoner/poems.html) • [𝗕𝗟𝗢𝗚](https://catrinastoner.blogspot.com) • [ᵀᴴᴱ𝗩𝗘𝗦𝗣𝗔 𝗩𝗘𝗗𝗔](https://sites.google.com/view/thevespaveda)
 
 ![contamimagination](https://robotjellyfish.github.io/CatrinaStoner/contamimagination.jpg)
-## A DIGITALLY FOSSILIZED MONTAGALOGUE
 
 
 # ⸨̹̜̹̜̹̜̥̥̊͜͡⸨̬̬̬̬̥̬̬̥̥̊͜͜͡͡⸩̬̬̬̥̬̬̥̥̬̬̥̈͜͡͡⸩̜̹̜̹̜̹̥̊    •° ⸨̬͜⸨̹̜̹̜̹̜̥̥̊̈͜͡⸨̬̬̬̬̥̬̬̥̥̊̈͜͜͡͡⸩̬̬̬̥̬̬̥̥̬̬̥̈̈̈͜͡͡⸩̰̬̬̥̬̬̬̬̈̈͜⸩  ⬤•  ⸨͜⸨̰̬̬̥̹̹̟̹̟̹̟̹̩̥̥̥͜⸨̹̜̹̜̹̜̥̥̬̥̬̥̥̟̥̬̊͜͡ˌ⸨̬̬̬̬̥̬̬̥̥̥̥̥̥̥̬̬̥̬̥̬̊͜͜͡͡⸩̬̬̬̥̬̬̥̥̬̬̥̈͜͡͡⸩̰̬̬̥̥̥̥̬̥̟̹̟̹̟͜⸩   ཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾཾ𔒥  ⸨̬͜⸨̹̜̹̜̹̜̥̥̊̈͜͡⸨̬̬̬̬̥̬̬̥̥̊̈͜͜͡͡⸩̬̬̬̥̬̬̥̥̬̬̥̈̈̈͜͡͡⸩̰̬̬̥̬̬̬̬̈̈͜⸩       ⸨̹̜̹̜̹̜̥̥̊͜͡⸨̬̬̬̬̥̬̬̥̥̊͜͜͡͡⸩̬̬̬̥̬̬̥̥̬̬̥̈͜͡͡⸩̜̹̜̹̜̹̥̊
@@ -17,12 +16,8 @@
 
 
 
-</div>
 
-# CATRINA STONER | 𐍂❍ᖲ꩜ᡶ•Ꭻ℮𝕃ꛚჄꝻⅈ𑂘𐪘
-ARTIST • PHOTOGRAPHER • RESEARCHER • ARCHIVIST
-
-<div align="center">
+# | 𐍂❍ᖲ꩜ᡶ•Ꭻ℮𝕃ꛚჄꝻⅈ𑂘𐪘 
   
 [CONTACT](https://gravatar.com/catrinastoner) | [ABOUT](https://robotjellyfish.github.io/CatrinaStoner/about.html)
 
@@ -38,7 +33,5 @@ ARTIST • PHOTOGRAPHER • RESEARCHER • ARCHIVIST
 ----
 ----
 
-<img src="https://robotjellyfish.github.io/CatrinaStoner/icon.png" width="140" alt="Robot Jellyfish infinity sigil" />
-###### *Copyright © 2026 Catrina Stoner. Some rights reserved. Licensed under the [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)*
-
+<img src="https://robotjellyfish.github.io/CatrinaStoner/black%20icon.png" width="20" valign="middle" alt="" /> *Copyright © 2026 Catrina Stoner. Some rights reserved. Licensed under the [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)*
 
