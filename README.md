@@ -30,12 +30,17 @@
 
 </div>
 
+<div align="left">
+  
+### ⸨̹̜̹̜̹̜̥̥̊͜͡⸨̬̬̬̬̥̬̬̥̥̊͜͜͡͡⸩̬̬̬̥̬̬̥̥̬̬̥̈͜͡͡⸩̜̹̜̹̜̹̥̊⬤•⬤• ⸨͜⸨̰̬̬̥̹̹̟̹̟̹̟̹̩̥̥̥͜⸨̹̜̹̜̹̜̥̥̬̥̬̥̥̟̥̬̊͜͡ˌ⸨̬̬̬̬̥̬̬̥̥̥̥̥̥̥̬̬̥̬̥̬̊͜͜͡͡⸩̬̬̬̥̬̬̥̥̬̬̥̈͜͡͡⸩̰̬̬̥̥̥̥̬̥̟̹̟̹̟͜⸩        •
+
+</div>
 
 
 <div align="center">
   
 ----
-# <img src="https://robotjellyfish.github.io/CatrinaStoner/robot.png" width="40" valign="middle" alt="" /> 𐍂❍ᖲ꩜ᡶ•Ꭻ℮𝕃ꛚჄꝻⅈ𑂘𐪘
+# <img src="https://robotjellyfish.github.io/CatrinaStoner/robot.png" width="70" valign="middle" alt="" /> 𐍂❍ᖲ꩜ᡶ•Ꭻ℮𝕃ꛚჄꝻⅈ𑂘𐪘
 
 [CONTACT](https://gravatar.com/catrinastoner) | [ABOUT](https://robotjellyfish.github.io/CatrinaStoner/about.html)
 
