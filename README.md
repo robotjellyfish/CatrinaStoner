@@ -37,7 +37,6 @@
 
 ----
 [CONTACT](https://gravatar.com/catrinastoner) | [ABOUT](https://robotjellyfish.github.io/CatrinaStoner/about.html)
-
 [![Facebook](https://img.shields.io/badge/-catrinastoner-1877F2?style=flat&logo=facebook&logoColor=white)](https://facebook.com/catrinastoner)
 [![Instagram](https://img.shields.io/badge/-robot__jellyfish-E4405F?style=flat&logo=instagram&logoColor=white)](https://www.instagram.com/robot_jellyfish/)
 [![YouTube](https://img.shields.io/badge/-catrinastoner-FF0000?style=flat&logo=youtube&logoColor=white)](https://youtube.com/@catrinastoner)
