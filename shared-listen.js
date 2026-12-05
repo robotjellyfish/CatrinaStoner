@@ -6,10 +6,7 @@
   }
 
   const target = document.querySelector(controls.dataset.ttsTarget);
-  const playButton = controls.querySelector('[data-tts-play]');
-  const pauseButton = controls.querySelector('[data-tts-pause]');
-  const stopButton = controls.querySelector('[data-tts-stop]');
-  const voiceSelect = controls.querySelector('[data-tts-voice]');
+  const button = controls.querySelector('[data-tts-toggle]');
   const status = controls.querySelector('[data-tts-status]');
   const synth = window.speechSynthesis;
   let chunks = [];
@@ -21,39 +18,29 @@
     if (status) status.textContent = message;
   };
 
-  const setButtons = (playing) => {
-    playButton.disabled = playing;
-    pauseButton.disabled = !playing;
-    stopButton.disabled = stopped;
+  const setButton = (playing) => {
+    button.textContent = playing ? '⏸' : '▶';
+    button.setAttribute('aria-label', playing ? 'Pause narration' : 'Listen to this page');
+    button.setAttribute('aria-pressed', String(playing));
   };
 
   const voiceScore = (voice) => {
     const name = voice.name.toLowerCase();
+    const lang = voice.lang.toLowerCase();
     let score = 0;
-    if (name.includes('british racing green')) score += 1000;
-    if (name.includes('google uk english')) score += 900;
-    if (name.includes('uk english')) score += 800;
-    if (voice.lang.toLowerCase() === 'en-gb') score += 700;
-    if (name.includes('daniel')) score += 650;
-    if (voice.lang.toLowerCase().startsWith('en')) score += 100;
+    if (name.includes('british racing green')) score += 2000;
+    if (name.includes('google uk english')) score += 1800;
+    if (name.includes('british')) score += 1600;
+    if (name.includes('daniel')) score += 1500;
+    if (lang === 'en-gb') score += 1400;
+    if (name.includes('clear') || name.includes('natural')) score += 250;
+    if (lang.startsWith('en')) score += 100;
     return score;
   };
 
   const refreshVoices = () => {
     voices = synth.getVoices().filter((voice) => voice.lang.toLowerCase().startsWith('en'));
-    if (!voiceSelect || !voices.length) return;
-    const previous = voiceSelect.value;
-    voiceSelect.replaceChildren();
     voices.sort((a, b) => voiceScore(b) - voiceScore(a) || a.name.localeCompare(b.name));
-    voices.forEach((voice) => {
-      const option = document.createElement('option');
-      option.value = voice.voiceURI;
-      option.textContent = `${voice.name} (${voice.lang})`;
-      voiceSelect.append(option);
-    });
-    const preferred = voices[0];
-    voiceSelect.value = voices.some((voice) => voice.voiceURI === previous) ? previous : preferred.voiceURI;
-    voiceSelect.disabled = false;
   };
 
   const getText = () => {
@@ -82,19 +69,23 @@
     return result;
   };
 
+  const finish = () => {
+    stopped = true;
+    index = 0;
+    setButton(false);
+    setStatus('Ready to listen');
+  };
+
   const speakNext = () => {
     if (stopped || index >= chunks.length) {
-      stopped = true;
-      index = 0;
-      setButtons(false);
-      setStatus('Ready to listen');
+      finish();
       return;
     }
 
     const utterance = new SpeechSynthesisUtterance(chunks[index]);
-    const selectedVoice = voices.find((voice) => voice.voiceURI === voiceSelect?.value);
-    if (selectedVoice) utterance.voice = selectedVoice;
-    utterance.rate = 1.12;
+    if (voices[0]) utterance.voice = voices[0];
+    utterance.lang = voices[0]?.lang || 'en-GB';
+    utterance.rate = 1.05;
     utterance.pitch = 1;
     utterance.volume = 1;
     utterance.onend = () => {
@@ -103,8 +94,7 @@
     };
     utterance.onerror = (event) => {
       if (event.error !== 'canceled' && event.error !== 'interrupted') {
-        stopped = true;
-        setButtons(false);
+        finish();
         setStatus('Speech could not be played');
       }
     };
@@ -112,40 +102,29 @@
     setStatus(`Reading section ${index + 1} of ${chunks.length}`);
   };
 
-  playButton.addEventListener('click', () => {
+  button.addEventListener('click', () => {
     if (synth.paused && !stopped) {
       synth.resume();
+      setButton(true);
       setStatus(`Reading section ${index + 1} of ${chunks.length}`);
       return;
     }
-    if (!stopped) return;
+    if (!stopped) {
+      synth.pause();
+      setButton(false);
+      setStatus('Paused');
+      return;
+    }
     chunks = makeChunks(getText());
     if (!chunks.length) return;
     stopped = false;
     index = 0;
-    setButtons(true);
+    setButton(true);
     speakNext();
-  });
-
-  pauseButton.addEventListener('click', () => {
-    if (!stopped) {
-      synth.pause();
-      setStatus('Paused');
-      pauseButton.disabled = true;
-      playButton.disabled = false;
-    }
-  });
-
-  stopButton.addEventListener('click', () => {
-    synth.cancel();
-    stopped = true;
-    index = 0;
-    setButtons(false);
-    setStatus('Ready to listen');
   });
 
   synth.addEventListener?.('voiceschanged', refreshVoices);
   refreshVoices();
+  setButton(false);
   window.addEventListener('beforeunload', () => synth.cancel());
-  setButtons(false);
 })();
