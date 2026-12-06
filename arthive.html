@@ -288,6 +288,40 @@
       user-select: none;
     }
 
+    /* DYNAMIC ARCHIVE SORTING */
+    .arthive-controls { margin: 0 auto 1rem; }
+    .sort-bar { display: flex; align-items: center; justify-content: center; gap: 0.75rem; flex-wrap: wrap; margin: 0.75rem 0 1.2rem; }
+    .sort-label, .glossary-title { color: var(--lime-green); font-family: 'Roboto Condensed', sans-serif; font-weight: 700; letter-spacing: 0.1em; font-size: 0.85rem; }
+    .sort-select, .archive-search input, #glossary-filter { background: rgba(0,0,0,0.86); color: white; border: 1px solid var(--school-bus-yellow); padding: 0.5rem 0.7rem; font-family: 'Roboto Condensed', sans-serif; font-size: 0.85rem; }
+    .sort-select { cursor: pointer; }
+    .sort-select:focus, .archive-search input:focus, #glossary-filter:focus { outline: 2px solid var(--electric-blue); outline-offset: 2px; }
+    .archive-search { display: flex; align-items: center; gap: 0.55rem; flex: 1 1 300px; max-width: 560px; }
+    .archive-search input { min-width: 0; flex: 1; border-color: rgba(255,255,255,0.35); }
+    .archive-search button, #clear-keyword { background: var(--dark-purple); color: var(--lime-green); border: 1px solid var(--hot-pink); padding: 0.48rem 0.7rem; font-family: 'Roboto Condensed', sans-serif; cursor: pointer; white-space: nowrap; }
+    .archive-search button:hover, #clear-keyword:hover { color: var(--electric-blue); border-color: var(--electric-blue); }
+    .sub-panel { border: 1px solid rgba(255,255,255,0.22); background: rgba(10,0,25,0.78); padding: 0.9rem; margin-bottom: 1.3rem; border-radius: 8px; }
+    #medium-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem 0.8rem; }
+    #medium-nav a { color: var(--lime-green); text-decoration: none; font-family: 'Roboto Condensed', sans-serif; font-size: 0.82rem; letter-spacing: 0.07em; padding: 0.25rem 0.45rem; }
+    #medium-nav a:hover { color: var(--electric-blue); text-decoration: underline; }
+    .glossary-header { display: flex; align-items: center; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 0.8rem; }
+    #glossary-filter { flex: 1 1 220px; border-color: rgba(255,255,255,0.3); }
+    .chip-grid { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .glossary-chip { background: rgba(35,15,65,0.9); color: #fff; border: 1px solid var(--hot-pink); border-radius: 999px; padding: 0.3rem 0.65rem; font-family: 'Roboto Condensed', sans-serif; font-size: 0.76rem; cursor: pointer; }
+    .glossary-chip:hover, .glossary-chip.active { background: var(--hot-pink); color: white; border-color: var(--yellow-alert); }
+    .alpha-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; padding-bottom: 0.7rem; margin-bottom: 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.22); }
+    .alpha-bar a { color: var(--electric-blue); text-decoration: none; font-weight: 700; padding: 0.15rem 0.4rem; }
+    .alpha-bar a:hover { color: var(--yellow-alert); background: rgba(0,221,255,0.12); }
+    .index-columns { list-style: none; padding: 0; margin: 0; columns: 3 220px; column-gap: 1.4rem; text-align: left; }
+    .index-columns li { break-inside: avoid; padding: 0.2rem 0; font-size: 0.86rem; }
+    .index-columns a { color: white; text-decoration: none; }
+    .index-columns a:hover { color: var(--yellow-alert); }
+    .index-meta { color: var(--lime-green); opacity: 0.78; font-size: 0.72rem; }
+    .empty-state { padding: 2rem 1rem; color: var(--yellow-alert); border: 1px dashed var(--hot-pink); }
+    .archive-card-title { position: absolute; left: 0; right: 0; bottom: 0; padding: 0.5rem 0.35rem 0.35rem; color: white; background: linear-gradient(transparent, rgba(0,0,0,0.92)); font-family: 'Roboto Condensed', sans-serif; font-size: 0.78rem; text-align: left; opacity: 0; transition: opacity 0.2s ease; }
+    .gallery-item { position: relative; }
+    .gallery-item:hover .archive-card-title, .gallery-item:focus .archive-card-title { opacity: 1; }
+    @media (max-width: 640px) { .archive-search { flex-basis: 100%; max-width: none; } .index-columns { columns: 2 160px; } }
+
     /* LIGHTBOX (unchanged except minor spacing) */
     .lightbox {
       display: none;
@@ -456,125 +490,49 @@
 <div class="arthive-header container">
   <img class="arthive-poison-image" src="arthive-header.png" alt="Surreal collection of creatures and objects">
   <p class="medium-prompt">PICK YOUR POISON</p>
-  <div class="medium-selector">
-    <a href="#acrylic" class="medium-btn">Acrylic</a>
-    <a href="#charcoal" class="medium-btn">Charcoal</a>
-    <a href="#colored-pencil" class="medium-btn">Colored Pencil</a>
-    <a href="#digital" class="medium-btn">Digital</a>
-    <a href="#ink" class="medium-btn">Ink</a>
-    <a href="#graphite" class="medium-btn">Graphite</a>
-    <a href="#oil-pastel" class="medium-btn">Oil Pastel</a>
-    <a href="#watercolor" class="medium-btn">Watercolor</a>
+  <section class="arthive-controls container" aria-label="Archive Sorting and Glossary">
+  <div class="sort-bar">
+    <label for="sort-mode" class="sort-label">SORT BY</label>
+    <select id="sort-mode" class="sort-select">
+      <option value="medium">MEDIUM</option>
+      <option value="keyword">KEYWORD</option>
+      <option value="name">NAME</option>
+    </select>
+    <div class="archive-search" role="search">
+      <label for="archive-search-input" class="sort-label">SEARCH</label>
+      <input id="archive-search-input" type="search" placeholder="Title, medium, or keyword..." aria-label="Search artworks" autocomplete="off">
+      <button type="button" id="clear-archive-search" hidden>CLEAR</button>
+    </div>
   </div>
-</div>
+
+  <nav id="medium-nav" class="sub-panel" aria-label="Medium Jump Links">
+    <a href="#med-acrylic-paint">ACRYLIC PAINT</a>
+    <a href="#med-charcoal-pencil">CHARCOAL PENCIL</a>
+    <a href="#med-colored-pencil">COLORED PENCIL</a>
+    <a href="#med-graphite-pencil">GRAPHITE PENCIL</a>
+    <a href="#med-watercolor-paint">WATERCOLOR PAINT</a>
+    <a href="#med-oil-pastel">OIL PASTEL</a>
+    <a href="#med-ink-marker">INK/MARKER</a>
+    <a href="#med-digital">DIGITAL</a>
+  </nav>
+
+  <div id="keyword-glossary" class="sub-panel" hidden>
+    <div class="glossary-header">
+      <span class="glossary-title">ENCYCLOPEDIA GLOSSARY</span>
+      <input type="search" id="glossary-filter" placeholder="Filter glossary tags or titles..." aria-label="Filter glossary tags or titles">
+      <button type="button" id="clear-keyword" hidden>CLEAR FILTER</button>
+    </div>
+    <div id="glossary-chips" class="chip-grid"></div>
+  </div>
+
+  <div id="name-index" class="sub-panel" hidden>
+    <div id="alpha-jump" class="alpha-bar" aria-label="Alphabetical Jump Links"></div>
+    <ul id="name-index-list" class="index-columns"></ul>
+  </div>
+</section>
 </main>
 
-<div class="gallery container">
-
-  <h2 class="section-heading section-heading--acrylic">Acrylic Paint</h2>
-  <div class="gallery-grid" id="acrylic">
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088525/monolithic_evolution_lofmth.png" alt="Monolithic Evolution"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087943/the_spider_and_the_moth_hpywku.png" alt="The Spider and the Moth"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087612/masterpiece_hhaxfg.png" alt="Masterpiece"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087607/it_jq6gn0.png" alt="It"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087602/mascara_a2yxtf.jpg" alt="Mascara"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770086195/anglerfish_nwtdrf.png" alt="Anglerfish"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770086162/black_sheep_dowlbh.png" alt="Black Sheep"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770086027/a_clockwork_orange_hgz9rh.png" alt="A Clockwork Orange"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1781754846/blue_eye_pmufrp.jpg" alt="Blue Eye"></div>
-  </div>
-
-  <h2 class="section-heading section-heading--charcoal">Charcoal Pencil</h2>
-  <div class="gallery-grid" id="charcoal">
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087546/frank_xagglb.png" alt="Frank"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087606/jellyfish_y1vfsd.png" alt="Jellyfish"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087731/sea_horse_ykpqug.png" alt="Sea Horse"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088326/rattlesnake_ow7c6b.png" alt="Rattlesnake"></div>
-  </div>
-
-  <h2 class="section-heading section-heading--colored"><span class="colored-letter">C</span><span class="colored-letter">o</span><span class="colored-letter">l</span><span class="colored-letter">o</span><span class="colored-letter">r</span><span class="colored-letter">e</span><span class="colored-letter">d</span> <span class="colored-letter">P</span><span class="colored-letter">e</span><span class="colored-letter">n</span><span class="colored-letter">c</span><span class="colored-letter">i</span><span class="colored-letter">l</span></h2>
-  <div class="gallery-grid" id="colored-pencil">
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770086031/apple_smoke_molhgf.png" alt="Apple Smoke"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770086094/Alice_in_wonderland_b0ege7.png" alt="Alice in Wonderland"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087570/how_unicorns_are_made_mxsqth.jpg" alt="How Unicorns Are Made"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087587/hipster_nk5x2q.png" alt="Hipster"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770168155/fear_and_loathing_ob3xir.png" alt="Fear and Loathing"></div>
-  </div>
-
-  <h2 class="section-heading section-heading--digital">Digital</h2>
-  <div class="gallery-grid" id="digital">
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770172588/wasp_djinn_oehluu.png" alt="Wasp Djinn"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770172389/catrina_2_xf7vxx.png" alt="Catrina 2"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770172349/djinni_palm_frond_rxxbvc.png" alt="Djinni Palm Frond"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770172146/195569d6-11ed-4bd1-8aca-ad8a866d85c9_t1mdvs.png" alt="Digital 4"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770168702/universe_fiafn2.png" alt="Universe"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770168687/marijuana_m7tfdg.jpg" alt="Marijuana"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770168544/smudged_eye_omvgnh.jpg" alt="Smudged Eye"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770168506/fly_shit_only_oxvary.jpg" alt="Fly Shit Only"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770168404/sacred_hand_kmtqrr.png" alt="Sacred Hand"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770168343/savory_wasp_akgkbs.png" alt="Savory Wasp"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770168295/stop_preying_2_giqtam.png" alt="Stop Preying 2"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770168258/ENTitchy_zzfjuf.png" alt="ENTitchy"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088187/wasp_girl_p4tsfd.jpg" alt="Wasp Girl"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088182/warrior_wasp_yyt8b3.png" alt="Warrior Wasp"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088132/the_devil_i40psg.png" alt="The Devil"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088115/wasp_and_roach_ik8ir9.png" alt="Wasp and Roach"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088092/wasp_and_roach_in_color_bospe9.jpg" alt="Wasp and Roach in Color"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088011/taurus_moon_f96vuz.png" alt="Taurus Moon"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088004/sylvie_w9st27.png" alt="Sylvie"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087953/two_cats_qsnp8e.png" alt="Two Cats"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087916/twister_dreams_if_riley_yxqnlc.jpg" alt="Twister Dreams if Riley"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087856/stop_preying_b7nzxc.jpg" alt="Stop Preying"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087626/mystic_wasp_mwhwvb.jpg" alt="Mystic Wasp"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087607/djinni_eyes_dauebs.png" alt="Djinni Eyes"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087600/insect_overlord_m0ynrt.jpg" alt="Insect Overlord"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087557/googol_ifjreh.jpg" alt="Googol"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087546/fly_shit_only_f6oih5.jpg" alt="Fly Shit Only"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087532/first_eye_zk3gtk.png" alt="First Eye"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1781753750/sandwasp_k6qq58.jpg" alt="Sand Wasp"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1781753764/egofish_idxc9x.png” alt=”Ego Fish"></div>
-  </div>
-  </div>
-
-  <h2 class="section-heading section-heading--ink">Ink</h2>
-  <div class="gallery-grid" id="ink">
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770172918/mycoredemption_xpghrk.jpg" alt="Mycoredemption"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770169047/Picsart_26-02-03_17-35-12-726_k27yxz.png" alt="Picsart Ink"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087728/self_awareness_sdjab4.jpg" alt="Self Awareness"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087513/eye_love_you_k8xtj4.jpg" alt="Eye Love You"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770086216/alien_language_lbvibe.jpg" alt="Alien Language"></div>
-  </div>
-
-  <h2 class="section-heading section-heading--graphite">Graphite Pencil</h2>
-  <div class="gallery-grid" id="graphite">
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088541/smushing_eye_q4fyst.png" alt="Smushing Eye"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088169/wonka_hsszoq.png" alt="Wonka"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087980/vespectra_cjjcdh.png" alt="Vespectra"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087882/toxic_hypnosis_bhudly.jpg" alt="Toxic Hypnosis"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087727/rose_m8lh9t.png" alt="Rose"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087640/orphan_phgukh.png" alt="Orphan"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087632/mogwai_yxrnc4.png" alt="Mogwai"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087569/heres_Johnny_awpwja.png" alt="Here's Johnny"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087501/eye_melt_k6kyrl.png" alt="Eye Melt"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770086372/does_he_look_like_a_bitch_llg7lk.png" alt="Does He Look Like a Bitch"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770086307/charles_Manson_btxedy.png" alt="Charles Manson"></div>
-  </div>
-
-  <h2 class="section-heading section-heading--oil">Oil Pastel</h2>
-  <div class="gallery-grid" id="oil-pastel">
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770168181/spongebob_eyqb2i.png" alt="Spongebob"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088443/poison_heizsm.png" alt="Poison"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770086055/alert_zme0zh.png" alt="Alert"></div>
-  </div>
-
-  <h2 class="section-heading section-heading--watercolor">Watercolor Paint</h2>
-  <div class="gallery-grid" id="watercolor">
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087601/fungus_is_god_xkgcft.png" alt="Fungus is God"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087598/icons_vxik3j.png" alt="Icons"></div>
-    <div class="gallery-item"><img src="https://res.cloudinary.com/dhkclqh4d/image/upload/v1770086127/balance_mvgout.jpg" alt="Balance"></div>
-  </div>
-
-</div>
+<main id="arthive-gallery" class="gallery container" aria-live="polite"></main>
 
 <br><br>
 <div class="rainbow-divider footer-divider"></div>
@@ -634,157 +592,676 @@
   </footer>
 
 <script>
-// All images array (must match the order of appearance in HTML)
-const allImages = [
-  // Acrylic
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088525/monolithic_evolution_lofmth.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087943/the_spider_and_the_moth_hpywku.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087612/masterpiece_hhaxfg.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087607/it_jq6gn0.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087602/mascara_a2yxtf.jpg",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770086195/anglerfish_nwtdrf.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770086162/black_sheep_dowlbh.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770086027/a_clockwork_orange_hgz9rh.png",
-  // Charcoal
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087546/frank_xagglb.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087606/jellyfish_y1vfsd.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087731/sea_horse_ykpqug.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088326/rattlesnake_ow7c6b.png",
-  // Colored Pencil
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770086031/apple_smoke_molhgf.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770086094/Alice_in_wonderland_b0ege7.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087570/how_unicorns_are_made_mxsqth.jpg",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087587/hipster_nk5x2q.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770168155/fear_and_loathing_ob3xir.png",
-  // Digital
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770172588/wasp_djinn_oehluu.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770172389/catrina_2_xf7vxx.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770172349/djinni_palm_frond_rxxbvc.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770172146/195569d6-11ed-4bd1-8aca-ad8a866d85c9_t1mdvs.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770168702/universe_fiafn2.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770168687/marijuana_m7tfdg.jpg",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770168544/smudged_eye_omvgnh.jpg",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770168506/fly_shit_only_oxvary.jpg",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770168404/sacred_hand_kmtqrr.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770168343/savory_wasp_akgkbs.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770168295/stop_preying_2_giqtam.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770168258/ENTitchy_zzfjuf.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088187/wasp_girl_p4tsfd.jpg",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088182/warrior_wasp_yyt8b3.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088132/the_devil_i40psg.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088115/wasp_and_roach_ik8ir9.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088092/wasp_and_roach_in_color_bospe9.jpg",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088011/taurus_moon_f96vuz.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088004/sylvie_w9st27.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087953/two_cats_qsnp8e.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087916/twister_dreams_if_riley_yxqnlc.jpg",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087856/stop_preying_b7nzxc.jpg",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087626/mystic_wasp_mwhwvb.jpg",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087607/djinni_eyes_dauebs.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087600/insect_overlord_m0ynrt.jpg",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087557/googol_ifjreh.jpg",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087546/fly_shit_only_f6oih5.jpg",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087532/first_eye_zk3gtk.png",
-  // Ink
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770172918/mycoredemption_xpghrk.jpg",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770169047/Picsart_26-02-03_17-35-12-726_k27yxz.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087728/self_awareness_sdjab4.jpg",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087513/eye_love_you_k8xtj4.jpg",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770086216/alien_language_lbvibe.jpg",
-  // Graphite
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088541/smushing_eye_q4fyst.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088169/wonka_hsszoq.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087980/vespectra_cjjcdh.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087882/toxic_hypnosis_bhudly.jpg",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087727/rose_m8lh9t.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087640/orphan_phgukh.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087632/mogwai_yxrnc4.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087569/heres_Johnny_awpwja.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087501/eye_melt_k6kyrl.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770086372/does_he_look_like_a_bitch_llg7lk.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770086307/charles_Manson_btxedy.png",
-  // Oil Pastel
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770168181/spongebob_eyqb2i.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088443/poison_heizsm.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770086055/alert_zme0zh.png",
-  // Watercolor
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087601/fungus_is_god_xkgcft.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087598/icons_vxik3j.png",
-  "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770086127/balance_mvgout.jpg"
-];
-
-function shuffle(array) {
-  for (let i = array.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [array[i], array[j]] = [array[j], array[i]];
+const MEDIUM_ORDER = ["ACRYLIC PAINT", "CHARCOAL PENCIL", "COLORED PENCIL", "GRAPHITE PENCIL", "WATERCOLOR PAINT", "OIL PASTEL", "INK/MARKER", "DIGITAL"];
+const GLOSSARY_TERMS = ["ANIMALS", "AQUATIC", "BOTANICAL", "COSMIC", "DJINN", "EYES", "FUNGI", "INSECTS", "OCCULT", "PEOPLE", "POP CULTURE", "SMOKE", "SURREAL", "TEXT & SYMBOLS", "WASPS"];
+const ARTWORKS = [
+  {
+    "title": "Monolithic Evolution",
+    "medium": "ACRYLIC PAINT",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088525/monolithic_evolution_lofmth.png",
+    "tags": [
+      "SURREAL",
+      "COSMIC"
+    ]
+  },
+  {
+    "title": "The Spider and the Moth",
+    "medium": "ACRYLIC PAINT",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087943/the_spider_and_the_moth_hpywku.png",
+    "tags": [
+      "INSECTS",
+      "ANIMALS"
+    ]
+  },
+  {
+    "title": "Masterpiece",
+    "medium": "ACRYLIC PAINT",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087612/masterpiece_hhaxfg.png",
+    "tags": [
+      "SURREAL"
+    ]
+  },
+  {
+    "title": "It",
+    "medium": "ACRYLIC PAINT",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087607/it_jq6gn0.png",
+    "tags": [
+      "POP CULTURE",
+      "PEOPLE"
+    ]
+  },
+  {
+    "title": "Mascara",
+    "medium": "ACRYLIC PAINT",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087602/mascara_a2yxtf.jpg",
+    "tags": [
+      "EYES",
+      "PEOPLE"
+    ]
+  },
+  {
+    "title": "Anglerfish",
+    "medium": "ACRYLIC PAINT",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770086195/anglerfish_nwtdrf.png",
+    "tags": [
+      "ANIMALS",
+      "AQUATIC"
+    ]
+  },
+  {
+    "title": "Black Sheep",
+    "medium": "ACRYLIC PAINT",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770086162/black_sheep_dowlbh.png",
+    "tags": [
+      "ANIMALS",
+      "SURREAL"
+    ]
+  },
+  {
+    "title": "A Clockwork Orange",
+    "medium": "ACRYLIC PAINT",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770086027/a_clockwork_orange_hgz9rh.png",
+    "tags": [
+      "POP CULTURE",
+      "EYES",
+      "PEOPLE"
+    ]
+  },
+  {
+    "title": "Blue Eye",
+    "medium": "ACRYLIC PAINT",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1781754846/blue_eye_pmufrp.jpg",
+    "tags": [
+      "EYES"
+    ]
+  },
+  {
+    "title": "Frank",
+    "medium": "CHARCOAL PENCIL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087546/frank_xagglb.png",
+    "tags": [
+      "POP CULTURE",
+      "ANIMALS"
+    ]
+  },
+  {
+    "title": "Jellyfish",
+    "medium": "CHARCOAL PENCIL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087606/jellyfish_y1vfsd.png",
+    "tags": [
+      "ANIMALS",
+      "AQUATIC"
+    ]
+  },
+  {
+    "title": "Sea Horse",
+    "medium": "CHARCOAL PENCIL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087731/sea_horse_ykpqug.png",
+    "tags": [
+      "ANIMALS",
+      "AQUATIC"
+    ]
+  },
+  {
+    "title": "Rattlesnake",
+    "medium": "CHARCOAL PENCIL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088326/rattlesnake_ow7c6b.png",
+    "tags": [
+      "ANIMALS"
+    ]
+  },
+  {
+    "title": "Apple Smoke",
+    "medium": "COLORED PENCIL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770086031/apple_smoke_molhgf.png",
+    "tags": [
+      "SMOKE",
+      "BOTANICAL",
+      "SURREAL"
+    ]
+  },
+  {
+    "title": "Alice in Wonderland",
+    "medium": "COLORED PENCIL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770086094/Alice_in_wonderland_b0ege7.png",
+    "tags": [
+      "POP CULTURE",
+      "FUNGI",
+      "SMOKE"
+    ]
+  },
+  {
+    "title": "How Unicorns Are Made",
+    "medium": "COLORED PENCIL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087570/how_unicorns_are_made_mxsqth.jpg",
+    "tags": [
+      "ANIMALS",
+      "SURREAL"
+    ]
+  },
+  {
+    "title": "Hipster",
+    "medium": "COLORED PENCIL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087587/hipster_nk5x2q.png",
+    "tags": [
+      "PEOPLE",
+      "POP CULTURE"
+    ]
+  },
+  {
+    "title": "Fear and Loathing",
+    "medium": "COLORED PENCIL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770168155/fear_and_loathing_ob3xir.png",
+    "tags": [
+      "POP CULTURE",
+      "PEOPLE",
+      "SMOKE"
+    ]
+  },
+  {
+    "title": "Wasp Djinn",
+    "medium": "DIGITAL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770172588/wasp_djinn_oehluu.png",
+    "tags": [
+      "WASPS",
+      "INSECTS",
+      "DJINN",
+      "OCCULT"
+    ]
+  },
+  {
+    "title": "Catrina 2",
+    "medium": "DIGITAL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770172389/catrina_2_xf7vxx.png",
+    "tags": [
+      "PEOPLE"
+    ]
+  },
+  {
+    "title": "Djinni Palm Frond",
+    "medium": "DIGITAL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770172349/djinni_palm_frond_rxxbvc.png",
+    "tags": [
+      "DJINN",
+      "BOTANICAL",
+      "OCCULT"
+    ]
+  },
+  {
+    "title": "Digital 4",
+    "medium": "DIGITAL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770172146/195569d6-11ed-4bd1-8aca-ad8a866d85c9_t1mdvs.png",
+    "tags": [
+      "SURREAL"
+    ]
+  },
+  {
+    "title": "Universe",
+    "medium": "DIGITAL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770168702/universe_fiafn2.png",
+    "tags": [
+      "COSMIC",
+      "EYES"
+    ]
+  },
+  {
+    "title": "Marijuana",
+    "medium": "DIGITAL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770168687/marijuana_m7tfdg.jpg",
+    "tags": [
+      "BOTANICAL",
+      "SMOKE"
+    ]
+  },
+  {
+    "title": "Smudged Eye",
+    "medium": "DIGITAL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770168544/smudged_eye_omvgnh.jpg",
+    "tags": [
+      "EYES",
+      "SURREAL"
+    ]
+  },
+  {
+    "title": "Fly Shit Only",
+    "medium": "DIGITAL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770168506/fly_shit_only_oxvary.jpg",
+    "tags": [
+      "INSECTS",
+      "TEXT & SYMBOLS"
+    ]
+  },
+  {
+    "title": "Sacred Hand",
+    "medium": "DIGITAL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770168404/sacred_hand_kmtqrr.png",
+    "tags": [
+      "OCCULT",
+      "EYES"
+    ]
+  },
+  {
+    "title": "Savory Wasp",
+    "medium": "DIGITAL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770168343/savory_wasp_akgkbs.png",
+    "tags": [
+      "WASPS",
+      "INSECTS"
+    ]
+  },
+  {
+    "title": "Stop Preying 2",
+    "medium": "DIGITAL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770168295/stop_preying_2_giqtam.png",
+    "tags": [
+      "INSECTS",
+      "TEXT & SYMBOLS"
+    ]
+  },
+  {
+    "title": "ENTitchy",
+    "medium": "DIGITAL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770168258/ENTitchy_zzfjuf.png",
+    "tags": [
+      "SURREAL",
+      "TEXT & SYMBOLS"
+    ]
+  },
+  {
+    "title": "Wasp Girl",
+    "medium": "DIGITAL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088187/wasp_girl_p4tsfd.jpg",
+    "tags": [
+      "WASPS",
+      "INSECTS",
+      "PEOPLE"
+    ]
+  },
+  {
+    "title": "Warrior Wasp",
+    "medium": "DIGITAL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088182/warrior_wasp_yyt8b3.png",
+    "tags": [
+      "WASPS",
+      "INSECTS"
+    ]
+  },
+  {
+    "title": "The Devil",
+    "medium": "DIGITAL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088132/the_devil_i40psg.png",
+    "tags": [
+      "OCCULT",
+      "PEOPLE"
+    ]
+  },
+  {
+    "title": "Wasp and Roach",
+    "medium": "DIGITAL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088115/wasp_and_roach_ik8ir9.png",
+    "tags": [
+      "WASPS",
+      "INSECTS"
+    ]
+  },
+  {
+    "title": "Wasp and Roach in Color",
+    "medium": "DIGITAL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088092/wasp_and_roach_in_color_bospe9.jpg",
+    "tags": [
+      "WASPS",
+      "INSECTS"
+    ]
+  },
+  {
+    "title": "Taurus Moon",
+    "medium": "DIGITAL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088011/taurus_moon_f96vuz.png",
+    "tags": [
+      "COSMIC",
+      "OCCULT"
+    ]
+  },
+  {
+    "title": "Sylvie",
+    "medium": "DIGITAL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088004/sylvie_w9st27.png",
+    "tags": [
+      "PEOPLE"
+    ]
+  },
+  {
+    "title": "Two Cats",
+    "medium": "DIGITAL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087953/two_cats_qsnp8e.png",
+    "tags": [
+      "ANIMALS"
+    ]
+  },
+  {
+    "title": "Twister Dreams if Riley",
+    "medium": "DIGITAL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087916/twister_dreams_if_riley_yxqnlc.jpg",
+    "tags": []
+  },
+  {
+    "title": "Stop Preying",
+    "medium": "DIGITAL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087856/stop_preying_b7nzxc.jpg",
+    "tags": [
+      "INSECTS",
+      "TEXT & SYMBOLS"
+    ]
+  },
+  {
+    "title": "Mystic Wasp",
+    "medium": "DIGITAL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087626/mystic_wasp_mwhwvb.jpg",
+    "tags": [
+      "WASPS",
+      "INSECTS",
+      "OCCULT"
+    ]
+  },
+  {
+    "title": "Djinni Eyes",
+    "medium": "DIGITAL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087607/djinni_eyes_dauebs.png",
+    "tags": [
+      "DJINN",
+      "EYES",
+      "OCCULT"
+    ]
+  },
+  {
+    "title": "Insect Overlord",
+    "medium": "DIGITAL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087600/insect_overlord_m0ynrt.jpg",
+    "tags": [
+      "INSECTS",
+      "WASPS",
+      "SURREAL"
+    ]
+  },
+  {
+    "title": "Googol",
+    "medium": "DIGITAL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087557/googol_ifjreh.jpg",
+    "tags": [
+      "TEXT & SYMBOLS",
+      "COSMIC"
+    ]
+  },
+  {
+    "title": "Fly Shit Only",
+    "medium": "DIGITAL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087546/fly_shit_only_f6oih5.jpg",
+    "tags": [
+      "INSECTS",
+      "TEXT & SYMBOLS"
+    ]
+  },
+  {
+    "title": "First Eye",
+    "medium": "DIGITAL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087532/first_eye_zk3gtk.png",
+    "tags": [
+      "EYES"
+    ]
+  },
+  {
+    "title": "Sand Wasp",
+    "medium": "DIGITAL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1781753750/sandwasp_k6qq58.jpg",
+    "tags": [
+      "WASPS",
+      "INSECTS"
+    ]
+  },
+  {
+    "title": "Ego Fish",
+    "medium": "DIGITAL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1781753764/egofish_idxc9x.png",
+    "tags": [
+      "ANIMALS",
+      "AQUATIC"
+    ]
+  },
+  {
+    "title": "Mycoredemption",
+    "medium": "INK/MARKER",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770172918/mycoredemption_xpghrk.jpg",
+    "tags": [
+      "FUNGI",
+      "SURREAL"
+    ]
+  },
+  {
+    "title": "Picsart Ink",
+    "medium": "INK/MARKER",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770169047/Picsart_26-02-03_17-35-12-726_k27yxz.png",
+    "tags": [
+      "SURREAL"
+    ]
+  },
+  {
+    "title": "Self Awareness",
+    "medium": "INK/MARKER",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087728/self_awareness_sdjab4.jpg",
+    "tags": [
+      "EYES",
+      "PEOPLE",
+      "SURREAL"
+    ]
+  },
+  {
+    "title": "Eye Love You",
+    "medium": "INK/MARKER",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087513/eye_love_you_k8xtj4.jpg",
+    "tags": [
+      "EYES",
+      "TEXT & SYMBOLS"
+    ]
+  },
+  {
+    "title": "Alien Language",
+    "medium": "INK/MARKER",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770086216/alien_language_lbvibe.jpg",
+    "tags": [
+      "TEXT & SYMBOLS",
+      "COSMIC"
+    ]
+  },
+  {
+    "title": "Smushing Eye",
+    "medium": "GRAPHITE PENCIL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088541/smushing_eye_q4fyst.png",
+    "tags": [
+      "EYES",
+      "SURREAL"
+    ]
+  },
+  {
+    "title": "Wonka",
+    "medium": "GRAPHITE PENCIL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088169/wonka_hsszoq.png",
+    "tags": [
+      "POP CULTURE",
+      "PEOPLE"
+    ]
+  },
+  {
+    "title": "Vespectra",
+    "medium": "GRAPHITE PENCIL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087980/vespectra_cjjcdh.png",
+    "tags": [
+      "WASPS",
+      "INSECTS",
+      "SURREAL"
+    ]
+  },
+  {
+    "title": "Toxic Hypnosis",
+    "medium": "GRAPHITE PENCIL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087882/toxic_hypnosis_bhudly.jpg",
+    "tags": [
+      "EYES",
+      "SURREAL"
+    ]
+  },
+  {
+    "title": "Rose",
+    "medium": "GRAPHITE PENCIL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087727/rose_m8lh9t.png",
+    "tags": [
+      "BOTANICAL"
+    ]
+  },
+  {
+    "title": "Orphan",
+    "medium": "GRAPHITE PENCIL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087640/orphan_phgukh.png",
+    "tags": [
+      "PEOPLE"
+    ]
+  },
+  {
+    "title": "Mogwai",
+    "medium": "GRAPHITE PENCIL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087632/mogwai_yxrnc4.png",
+    "tags": [
+      "POP CULTURE",
+      "ANIMALS"
+    ]
+  },
+  {
+    "title": "Here's Johnny",
+    "medium": "GRAPHITE PENCIL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087569/heres_Johnny_awpwja.png",
+    "tags": [
+      "POP CULTURE",
+      "PEOPLE"
+    ]
+  },
+  {
+    "title": "Eye Melt",
+    "medium": "GRAPHITE PENCIL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087501/eye_melt_k6kyrl.png",
+    "tags": [
+      "EYES",
+      "SURREAL"
+    ]
+  },
+  {
+    "title": "Does He Look Like a Bitch",
+    "medium": "GRAPHITE PENCIL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770086372/does_he_look_like_a_bitch_llg7lk.png",
+    "tags": [
+      "POP CULTURE",
+      "PEOPLE"
+    ]
+  },
+  {
+    "title": "Charles Manson",
+    "medium": "GRAPHITE PENCIL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770086307/charles_Manson_btxedy.png",
+    "tags": [
+      "PEOPLE",
+      "POP CULTURE"
+    ]
+  },
+  {
+    "title": "Spongebob",
+    "medium": "OIL PASTEL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770168181/spongebob_eyqb2i.png",
+    "tags": [
+      "POP CULTURE",
+      "AQUATIC"
+    ]
+  },
+  {
+    "title": "Poison",
+    "medium": "OIL PASTEL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770088443/poison_heizsm.png",
+    "tags": [
+      "SURREAL",
+      "TEXT & SYMBOLS"
+    ]
+  },
+  {
+    "title": "Alert",
+    "medium": "OIL PASTEL",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770086055/alert_zme0zh.png",
+    "tags": [
+      "EYES",
+      "SURREAL"
+    ]
+  },
+  {
+    "title": "Fungus is God",
+    "medium": "WATERCOLOR PAINT",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087601/fungus_is_god_xkgcft.png",
+    "tags": [
+      "FUNGI",
+      "TEXT & SYMBOLS",
+      "SURREAL"
+    ]
+  },
+  {
+    "title": "Icons",
+    "medium": "WATERCOLOR PAINT",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087598/icons_vxik3j.png",
+    "tags": [
+      "TEXT & SYMBOLS",
+      "OCCULT"
+    ]
+  },
+  {
+    "title": "Balance",
+    "medium": "WATERCOLOR PAINT",
+    "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770086127/balance_mvgout.jpg",
+    "tags": [
+      "SURREAL",
+      "TEXT & SYMBOLS"
+    ]
   }
-  return array;
-}
-
-let currentIndex = 0;
-
-function openLightbox(index) {
-  currentIndex = index;
-  document.getElementById('lightboxImg').src = allImages[index];
-  document.getElementById('lightbox').classList.add('active');
-  buildThumbs();
-  document.body.style.overflow = 'hidden';
-}
-
-function closeLightbox() {
-  document.getElementById('lightbox').classList.remove('active');
-  document.body.style.overflow = '';
-}
-
-function changeImage(direction) {
-  currentIndex = (currentIndex + direction + allImages.length) % allImages.length;
-  document.getElementById('lightboxImg').src = allImages[currentIndex];
-  buildThumbs();
-}
-
-function buildThumbs() {
-  const row = document.getElementById('thumbRow');
-  row.innerHTML = '';
-  allImages.forEach((src, i) => {
-    const img = document.createElement('img');
-    img.src = src;
-    if (i === currentIndex) img.classList.add('active');
-    img.onclick = () => {
-      currentIndex = i;
-      document.getElementById('lightboxImg').src = allImages[i];
-      buildThumbs();
-    };
-    row.appendChild(img);
-  });
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  // Shuffle images inside each section independently
-  document.querySelectorAll('.gallery-grid').forEach(grid => {
-    const items = Array.from(grid.children);
-    shuffle(items);
-    items.forEach(item => grid.appendChild(item));
-  });
-
-  // Gallery thumbnail click → open lightbox
-  document.querySelectorAll('.gallery-item').forEach(item => {
-    item.addEventListener('click', () => {
-      const src = item.querySelector('img').src;
-      const index = allImages.indexOf(src);
-      if (index !== -1) openLightbox(index);
-    });
-  });
-
-  // Keyboard navigation when lightbox is open
-  document.addEventListener('keydown', e => {
-    if (!document.getElementById('lightbox').classList.contains('active')) return;
-    if (e.key === 'ArrowLeft')  changeImage(-1);
-    if (e.key === 'ArrowRight') changeImage(1);
-    if (e.key === 'Escape')     closeLightbox();
-  });
-});
+];
+const sortSelect = document.getElementById('sort-mode');
+const mediumNav = document.getElementById('medium-nav');
+const keywordGlossary = document.getElementById('keyword-glossary');
+const glossaryChips = document.getElementById('glossary-chips');
+const glossaryFilter = document.getElementById('glossary-filter');
+const clearKeywordBtn = document.getElementById('clear-keyword');
+const nameIndex = document.getElementById('name-index');
+const alphaJump = document.getElementById('alpha-jump');
+const nameIndexList = document.getElementById('name-index-list');
+const gallery = document.getElementById('arthive-gallery');
+const archiveSearch = document.getElementById('archive-search-input');
+const clearArchiveSearch = document.getElementById('clear-archive-search');
+let activeKeyword = null;
+let visibleArtworks = [];
+let lightboxIndex = 0;
+function slugify(str) { return str.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''); }
+function artworkMatchesQuery(item, query) { const q = query.trim().toUpperCase(); return !q || item.title.toUpperCase().includes(q) || item.medium.includes(q) || item.tags.some(tag => tag.includes(q)); }
+function openLightbox(index) { if (!visibleArtworks.length) return; lightboxIndex = (index + visibleArtworks.length) % visibleArtworks.length; const item = visibleArtworks[lightboxIndex]; document.getElementById('lightboxImg').src = item.src; document.getElementById('lightboxImg').alt = item.title; document.getElementById('lightbox').classList.add('active'); document.body.style.overflow = 'hidden'; buildThumbs(); }
+function closeLightbox() { document.getElementById('lightbox').classList.remove('active'); document.body.style.overflow = ''; }
+function changeImage(direction) { openLightbox(lightboxIndex + direction); }
+function buildThumbs() { const row = document.getElementById('thumbRow'); row.innerHTML = ''; visibleArtworks.forEach((item, index) => { const thumb = document.createElement('img'); thumb.src = item.src; thumb.alt = item.title; thumb.className = index === lightboxIndex ? 'active' : ''; thumb.addEventListener('click', () => openLightbox(index)); row.appendChild(thumb); }); }
+function createCard(item, index) { const card = document.createElement('figure'); card.className = 'gallery-item'; card.tabIndex = 0; card.id = `art-${slugify(item.title)}-${index}`; card.innerHTML = `<img src="${item.src}" alt="${item.title}" loading="lazy"><figcaption class="archive-card-title">${item.title}<br><small>${item.medium}</small></figcaption>`; card.addEventListener('click', () => openLightbox(index)); card.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openLightbox(index); } }); return card; }
+function renderGrid(items, container) { const grid = document.createElement('div'); grid.className = 'gallery-grid'; items.forEach(item => { const index = visibleArtworks.length; visibleArtworks.push(item); grid.appendChild(createCard(item, index)); }); container.appendChild(grid); }
+function renderMediumView() { gallery.innerHTML = ''; visibleArtworks = []; const query = archiveSearch.value; MEDIUM_ORDER.forEach(medium => { const items = ARTWORKS.filter(item => item.medium === medium && artworkMatchesQuery(item, query)); if (!items.length) return; const section = document.createElement('section'); section.id = `med-${slugify(medium)}`; const heading = document.createElement('h2'); heading.className = 'section-heading'; heading.textContent = medium; section.appendChild(heading); renderGrid(items, section); gallery.appendChild(section); }); if (!gallery.children.length) gallery.innerHTML = '<p class="empty-state">No artworks match the current search.</p>'; }
+function renderGlossaryChips(filterText = '') { const q = filterText.trim().toUpperCase(); glossaryChips.innerHTML = ''; GLOSSARY_TERMS.forEach(term => { const count = ARTWORKS.filter(item => item.tags.includes(term)).length; if (q && !term.includes(q) && !ARTWORKS.some(item => item.tags.includes(term) && item.title.toUpperCase().includes(q))) return; const button = document.createElement('button'); button.type = 'button'; button.className = 'glossary-chip' + (activeKeyword === term ? ' active' : ''); button.textContent = `${term} (${count})`; button.addEventListener('click', () => { activeKeyword = activeKeyword === term ? null : term; clearKeywordBtn.hidden = !activeKeyword && !glossaryFilter.value.trim(); renderGlossaryChips(glossaryFilter.value); renderKeywordView(archiveSearch.value || glossaryFilter.value); }); glossaryChips.appendChild(button); }); }
+function renderKeywordView(textQuery = archiveSearch.value) { gallery.innerHTML = ''; visibleArtworks = []; const q = textQuery.trim().toUpperCase(); let filtered = ARTWORKS; if (activeKeyword) filtered = filtered.filter(item => item.tags.includes(activeKeyword)); if (q) filtered = filtered.filter(item => artworkMatchesQuery(item, q)); const heading = document.createElement('h2'); heading.className = 'section-heading'; heading.textContent = activeKeyword ? `KEYWORD: ${activeKeyword} (${filtered.length})` : q ? `SEARCH: "${textQuery.trim()}" (${filtered.length})` : `ALL ARCHIVE ENTRIES (${filtered.length})`; gallery.appendChild(heading); if (!filtered.length) { gallery.innerHTML += '<p class="empty-state">No artworks match the current filter.</p>'; return; } renderGrid(filtered, gallery); }
+function renderNameView() { gallery.innerHTML = ''; visibleArtworks = []; nameIndexList.innerHTML = ''; alphaJump.innerHTML = ''; const sorted = [...ARTWORKS].filter(item => artworkMatchesQuery(item, archiveSearch.value)).sort((a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base' })); const letters = new Set(); const grid = document.createElement('div'); grid.className = 'gallery-grid'; sorted.forEach(item => { const index = visibleArtworks.length; visibleArtworks.push(item); const letter = /^[A-Z]/i.test(item.title[0]) ? item.title[0].toUpperCase() : '#'; if (!letters.has(letter)) { letters.add(letter); } const li = document.createElement('li'); if (nameIndexList.querySelectorAll('li').length === 0 || ![...nameIndexList.children].some(existing => existing.id === `idx-${letter}`)) li.id = `idx-${letter}`; li.innerHTML = `<a href="#art-${slugify(item.title)}-${index}">${item.title}</a> <span class="index-meta">[${item.medium}]</span>`; nameIndexList.appendChild(li); grid.appendChild(createCard(item, index)); }); [...letters].forEach(letter => { const link = document.createElement('a'); link.href = `#idx-${letter}`; link.textContent = letter; alphaJump.appendChild(link); }); if (!sorted.length) gallery.innerHTML = '<p class="empty-state">No artworks match the current search.</p>'; else gallery.appendChild(grid); }
+function updateSortMode() { const mode = sortSelect.value; mediumNav.hidden = mode !== 'medium'; keywordGlossary.hidden = mode !== 'keyword'; nameIndex.hidden = mode !== 'name'; if (mode === 'medium') renderMediumView(); else if (mode === 'keyword') { renderGlossaryChips(glossaryFilter.value); renderKeywordView(archiveSearch.value || glossaryFilter.value); } else renderNameView(); }
+sortSelect.addEventListener('change', updateSortMode);
+archiveSearch.addEventListener('input', () => { clearArchiveSearch.hidden = !archiveSearch.value.trim(); updateSortMode(); });
+clearArchiveSearch.addEventListener('click', () => { archiveSearch.value = ''; clearArchiveSearch.hidden = true; updateSortMode(); archiveSearch.focus(); });
+glossaryFilter.addEventListener('input', event => { clearKeywordBtn.hidden = !activeKeyword && !event.target.value.trim(); renderGlossaryChips(event.target.value); renderKeywordView(archiveSearch.value || event.target.value); });
+clearKeywordBtn.addEventListener('click', () => { activeKeyword = null; glossaryFilter.value = ''; clearKeywordBtn.hidden = true; renderGlossaryChips(); renderKeywordView(archiveSearch.value); });
+document.addEventListener('keydown', event => { const lightbox = document.getElementById('lightbox'); if (!lightbox.classList.contains('active')) return; if (event.key === 'Escape') closeLightbox(); if (event.key === 'ArrowLeft') changeImage(-1); if (event.key === 'ArrowRight') changeImage(1); });
+updateSortMode();
 </script>
-
 <script src="shared.js"></script>
 </body>
 </html>
