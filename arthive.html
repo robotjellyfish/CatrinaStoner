@@ -291,36 +291,29 @@
     /* DYNAMIC ARCHIVE SORTING */
     .arthive-controls { margin: 0 auto 1rem; }
     .sort-bar { display: flex; align-items: center; justify-content: center; gap: 0.75rem; flex-wrap: wrap; margin: 0.75rem 0 1.2rem; }
-    .sort-label, .glossary-title { color: var(--lime-green); font-family: 'Roboto Condensed', sans-serif; font-weight: 700; letter-spacing: 0.1em; font-size: 0.85rem; }
-    .sort-select, .archive-search input, #glossary-filter { background: rgba(0,0,0,0.86); color: white; border: 1px solid var(--school-bus-yellow); padding: 0.5rem 0.7rem; font-family: 'Roboto Condensed', sans-serif; font-size: 0.85rem; }
-    .sort-select { cursor: pointer; }
-    .sort-select:focus, .archive-search input:focus, #glossary-filter:focus { outline: 2px solid var(--electric-blue); outline-offset: 2px; }
-    .archive-search { display: flex; align-items: center; gap: 0.55rem; flex: 1 1 300px; max-width: 560px; }
-    .archive-search input { min-width: 0; flex: 1; border-color: rgba(255,255,255,0.35); }
-    .archive-search button, #clear-keyword { background: var(--dark-purple); color: var(--lime-green); border: 1px solid var(--hot-pink); padding: 0.48rem 0.7rem; font-family: 'Roboto Condensed', sans-serif; cursor: pointer; white-space: nowrap; }
-    .archive-search button:hover, #clear-keyword:hover { color: var(--electric-blue); border-color: var(--electric-blue); }
-    .sub-panel { border: 1px solid rgba(255,255,255,0.22); background: rgba(10,0,25,0.78); padding: 0.9rem; margin-bottom: 1.3rem; border-radius: 8px; }
+    .sort-label, .glossary-title { color: #fff; font-family: 'Fjalla One', sans-serif; font-weight: 400; letter-spacing: 0.1em; font-size: 0.95rem; }
+    .sort-select { appearance: auto; background: #000; color: #fff; border: 2px solid var(--lime-green); border-radius: 4px; padding: 0.48rem 0.8rem; font-family: 'Fjalla One', sans-serif; font-size: 0.95rem; letter-spacing: 0.08em; cursor: pointer; }
+    .sort-select:hover, .sort-select:focus { color: var(--lime-green); background: var(--dark-purple); outline: 2px solid var(--electric-blue); outline-offset: 2px; }
+    .sort-select option { background: #000; color: #fff; font-family: 'Antonio', 'Fjalla One', sans-serif; }
+    .sub-panel { border: 2px solid rgba(198,253,0,0.55); background: rgba(35,15,65,0.88); padding: 0.9rem; margin-bottom: 1.3rem; border-radius: 6px; }
     #medium-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem 0.8rem; }
-    #medium-nav a { color: var(--lime-green); text-decoration: none; font-family: 'Roboto Condensed', sans-serif; font-size: 0.82rem; letter-spacing: 0.07em; padding: 0.25rem 0.45rem; }
-    #medium-nav a:hover { color: var(--electric-blue); text-decoration: underline; }
-    .glossary-header { display: flex; align-items: center; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 0.8rem; }
-    #glossary-filter { flex: 1 1 220px; border-color: rgba(255,255,255,0.3); }
-    .chip-grid { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .glossary-chip { background: rgba(35,15,65,0.9); color: #fff; border: 1px solid var(--hot-pink); border-radius: 999px; padding: 0.3rem 0.65rem; font-family: 'Roboto Condensed', sans-serif; font-size: 0.76rem; cursor: pointer; }
-    .glossary-chip:hover, .glossary-chip.active { background: var(--hot-pink); color: white; border-color: var(--yellow-alert); }
+    #medium-nav a, .index-columns a, .alpha-bar a { color: #fff; text-decoration: none; font-family: 'Fjalla One', sans-serif; font-size: 0.9rem; letter-spacing: 0.06em; transition: color 0.18s ease, font-size 0.18s ease, text-shadow 0.18s ease; }
+    #medium-nav a { padding: 0.28rem 0.48rem; }
+    #medium-nav a:hover, #medium-nav a:focus, #medium-nav a.active, .index-columns a:hover, .index-columns a:focus, .index-columns a.active, .alpha-bar a:hover, .alpha-bar a:focus { color: var(--lime-green); font-size: 1.1rem; text-shadow: 0 0 10px rgba(198,253,0,0.48); outline: none; }
+    .glossary-header { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 0.8rem; }
+    .chip-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; }
+    .glossary-chip { background: #000; color: #fff; border: 1px solid rgba(255,255,255,0.55); border-radius: 4px; padding: 0.36rem 0.7rem; font-family: 'Fjalla One', sans-serif; font-size: 0.86rem; letter-spacing: 0.05em; cursor: pointer; transition: color 0.18s ease, font-size 0.18s ease, border-color 0.18s ease, text-shadow 0.18s ease; }
+    .glossary-chip:hover, .glossary-chip:focus, .glossary-chip.active { background: #000; color: var(--lime-green); border-color: var(--lime-green); font-size: 1.08rem; text-shadow: 0 0 10px rgba(198,253,0,0.48); outline: none; }
     .alpha-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; padding-bottom: 0.7rem; margin-bottom: 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.22); }
-    .alpha-bar a { color: var(--electric-blue); text-decoration: none; font-weight: 700; padding: 0.15rem 0.4rem; }
-    .alpha-bar a:hover { color: var(--yellow-alert); background: rgba(0,221,255,0.12); }
+    .alpha-bar a { color: #fff; font-size: 0.86rem; padding: 0.15rem 0.4rem; }
     .index-columns { list-style: none; padding: 0; margin: 0; columns: 3 220px; column-gap: 1.4rem; text-align: left; }
     .index-columns li { break-inside: avoid; padding: 0.2rem 0; font-size: 0.86rem; }
-    .index-columns a { color: white; text-decoration: none; }
-    .index-columns a:hover { color: var(--yellow-alert); }
-    .index-meta { color: var(--lime-green); opacity: 0.78; font-size: 0.72rem; }
-    .empty-state { padding: 2rem 1rem; color: var(--yellow-alert); border: 1px dashed var(--hot-pink); }
+    .index-meta { color: #fff; opacity: 0.78; font-family: 'Antonio', sans-serif; font-size: 0.72rem; }
+    .empty-state { padding: 2rem 1rem; color: var(--lime-green); border: 1px dashed var(--hot-pink); font-family: 'Fjalla One', sans-serif; }
     .archive-card-title { position: absolute; left: 0; right: 0; bottom: 0; padding: 0.5rem 0.35rem 0.35rem; color: white; background: linear-gradient(transparent, rgba(0,0,0,0.92)); font-family: 'Roboto Condensed', sans-serif; font-size: 0.78rem; text-align: left; opacity: 0; transition: opacity 0.2s ease; }
     .gallery-item { position: relative; }
     .gallery-item:hover .archive-card-title, .gallery-item:focus .archive-card-title { opacity: 1; }
-    @media (max-width: 640px) { .archive-search { flex-basis: 100%; max-width: none; } .index-columns { columns: 2 160px; } }
+    @media (max-width: 640px) { .index-columns { columns: 2 160px; } }
 
     /* LIGHTBOX (unchanged except minor spacing) */
     .lightbox {
@@ -489,7 +482,6 @@
 <main id="page-content">
 <div class="arthive-header container">
   <img class="arthive-poison-image" src="arthive-header.png" alt="Surreal collection of creatures and objects">
-  <p class="medium-prompt">PICK YOUR POISON</p>
   <section class="arthive-controls container" aria-label="Archive Sorting and Glossary">
   <div class="sort-bar">
     <label for="sort-mode" class="sort-label">SORT BY</label>
@@ -498,14 +490,9 @@
       <option value="keyword">KEYWORD</option>
       <option value="name">NAME</option>
     </select>
-    <div class="archive-search" role="search">
-      <label for="archive-search-input" class="sort-label">SEARCH</label>
-      <input id="archive-search-input" type="search" placeholder="Title, medium, or keyword..." aria-label="Search artworks" autocomplete="off">
-      <button type="button" id="clear-archive-search" hidden>CLEAR</button>
-    </div>
   </div>
 
-  <nav id="medium-nav" class="sub-panel" aria-label="Medium Jump Links">
+  <nav id="medium-nav" class="sub-panel" aria-label="Medium Options">
     <a href="#med-acrylic-paint">ACRYLIC PAINT</a>
     <a href="#med-charcoal-pencil">CHARCOAL PENCIL</a>
     <a href="#med-colored-pencil">COLORED PENCIL</a>
@@ -518,14 +505,15 @@
 
   <div id="keyword-glossary" class="sub-panel" hidden>
     <div class="glossary-header">
-      <span class="glossary-title">ENCYCLOPEDIA GLOSSARY</span>
-      <input type="search" id="glossary-filter" placeholder="Filter glossary tags or titles..." aria-label="Filter glossary tags or titles">
-      <button type="button" id="clear-keyword" hidden>CLEAR FILTER</button>
+      <span class="glossary-title">KEYWORD GLOSSARY</span>
     </div>
     <div id="glossary-chips" class="chip-grid"></div>
   </div>
 
   <div id="name-index" class="sub-panel" hidden>
+    <div class="glossary-header">
+      <span class="glossary-title">NAME INDEX</span>
+    </div>
     <div id="alpha-jump" class="alpha-bar" aria-label="Alphabetical Jump Links"></div>
     <ul id="name-index-list" class="index-columns"></ul>
   </div>
@@ -1230,35 +1218,28 @@ const sortSelect = document.getElementById('sort-mode');
 const mediumNav = document.getElementById('medium-nav');
 const keywordGlossary = document.getElementById('keyword-glossary');
 const glossaryChips = document.getElementById('glossary-chips');
-const glossaryFilter = document.getElementById('glossary-filter');
-const clearKeywordBtn = document.getElementById('clear-keyword');
 const nameIndex = document.getElementById('name-index');
 const alphaJump = document.getElementById('alpha-jump');
 const nameIndexList = document.getElementById('name-index-list');
 const gallery = document.getElementById('arthive-gallery');
-const archiveSearch = document.getElementById('archive-search-input');
-const clearArchiveSearch = document.getElementById('clear-archive-search');
 let activeKeyword = null;
 let visibleArtworks = [];
 let lightboxIndex = 0;
 function slugify(str) { return str.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''); }
-function artworkMatchesQuery(item, query) { const q = query.trim().toUpperCase(); return !q || item.title.toUpperCase().includes(q) || item.medium.includes(q) || item.tags.some(tag => tag.includes(q)); }
 function openLightbox(index) { if (!visibleArtworks.length) return; lightboxIndex = (index + visibleArtworks.length) % visibleArtworks.length; const item = visibleArtworks[lightboxIndex]; document.getElementById('lightboxImg').src = item.src; document.getElementById('lightboxImg').alt = item.title; document.getElementById('lightbox').classList.add('active'); document.body.style.overflow = 'hidden'; buildThumbs(); }
 function closeLightbox() { document.getElementById('lightbox').classList.remove('active'); document.body.style.overflow = ''; }
 function changeImage(direction) { openLightbox(lightboxIndex + direction); }
 function buildThumbs() { const row = document.getElementById('thumbRow'); row.innerHTML = ''; visibleArtworks.forEach((item, index) => { const thumb = document.createElement('img'); thumb.src = item.src; thumb.alt = item.title; thumb.className = index === lightboxIndex ? 'active' : ''; thumb.addEventListener('click', () => openLightbox(index)); row.appendChild(thumb); }); }
 function createCard(item, index) { const card = document.createElement('figure'); card.className = 'gallery-item'; card.tabIndex = 0; card.id = `art-${slugify(item.title)}-${index}`; card.innerHTML = `<img src="${item.src}" alt="${item.title}" loading="lazy"><figcaption class="archive-card-title">${item.title}<br><small>${item.medium}</small></figcaption>`; card.addEventListener('click', () => openLightbox(index)); card.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openLightbox(index); } }); return card; }
 function renderGrid(items, container) { const grid = document.createElement('div'); grid.className = 'gallery-grid'; items.forEach(item => { const index = visibleArtworks.length; visibleArtworks.push(item); grid.appendChild(createCard(item, index)); }); container.appendChild(grid); }
-function renderMediumView() { gallery.innerHTML = ''; visibleArtworks = []; const query = archiveSearch.value; MEDIUM_ORDER.forEach(medium => { const items = ARTWORKS.filter(item => item.medium === medium && artworkMatchesQuery(item, query)); if (!items.length) return; const section = document.createElement('section'); section.id = `med-${slugify(medium)}`; const heading = document.createElement('h2'); heading.className = 'section-heading'; heading.textContent = medium; section.appendChild(heading); renderGrid(items, section); gallery.appendChild(section); }); if (!gallery.children.length) gallery.innerHTML = '<p class="empty-state">No artworks match the current search.</p>'; }
-function renderGlossaryChips(filterText = '') { const q = filterText.trim().toUpperCase(); glossaryChips.innerHTML = ''; GLOSSARY_TERMS.forEach(term => { const count = ARTWORKS.filter(item => item.tags.includes(term)).length; if (q && !term.includes(q) && !ARTWORKS.some(item => item.tags.includes(term) && item.title.toUpperCase().includes(q))) return; const button = document.createElement('button'); button.type = 'button'; button.className = 'glossary-chip' + (activeKeyword === term ? ' active' : ''); button.textContent = `${term} (${count})`; button.addEventListener('click', () => { activeKeyword = activeKeyword === term ? null : term; clearKeywordBtn.hidden = !activeKeyword && !glossaryFilter.value.trim(); renderGlossaryChips(glossaryFilter.value); renderKeywordView(archiveSearch.value || glossaryFilter.value); }); glossaryChips.appendChild(button); }); }
-function renderKeywordView(textQuery = archiveSearch.value) { gallery.innerHTML = ''; visibleArtworks = []; const q = textQuery.trim().toUpperCase(); let filtered = ARTWORKS; if (activeKeyword) filtered = filtered.filter(item => item.tags.includes(activeKeyword)); if (q) filtered = filtered.filter(item => artworkMatchesQuery(item, q)); const heading = document.createElement('h2'); heading.className = 'section-heading'; heading.textContent = activeKeyword ? `KEYWORD: ${activeKeyword} (${filtered.length})` : q ? `SEARCH: "${textQuery.trim()}" (${filtered.length})` : `ALL ARCHIVE ENTRIES (${filtered.length})`; gallery.appendChild(heading); if (!filtered.length) { gallery.innerHTML += '<p class="empty-state">No artworks match the current filter.</p>'; return; } renderGrid(filtered, gallery); }
-function renderNameView() { gallery.innerHTML = ''; visibleArtworks = []; nameIndexList.innerHTML = ''; alphaJump.innerHTML = ''; const sorted = [...ARTWORKS].filter(item => artworkMatchesQuery(item, archiveSearch.value)).sort((a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base' })); const letters = new Set(); const grid = document.createElement('div'); grid.className = 'gallery-grid'; sorted.forEach(item => { const index = visibleArtworks.length; visibleArtworks.push(item); const letter = /^[A-Z]/i.test(item.title[0]) ? item.title[0].toUpperCase() : '#'; if (!letters.has(letter)) { letters.add(letter); } const li = document.createElement('li'); if (nameIndexList.querySelectorAll('li').length === 0 || ![...nameIndexList.children].some(existing => existing.id === `idx-${letter}`)) li.id = `idx-${letter}`; li.innerHTML = `<a href="#art-${slugify(item.title)}-${index}">${item.title}</a> <span class="index-meta">[${item.medium}]</span>`; nameIndexList.appendChild(li); grid.appendChild(createCard(item, index)); }); [...letters].forEach(letter => { const link = document.createElement('a'); link.href = `#idx-${letter}`; link.textContent = letter; alphaJump.appendChild(link); }); if (!sorted.length) gallery.innerHTML = '<p class="empty-state">No artworks match the current search.</p>'; else gallery.appendChild(grid); }
-function updateSortMode() { const mode = sortSelect.value; mediumNav.hidden = mode !== 'medium'; keywordGlossary.hidden = mode !== 'keyword'; nameIndex.hidden = mode !== 'name'; if (mode === 'medium') renderMediumView(); else if (mode === 'keyword') { renderGlossaryChips(glossaryFilter.value); renderKeywordView(archiveSearch.value || glossaryFilter.value); } else renderNameView(); }
+function renderMediumView() { gallery.innerHTML = ''; visibleArtworks = []; MEDIUM_ORDER.forEach(medium => { const items = ARTWORKS.filter(item => item.medium === medium); if (!items.length) return; const section = document.createElement('section'); section.id = `med-${slugify(medium)}`; const heading = document.createElement('h2'); heading.className = 'section-heading'; heading.textContent = medium; section.appendChild(heading); renderGrid(items, section); gallery.appendChild(section); }); if (!gallery.children.length) gallery.innerHTML = '<p class="empty-state">No artworks are available.</p>'; }
+function renderGlossaryChips() { glossaryChips.innerHTML = ''; GLOSSARY_TERMS.forEach(term => { const count = ARTWORKS.filter(item => item.tags.includes(term)).length; const button = document.createElement('button'); button.type = 'button'; button.className = 'glossary-chip' + (activeKeyword === term ? ' active' : ''); button.textContent = `${term} (${count})`; button.addEventListener('click', () => { activeKeyword = activeKeyword === term ? null : term; renderGlossaryChips(); renderKeywordView(); }); glossaryChips.appendChild(button); }); }
+function renderKeywordView() { gallery.innerHTML = ''; visibleArtworks = []; let filtered = activeKeyword ? ARTWORKS.filter(item => item.tags.includes(activeKeyword)) : ARTWORKS; const heading = document.createElement('h2'); heading.className = 'section-heading'; heading.textContent = activeKeyword ? `KEYWORD: ${activeKeyword} (${filtered.length})` : `ALL ARCHIVE ENTRIES (${filtered.length})`; gallery.appendChild(heading); if (!filtered.length) { gallery.innerHTML += '<p class="empty-state">No artworks match the selected keyword.</p>'; return; } renderGrid(filtered, gallery); }
+function renderNameView() { gallery.innerHTML = ''; visibleArtworks = []; nameIndexList.innerHTML = ''; alphaJump.innerHTML = ''; const sorted = [...ARTWORKS].sort((a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base' })); const letters = new Set(); const grid = document.createElement('div'); grid.className = 'gallery-grid'; sorted.forEach(item => { const index = visibleArtworks.length; visibleArtworks.push(item); const letter = /^[A-Z]/i.test(item.title[0]) ? item.title[0].toUpperCase() : '#'; if (!letters.has(letter)) { letters.add(letter); } const li = document.createElement('li'); if (nameIndexList.querySelectorAll('li').length === 0 || ![...nameIndexList.children].some(existing => existing.id === `idx-${letter}`)) li.id = `idx-${letter}`; li.innerHTML = `<a href="#art-${slugify(item.title)}-${index}">${item.title}</a> <span class="index-meta">[${item.medium}]</span>`; nameIndexList.appendChild(li); const indexLink = li.querySelector('a'); indexLink.addEventListener('click', () => { nameIndexList.querySelectorAll('a').forEach(link => link.classList.remove('active')); indexLink.classList.add('active'); }); grid.appendChild(createCard(item, index)); }); [...letters].forEach(letter => { const link = document.createElement('a'); link.href = `#idx-${letter}`; link.textContent = letter; alphaJump.appendChild(link); }); if (!sorted.length) gallery.innerHTML = '<p class="empty-state">No artworks match the current search.</p>'; else gallery.appendChild(grid); }
+function updateSortMode() { const mode = sortSelect.value; mediumNav.hidden = mode !== 'medium'; keywordGlossary.hidden = mode !== 'keyword'; nameIndex.hidden = mode !== 'name'; if (mode === 'medium') renderMediumView(); else if (mode === 'keyword') { renderGlossaryChips(); renderKeywordView(); } else renderNameView(); }
 sortSelect.addEventListener('change', updateSortMode);
-archiveSearch.addEventListener('input', () => { clearArchiveSearch.hidden = !archiveSearch.value.trim(); updateSortMode(); });
-clearArchiveSearch.addEventListener('click', () => { archiveSearch.value = ''; clearArchiveSearch.hidden = true; updateSortMode(); archiveSearch.focus(); });
-glossaryFilter.addEventListener('input', event => { clearKeywordBtn.hidden = !activeKeyword && !event.target.value.trim(); renderGlossaryChips(event.target.value); renderKeywordView(archiveSearch.value || event.target.value); });
-clearKeywordBtn.addEventListener('click', () => { activeKeyword = null; glossaryFilter.value = ''; clearKeywordBtn.hidden = true; renderGlossaryChips(); renderKeywordView(archiveSearch.value); });
+mediumNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { mediumNav.querySelectorAll('a').forEach(item => item.classList.remove('active')); link.classList.add('active'); }));
+updateSortMode();
 document.addEventListener('keydown', event => { const lightbox = document.getElementById('lightbox'); if (!lightbox.classList.contains('active')) return; if (event.key === 'Escape') closeLightbox(); if (event.key === 'ArrowLeft') changeImage(-1); if (event.key === 'ArrowRight') changeImage(1); });
 updateSortMode();
 </script>
