@@ -322,12 +322,12 @@
     .index-columns li { break-inside: avoid; padding: 0.2rem 0; font-size: 0.86rem; }
     .index-meta { color: #fff; opacity: 0.78; font-family: 'Antonio', sans-serif; font-size: 0.72rem; }
     .empty-state { padding: 2rem 1rem; color: var(--lime-green); border: 1px dashed var(--hot-pink); font-family: 'Fjalla One', sans-serif; }
-    .archive-card-title { position: absolute; left: 0; right: 0; bottom: 0; padding: 0.5rem 0.35rem 0.35rem; color: white; background: linear-gradient(transparent, rgba(0,0,0,0.92)); font-size: 0.78rem; text-align: left; opacity: 0; transition: opacity 0.2s ease; }
-    .archive-card-name { color: var(--yellow-alert); font-family: 'Anton', sans-serif; font-weight: 400; letter-spacing: 0.02em; }
-    .archive-card-title small { color: #fff; font-family: 'Antonio', sans-serif; font-size: 0.88em; }
+    .archive-card-title { position: absolute; left: 0; right: 0; bottom: 0; padding: 0.5rem 0.35rem 0.35rem; color: white; background: linear-gradient(transparent, rgba(0,0,0,0.92)); font-family: 'Roboto Condensed', sans-serif; font-size: 0.78rem; text-align: left; opacity: 0; transition: opacity 0.2s ease; }
     .gallery-item { position: relative; }
-    .gallery-item:hover .archive-card-title, .gallery-item:focus .archive-card-title, .gallery-item.is-selected .archive-card-title { opacity: 1; }
-    .gallery-item.is-selected .archive-card-name { color: #00A6A6; }
+    .gallery-item:hover .archive-card-title, .gallery-item:focus .archive-card-title { opacity: 1; }
+    .index-columns a { color: var(--yellow-alert); font-family: 'Anton', sans-serif; font-weight: 400; letter-spacing: 0.02em; }
+    .index-columns a:hover, .index-columns a:focus, .index-columns a.active { color: #00A6A6; }
+    .index-columns .index-meta { color: #fff; font-family: 'Antonio', sans-serif; opacity: 1; }
     @media (max-width: 640px) { .index-columns { columns: 2 160px; } }
 
     /* LIGHTBOX (unchanged except minor spacing) */
@@ -1666,7 +1666,7 @@ function openLightbox(index) { if (!visibleArtworks.length) return; lightboxInde
 function closeLightbox() { document.getElementById('lightbox').classList.remove('active'); document.body.style.overflow = ''; }
 function changeImage(direction) { openLightbox(lightboxIndex + direction); }
 function buildThumbs() { const row = document.getElementById('thumbRow'); row.innerHTML = ''; visibleArtworks.forEach((item, index) => { const thumb = document.createElement('img'); thumb.src = item.src; thumb.alt = item.title; thumb.className = index === lightboxIndex ? 'active' : ''; thumb.addEventListener('click', () => openLightbox(index)); row.appendChild(thumb); }); }
-function createCard(item, index) { const card = document.createElement('figure'); card.className = 'gallery-item'; card.tabIndex = 0; card.id = `art-${slugify(item.title)}-${index}`; card.innerHTML = `<img src="${item.src}" alt="${item.title}" loading="lazy"><figcaption class="archive-card-title"><span class="archive-card-name">${item.title}</span><br><small>${item.medium}</small></figcaption>`; const selectCard = () => { document.querySelectorAll('.gallery-item.is-selected').forEach(selected => selected.classList.remove('is-selected')); card.classList.add('is-selected'); }; card.addEventListener('click', () => { selectCard(); openLightbox(index); }); card.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); selectCard(); openLightbox(index); } }); return card; }
+function createCard(item, index) { const card = document.createElement('figure'); card.className = 'gallery-item'; card.tabIndex = 0; card.id = `art-${slugify(item.title)}-${index}`; card.innerHTML = `<img src="${item.src}" alt="${item.title}" loading="lazy"><figcaption class="archive-card-title">${item.title}<br><small>${item.medium}</small></figcaption>`; card.addEventListener('click', () => openLightbox(index)); card.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openLightbox(index); } }); return card; }
 function renderGrid(items, container) { const grid = document.createElement('div'); grid.className = 'gallery-grid'; items.forEach(item => { const index = visibleArtworks.length; visibleArtworks.push(item); grid.appendChild(createCard(item, index)); }); container.appendChild(grid); }
 function shuffle(items) { for (let i = items.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [items[i], items[j]] = [items[j], items[i]]; } return items; }
 function renderNoneView() { gallery.innerHTML = ''; visibleArtworks = []; renderGrid(shuffle([...ARTWORKS]), gallery); }
