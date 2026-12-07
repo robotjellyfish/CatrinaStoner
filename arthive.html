@@ -342,7 +342,8 @@
     #medium-nav a { padding: 0.28rem 0.48rem; }
     #medium-nav a:hover, #medium-nav a:focus, #medium-nav a.active, .index-columns a:hover, .index-columns a:focus, .index-columns a.active, .alpha-bar a:hover, .alpha-bar a:focus { color: var(--lime-green); font-size: 1.1rem; text-shadow: 0 0 10px rgba(198,253,0,0.48); outline: none; }
     .glossary-header { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 0.8rem; }
-    .chip-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; }
+    .chip-grid { display: flex; flex-direction: column; align-items: center; gap: 0.45rem; }
+    .tag-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; width: 100%; }
     .glossary-chip { background: #000; color: #fff; border: 1px solid rgba(255,255,255,0.55); border-radius: 4px; padding: 0.36rem 0.7rem; font-family: 'Fjalla One', sans-serif; font-size: 0.86rem; letter-spacing: 0.05em; cursor: pointer; transition: color 0.18s ease, font-size 0.18s ease, border-color 0.18s ease, text-shadow 0.18s ease; }
     .glossary-chip:hover, .glossary-chip:focus, .glossary-chip.active { background: #000; color: var(--lime-green); border-color: var(--lime-green); font-size: 1.08rem; text-shadow: 0 0 10px rgba(198,253,0,0.48); outline: none; }
     .alpha-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; padding-bottom: 0.7rem; margin-bottom: 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.22); }
@@ -539,7 +540,7 @@
     <select id="sort-mode" class="sort-select">
       <option value="none" selected>NONE</option>
       <option value="medium">MEDIUM</option>
-      <option value="subject">SUBJECT</option>
+      <option value="subject">TAG</option>
       <option value="name">NAME</option>
     </select>
   </div>
@@ -556,7 +557,7 @@
     <a class="medium-option--graphics" href="#med-graphics">GRAPHICS</a>
   </nav>
 
-  <div id="subject-glossary" class="sub-panel" hidden>
+  <div id="subject-glossary" class="sub-panel" hidden aria-label="Tag Options">
     <div id="glossary-chips" class="chip-grid"></div>
   </div>
 
@@ -1678,7 +1679,8 @@ const ARTWORKS = [
     ]
   }
 ];
-const GLOSSARY_TERMS = [...new Set(ARTWORKS.flatMap(item => item.tags))].sort((a, b) => a.localeCompare(b));
+const TAG_MENU_ROWS = [['SURREAL', 'REALISTIC'], ['ABSTRACT', 'POP CULTURE'], ['COSMIC', 'AQUATIC', 'BOTANICAL'], ['ANIMALS', 'PEOPLE', 'SYMBOLS'], ['BRAINS', 'EYES', 'DNA'], ['DJINN', 'FUNGI', 'INSECT'], ['SMOKE', 'TIME', 'WASP', 'CRYING']];
+const TAG_LABELS = { WASP: 'WASPS' };
 const sortSelect = document.getElementById('sort-mode');
 const mediumNav = document.getElementById('medium-nav');
 const subjectGlossary = document.getElementById('subject-glossary');
@@ -1701,8 +1703,8 @@ function renderGrid(items, container) { const grid = document.createElement('div
 function shuffle(items) { for (let i = items.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [items[i], items[j]] = [items[j], items[i]]; } return items; }
 function renderNoneView() { gallery.innerHTML = ''; visibleArtworks = []; renderGrid(shuffle([...ARTWORKS]), gallery); }
 function renderMediumView() { gallery.innerHTML = ''; visibleArtworks = []; MEDIUM_ORDER.forEach(medium => { const items = ARTWORKS.filter(item => item.mediums.includes(medium)); if (!items.length) return; const section = document.createElement('section'); section.id = `med-${slugify(medium)}`; const heading = document.createElement('h2'); heading.className = `section-heading medium-heading medium-heading--${slugify(medium)}`; heading.textContent = mediumLabel(medium); section.appendChild(heading); renderGrid(items, section); gallery.appendChild(section); }); if (!gallery.children.length) gallery.innerHTML = '<p class="empty-state">No artworks are available.</p>'; }
-function renderGlossaryChips() { glossaryChips.innerHTML = ''; GLOSSARY_TERMS.forEach(term => { const count = ARTWORKS.filter(item => item.tags.includes(term)).length; const button = document.createElement('button'); button.type = 'button'; button.className = 'glossary-chip' + (activeKeyword === term ? ' active' : ''); button.textContent = `${term} (${count})`; button.addEventListener('click', () => { activeKeyword = activeKeyword === term ? null : term; renderGlossaryChips(); renderSubjectView(); }); glossaryChips.appendChild(button); }); }
-function renderSubjectView() { gallery.innerHTML = ''; visibleArtworks = []; let filtered = activeKeyword ? ARTWORKS.filter(item => item.tags.includes(activeKeyword)) : ARTWORKS; const heading = document.createElement('h2'); heading.className = 'section-heading'; heading.textContent = activeKeyword ? `SUBJECT: ${activeKeyword} (${filtered.length})` : `ALL ARCHIVE ENTRIES (${filtered.length})`; gallery.appendChild(heading); if (!filtered.length) { gallery.innerHTML += '<p class="empty-state">No artworks match the selected subject.</p>'; return; } renderGrid(filtered, gallery); }
+function renderGlossaryChips() { glossaryChips.innerHTML = ''; TAG_MENU_ROWS.forEach(rowTerms => { const row = document.createElement('div'); row.className = 'tag-row'; rowTerms.forEach(term => { const count = ARTWORKS.filter(item => item.tags.includes(term)).length; const button = document.createElement('button'); button.type = 'button'; button.className = 'glossary-chip' + (activeKeyword === term ? ' active' : ''); button.textContent = `${TAG_LABELS[term] || term} (${count})`; button.addEventListener('click', () => { activeKeyword = activeKeyword === term ? null : term; renderGlossaryChips(); renderSubjectView(); }); row.appendChild(button); }); glossaryChips.appendChild(row); }); }
+function renderSubjectView() { gallery.innerHTML = ''; visibleArtworks = []; let filtered = activeKeyword ? ARTWORKS.filter(item => item.tags.includes(activeKeyword)) : ARTWORKS; if (activeKeyword) { const heading = document.createElement('h2'); heading.className = 'section-heading'; heading.textContent = `TAG: ${TAG_LABELS[activeKeyword] || activeKeyword} (${filtered.length})`; gallery.appendChild(heading); } if (!filtered.length) { gallery.innerHTML += '<p class="empty-state">No artworks match the selected tag.</p>'; return; } renderGrid(filtered, gallery); }
 function renderNameView() { gallery.innerHTML = ''; visibleArtworks = []; nameIndexList.innerHTML = ''; const sorted = [...ARTWORKS].sort((a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base' })); const grid = document.createElement('div'); grid.className = 'gallery-grid'; sorted.forEach(item => { const index = visibleArtworks.length; visibleArtworks.push(item); const li = document.createElement('li'); li.innerHTML = `<a href="#art-${slugify(item.title)}-${index}">${item.title}</a> <span class="index-meta">[${mediumLabel(item.medium)}]</span>`; nameIndexList.appendChild(li); const indexLink = li.querySelector('a'); indexLink.addEventListener('click', () => { nameIndexList.querySelectorAll('a').forEach(link => link.classList.remove('active')); indexLink.classList.add('active'); }); grid.appendChild(createCard(item, index)); }); if (!sorted.length) gallery.innerHTML = '<p class="empty-state">No artworks match the current search.</p>'; else gallery.appendChild(grid); }
 function updateSortMode() { const mode = sortSelect.value; mediumNav.hidden = mode !== 'medium'; subjectGlossary.hidden = mode !== 'subject'; nameIndex.hidden = mode !== 'name'; if (mode === 'none') renderNoneView(); else if (mode === 'medium') renderMediumView(); else if (mode === 'subject') { renderGlossaryChips(); renderSubjectView(); } else renderNameView(); }
 sortSelect.addEventListener('change', updateSortMode);
