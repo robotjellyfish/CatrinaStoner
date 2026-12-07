@@ -303,9 +303,9 @@
     .arthive-controls { margin: 0 auto 1rem; }
     .sort-bar { display: flex; align-items: center; justify-content: flex-end; gap: 0.45rem; flex-wrap: wrap; margin: 0.45rem 0 0.8rem; }
     .sort-label, .glossary-title { color: #fff; font-family: 'Fjalla One', sans-serif; font-weight: 400; letter-spacing: 0.1em; font-size: 0.78rem; }
-    .sort-select { appearance: auto; background: #000; color: #fff; border: 2px solid var(--lime-green); border-radius: 4px; padding: 0.28rem 0.5rem; font-family: 'Fjalla One', sans-serif; font-size: 0.78rem; letter-spacing: 0.08em; cursor: pointer; }
-    .sort-select:hover, .sort-select:focus { color: var(--lime-green); background: var(--dark-purple); outline: 2px solid var(--electric-blue); outline-offset: 2px; }
-    .sort-select option { background: #000; color: #fff; font-family: 'Antonio', 'Fjalla One', sans-serif; }
+    .sort-select { appearance: auto; background: rgba(0,0,0,0.92); color: white; border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; box-shadow: 0 8px 16px rgba(0,0,0,0.6); padding: 0.28rem 0.5rem; font-family: 'Fjalla One', sans-serif; font-size: 0.78rem; letter-spacing: 0.08em; cursor: pointer; }
+    .sort-select:hover, .sort-select:focus { color: white; background: rgba(0,0,0,0.92); outline: 1px solid rgba(255,255,255,0.12); outline-offset: 2px; }
+    .sort-select option { background: rgba(0,0,0,0.92); color: white; font-family: 'Fjalla One', sans-serif; }
     .sub-panel { border: 2px solid rgba(198,253,0,0.55); background: rgba(35,15,65,0.88); padding: 0.9rem; margin-bottom: 1.3rem; border-radius: 6px; }
     .sub-panel[hidden], #medium-nav[hidden], #subject-glossary[hidden], #name-index[hidden] { display: none !important; }
     #medium-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem 0.8rem; }
@@ -524,6 +524,7 @@
     <a href="#med-oil-pastel">OIL PASTEL</a>
     <a href="#med-ink-marker">INK/MARKER</a>
     <a href="#med-digital">DIGITAL</a>
+    <a href="#med-graphics">GRAPHICS</a>
   </nav>
 
   <div id="subject-glossary" class="sub-panel" hidden>
@@ -602,7 +603,7 @@
   </footer>
 
 <script>
-const MEDIUM_ORDER = ["ACRYLIC PAINT", "CHARCOAL PENCIL", "COLORED PENCIL", "GRAPHITE PENCIL", "WATERCOLOR PAINT", "OIL PASTEL", "INK/MARKER", "DIGITAL", "DIGITAL COMPOSITION"];
+const MEDIUM_ORDER = ["ACRYLIC PAINT", "CHARCOAL PENCIL", "COLORED PENCIL", "GRAPHITE PENCIL", "WATERCOLOR PAINT", "OIL PASTEL", "INK/MARKER", "DIGITAL", "GRAPHICS"];
 const ARTWORKS = [
   {
     "title": "Monolithic Evolution",
@@ -1520,9 +1521,9 @@ const ARTWORKS = [
   },
   {
     "title": "Aunt Artica",
-    "medium": "DIGITAL COMPOSITION",
+    "medium": "GRAPHICS",
     "mediums": [
-      "DIGITAL COMPOSITION"
+      "GRAPHICS"
     ],
     "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770086063/aunt_artica_rqvmkw.jpg",
     "tags": [
@@ -1558,9 +1559,9 @@ const ARTWORKS = [
   },
   {
     "title": "Freak of Nature",
-    "medium": "DIGITAL COMPOSITION",
+    "medium": "GRAPHICS",
     "mediums": [
-      "DIGITAL COMPOSITION"
+      "GRAPHICS"
     ],
     "src": "https://res.cloudinary.com/dhkclqh4d/image/upload/v1770087531/freak_of_nature_xcjdn1.jpg",
     "tags": [
