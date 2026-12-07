@@ -322,9 +322,12 @@
     .index-columns li { break-inside: avoid; padding: 0.2rem 0; font-size: 0.86rem; }
     .index-meta { color: #fff; opacity: 0.78; font-family: 'Antonio', sans-serif; font-size: 0.72rem; }
     .empty-state { padding: 2rem 1rem; color: var(--lime-green); border: 1px dashed var(--hot-pink); font-family: 'Fjalla One', sans-serif; }
-    .archive-card-title { position: absolute; left: 0; right: 0; bottom: 0; padding: 0.5rem 0.35rem 0.35rem; color: white; background: linear-gradient(transparent, rgba(0,0,0,0.92)); font-family: 'Roboto Condensed', sans-serif; font-size: 0.78rem; text-align: left; opacity: 0; transition: opacity 0.2s ease; }
+    .archive-card-title { position: absolute; left: 0; right: 0; bottom: 0; padding: 0.5rem 0.35rem 0.35rem; color: white; background: linear-gradient(transparent, rgba(0,0,0,0.92)); font-size: 0.78rem; text-align: left; opacity: 0; transition: opacity 0.2s ease; }
+    .archive-card-name { color: var(--yellow-alert); font-family: 'Anton', sans-serif; font-weight: 400; letter-spacing: 0.02em; }
+    .archive-card-title small { color: #fff; font-family: 'Antonio', sans-serif; font-size: 0.88em; }
     .gallery-item { position: relative; }
-    .gallery-item:hover .archive-card-title, .gallery-item:focus .archive-card-title { opacity: 1; }
+    .gallery-item:hover .archive-card-title, .gallery-item:focus .archive-card-title, .gallery-item.is-selected .archive-card-title { opacity: 1; }
+    .gallery-item.is-selected .archive-card-name { color: #00A6A6; }
     @media (max-width: 640px) { .index-columns { columns: 2 160px; } }
 
     /* LIGHTBOX (unchanged except minor spacing) */
@@ -532,9 +535,8 @@
 
   <div id="name-index" class="sub-panel" hidden>
     <div class="glossary-header">
-      <span class="glossary-title">NAME INDEX</span>
+      <span class="glossary-title">INDEX</span>
     </div>
-    <div id="alpha-jump" class="alpha-bar" aria-label="Alphabetical Jump Links"></div>
     <ul id="name-index-list" class="index-columns"></ul>
   </div>
 </section>
@@ -1654,7 +1656,6 @@ const mediumNav = document.getElementById('medium-nav');
 const subjectGlossary = document.getElementById('subject-glossary');
 const glossaryChips = document.getElementById('glossary-chips');
 const nameIndex = document.getElementById('name-index');
-const alphaJump = document.getElementById('alpha-jump');
 const nameIndexList = document.getElementById('name-index-list');
 const gallery = document.getElementById('arthive-gallery');
 let activeKeyword = null;
@@ -1665,14 +1666,14 @@ function openLightbox(index) { if (!visibleArtworks.length) return; lightboxInde
 function closeLightbox() { document.getElementById('lightbox').classList.remove('active'); document.body.style.overflow = ''; }
 function changeImage(direction) { openLightbox(lightboxIndex + direction); }
 function buildThumbs() { const row = document.getElementById('thumbRow'); row.innerHTML = ''; visibleArtworks.forEach((item, index) => { const thumb = document.createElement('img'); thumb.src = item.src; thumb.alt = item.title; thumb.className = index === lightboxIndex ? 'active' : ''; thumb.addEventListener('click', () => openLightbox(index)); row.appendChild(thumb); }); }
-function createCard(item, index) { const card = document.createElement('figure'); card.className = 'gallery-item'; card.tabIndex = 0; card.id = `art-${slugify(item.title)}-${index}`; card.innerHTML = `<img src="${item.src}" alt="${item.title}" loading="lazy"><figcaption class="archive-card-title">${item.title}<br><small>${item.medium}</small></figcaption>`; card.addEventListener('click', () => openLightbox(index)); card.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openLightbox(index); } }); return card; }
+function createCard(item, index) { const card = document.createElement('figure'); card.className = 'gallery-item'; card.tabIndex = 0; card.id = `art-${slugify(item.title)}-${index}`; card.innerHTML = `<img src="${item.src}" alt="${item.title}" loading="lazy"><figcaption class="archive-card-title"><span class="archive-card-name">${item.title}</span><br><small>${item.medium}</small></figcaption>`; const selectCard = () => { document.querySelectorAll('.gallery-item.is-selected').forEach(selected => selected.classList.remove('is-selected')); card.classList.add('is-selected'); }; card.addEventListener('click', () => { selectCard(); openLightbox(index); }); card.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); selectCard(); openLightbox(index); } }); return card; }
 function renderGrid(items, container) { const grid = document.createElement('div'); grid.className = 'gallery-grid'; items.forEach(item => { const index = visibleArtworks.length; visibleArtworks.push(item); grid.appendChild(createCard(item, index)); }); container.appendChild(grid); }
 function shuffle(items) { for (let i = items.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [items[i], items[j]] = [items[j], items[i]]; } return items; }
 function renderNoneView() { gallery.innerHTML = ''; visibleArtworks = []; renderGrid(shuffle([...ARTWORKS]), gallery); }
 function renderMediumView() { gallery.innerHTML = ''; visibleArtworks = []; MEDIUM_ORDER.forEach(medium => { const items = ARTWORKS.filter(item => item.mediums.includes(medium)); if (!items.length) return; const section = document.createElement('section'); section.id = `med-${slugify(medium)}`; const heading = document.createElement('h2'); heading.className = 'section-heading'; heading.textContent = medium; section.appendChild(heading); renderGrid(items, section); gallery.appendChild(section); }); if (!gallery.children.length) gallery.innerHTML = '<p class="empty-state">No artworks are available.</p>'; }
 function renderGlossaryChips() { glossaryChips.innerHTML = ''; GLOSSARY_TERMS.forEach(term => { const count = ARTWORKS.filter(item => item.tags.includes(term)).length; const button = document.createElement('button'); button.type = 'button'; button.className = 'glossary-chip' + (activeKeyword === term ? ' active' : ''); button.textContent = `${term} (${count})`; button.addEventListener('click', () => { activeKeyword = activeKeyword === term ? null : term; renderGlossaryChips(); renderSubjectView(); }); glossaryChips.appendChild(button); }); }
 function renderSubjectView() { gallery.innerHTML = ''; visibleArtworks = []; let filtered = activeKeyword ? ARTWORKS.filter(item => item.tags.includes(activeKeyword)) : ARTWORKS; const heading = document.createElement('h2'); heading.className = 'section-heading'; heading.textContent = activeKeyword ? `SUBJECT: ${activeKeyword} (${filtered.length})` : `ALL ARCHIVE ENTRIES (${filtered.length})`; gallery.appendChild(heading); if (!filtered.length) { gallery.innerHTML += '<p class="empty-state">No artworks match the selected subject.</p>'; return; } renderGrid(filtered, gallery); }
-function renderNameView() { gallery.innerHTML = ''; visibleArtworks = []; nameIndexList.innerHTML = ''; alphaJump.innerHTML = ''; const sorted = [...ARTWORKS].sort((a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base' })); const letters = new Set(); const grid = document.createElement('div'); grid.className = 'gallery-grid'; sorted.forEach(item => { const index = visibleArtworks.length; visibleArtworks.push(item); const letter = /^[A-Z]/i.test(item.title[0]) ? item.title[0].toUpperCase() : '#'; if (!letters.has(letter)) { letters.add(letter); } const li = document.createElement('li'); if (nameIndexList.querySelectorAll('li').length === 0 || ![...nameIndexList.children].some(existing => existing.id === `idx-${letter}`)) li.id = `idx-${letter}`; li.innerHTML = `<a href="#art-${slugify(item.title)}-${index}">${item.title}</a> <span class="index-meta">[${item.medium}]</span>`; nameIndexList.appendChild(li); const indexLink = li.querySelector('a'); indexLink.addEventListener('click', () => { nameIndexList.querySelectorAll('a').forEach(link => link.classList.remove('active')); indexLink.classList.add('active'); }); grid.appendChild(createCard(item, index)); }); [...letters].forEach(letter => { const link = document.createElement('a'); link.href = `#idx-${letter}`; link.textContent = letter; alphaJump.appendChild(link); }); if (!sorted.length) gallery.innerHTML = '<p class="empty-state">No artworks match the current search.</p>'; else gallery.appendChild(grid); }
+function renderNameView() { gallery.innerHTML = ''; visibleArtworks = []; nameIndexList.innerHTML = ''; const sorted = [...ARTWORKS].sort((a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base' })); const grid = document.createElement('div'); grid.className = 'gallery-grid'; sorted.forEach(item => { const index = visibleArtworks.length; visibleArtworks.push(item); const li = document.createElement('li'); li.innerHTML = `<a href="#art-${slugify(item.title)}-${index}">${item.title}</a> <span class="index-meta">[${item.medium}]</span>`; nameIndexList.appendChild(li); const indexLink = li.querySelector('a'); indexLink.addEventListener('click', () => { nameIndexList.querySelectorAll('a').forEach(link => link.classList.remove('active')); indexLink.classList.add('active'); }); grid.appendChild(createCard(item, index)); }); if (!sorted.length) gallery.innerHTML = '<p class="empty-state">No artworks match the current search.</p>'; else gallery.appendChild(grid); }
 function updateSortMode() { const mode = sortSelect.value; mediumNav.hidden = mode !== 'medium'; subjectGlossary.hidden = mode !== 'subject'; nameIndex.hidden = mode !== 'name'; if (mode === 'none') renderNoneView(); else if (mode === 'medium') renderMediumView(); else if (mode === 'subject') { renderGlossaryChips(); renderSubjectView(); } else renderNameView(); }
 sortSelect.addEventListener('change', updateSortMode);
 mediumNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { mediumNav.querySelectorAll('a').forEach(item => item.classList.remove('active')); link.classList.add('active'); }));
