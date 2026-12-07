@@ -624,6 +624,14 @@
       .hero-intro { margin-bottom: -.1rem; }
     }
   </style>
+
+  <style id="footer-consistency">
+    .footer-divider { margin-bottom: 0 !important; }
+    .footer-divider + footer, footer { margin-top: 0 !important; }
+    footer .footer-links a,
+    footer .footer-links a:visited { color: #00A6A6 !important; }
+    footer .footer-links a + a::before { color: #00A6A6 !important; }
+  </style>
 </head>
 
 <body id="top">
@@ -684,7 +692,7 @@
     </main>
   </div>
   <div class="rainbow-divider"></div>
-  <div class="rainbow-divider"></div>
+  <div class="rainbow-divider footer-divider"></div>
   <footer>
  <div class="footer-logo-row" aria-label="Production logos">
         <a href="https://robotjellyfish.github.io/CatrinaStoner/" target="_blank" rel="noopener noreferrer" aria-label="Snake icon — Catrina Stoner">

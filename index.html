@@ -946,6 +946,14 @@
 </style>
 	<meta name="google-site-verification" content="SSo2oFozpNKCeAscXm0niMqnjK3kr2QC8s32JFNFEdc" />
   <link rel="stylesheet" href="shared-shell.css">
+
+  <style id="footer-consistency">
+    .footer-divider { margin-bottom: 0 !important; }
+    .footer-divider + footer, footer { margin-top: 0 !important; }
+    footer .footer-links a,
+    footer .footer-links a:visited { color: #00A6A6 !important; }
+    footer .footer-links a + a::before { color: #00A6A6 !important; }
+  </style>
 </head>
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-66F3QLKXBY"></script>
@@ -1144,7 +1152,7 @@ src="https://raw.githubusercontent.com/robotjellyfish/CatrinaStoner/refs/heads/m
   </main>
 
  <div class="rainbow-divider"></div>
- <div class="rainbow-divider"></div>
+ <div class="rainbow-divider footer-divider"></div>
 <footer>
  <div class="footer-logo-row" aria-label="Production logos">
         <a href="https://robotjellyfish.github.io/CatrinaStoner/" target="_blank" rel="noopener noreferrer" aria-label="Snake icon — Catrina Stoner">
