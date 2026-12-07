@@ -222,16 +222,32 @@
       padding: 0.5rem 0.75rem 0.8rem;
       background: #000;
     }
-    .medium-heading { font-family: 'Road Rage', cursive; }
+    .medium-heading {
+      color: #fff;
+      font-family: 'Road Rage', cursive;
+    }
+    .medium-heading::after {
+      background: linear-gradient(90deg, #FF00AA 0%, #FFF700 100%);
+      box-shadow: 0 0 12px rgba(255, 0, 170, 0.4), 0 0 12px rgba(255, 247, 0, 0.3);
+    }
     .medium-heading--acrylic-paint { font-family: 'Permanent Marker', cursive; }
+    #medium-nav a.medium-option--acrylic-paint { font-family: 'Permanent Marker', cursive; }
     .medium-heading--charcoal-pencil { font-family: 'Akronim', cursive; }
+    #medium-nav a.medium-option--charcoal-pencil { font-family: 'Akronim', cursive; }
     .medium-heading--colored-pencil { font-family: 'Fredericka the Great', cursive; }
+    #medium-nav a.medium-option--colored-pencil { font-family: 'Fredericka the Great', cursive; }
     .medium-heading--graphite-pencil { font-family: 'Splash', cursive; }
+    #medium-nav a.medium-option--graphite-pencil { font-family: 'Splash', cursive; }
     .medium-heading--watercolor-paint { font-family: 'Rubik Wet Paint', cursive; }
+    #medium-nav a.medium-option--watercolor-paint { font-family: 'Rubik Wet Paint', cursive; }
     .medium-heading--oil-pastel { font-family: 'Protest Revolution', cursive; }
+    #medium-nav a.medium-option--oil-pastel { font-family: 'Protest Revolution', cursive; }
     .medium-heading--ink-marker { font-family: 'Lacquer', cursive; }
+    #medium-nav a.medium-option--ink-marker { font-family: 'Lacquer', cursive; }
     .medium-heading--digital { font-family: 'Rubik Glitch', cursive; }
+    #medium-nav a.medium-option--digital { font-family: 'Rubik Glitch', cursive; }
     .medium-heading--graphics { font-family: 'Palette Mosaic', cursive; }
+    #medium-nav a.medium-option--graphics { font-family: 'Palette Mosaic', cursive; }
     .section-heading--acrylic { font-family: 'Protest Revolution', cursive; }
     .section-heading--charcoal { font-family: 'Akronim', cursive; }
     .section-heading--colored {
@@ -529,15 +545,15 @@
   </div>
 
   <nav id="medium-nav" class="sub-panel" aria-label="Medium Options">
-    <a href="#med-acrylic-paint">ACRYLIC PAINT</a>
-    <a href="#med-charcoal-pencil">CHARCOAL PENCIL</a>
-    <a href="#med-colored-pencil">COLORED PENCIL</a>
-    <a href="#med-graphite-pencil">GRAPHITE PENCIL</a>
-    <a href="#med-watercolor-paint">WATERCOLOR PAINT</a>
-    <a href="#med-oil-pastel">OIL PASTEL</a>
-    <a href="#med-ink-marker">INK/MARKER</a>
-    <a href="#med-digital">DIGITAL</a>
-    <a href="#med-graphics">GRAPHICS</a>
+    <a class="medium-option--acrylic-paint" href="#med-acrylic-paint">ACRYLIC PAINT</a>
+    <a class="medium-option--charcoal-pencil" href="#med-charcoal-pencil">CHARCOAL PENCIL</a>
+    <a class="medium-option--colored-pencil" href="#med-colored-pencil">COLORED PENCIL</a>
+    <a class="medium-option--graphite-pencil" href="#med-graphite-pencil">GRAPHITE PENCIL</a>
+    <a class="medium-option--watercolor-paint" href="#med-watercolor-paint">WATERCOLOR PAINT</a>
+    <a class="medium-option--oil-pastel" href="#med-oil-pastel">OIL PASTEL</a>
+    <a class="medium-option--ink-marker" href="#med-ink-marker">INK/MARKER</a>
+    <a class="medium-option--digital" href="#med-digital">DIGITAL</a>
+    <a class="medium-option--graphics" href="#med-graphics">GRAPHICS</a>
   </nav>
 
   <div id="subject-glossary" class="sub-panel" hidden>
