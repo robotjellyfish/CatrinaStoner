@@ -18,6 +18,7 @@
 
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Road+Rage&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Lacquer&family=Palette+Mosaic&family=Permanent+Marker&family=Rubik+Glitch&family=Splash&display=swap');
 
     :root {
       --text-main: #f0f0f5;
@@ -222,6 +223,15 @@
       background: #000;
     }
     .medium-heading { font-family: 'Road Rage', cursive; }
+    .medium-heading--acrylic-paint { font-family: 'Permanent Marker', cursive; }
+    .medium-heading--charcoal-pencil { font-family: 'Akronim', cursive; }
+    .medium-heading--colored-pencil { font-family: 'Fredericka the Great', cursive; }
+    .medium-heading--graphite-pencil { font-family: 'Splash', cursive; }
+    .medium-heading--watercolor-paint { font-family: 'Rubik Wet Paint', cursive; }
+    .medium-heading--oil-pastel { font-family: 'Protest Revolution', cursive; }
+    .medium-heading--ink-marker { font-family: 'Lacquer', cursive; }
+    .medium-heading--digital { font-family: 'Rubik Glitch', cursive; }
+    .medium-heading--graphics { font-family: 'Palette Mosaic', cursive; }
     .section-heading--acrylic { font-family: 'Protest Revolution', cursive; }
     .section-heading--charcoal { font-family: 'Akronim', cursive; }
     .section-heading--colored {
@@ -1675,7 +1685,7 @@ function createCard(item, index) { const card = document.createElement('figure')
 function renderGrid(items, container) { const grid = document.createElement('div'); grid.className = 'gallery-grid'; items.forEach(item => { const index = visibleArtworks.length; visibleArtworks.push(item); grid.appendChild(createCard(item, index)); }); container.appendChild(grid); }
 function shuffle(items) { for (let i = items.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [items[i], items[j]] = [items[j], items[i]]; } return items; }
 function renderNoneView() { gallery.innerHTML = ''; visibleArtworks = []; renderGrid(shuffle([...ARTWORKS]), gallery); }
-function renderMediumView() { gallery.innerHTML = ''; visibleArtworks = []; MEDIUM_ORDER.forEach(medium => { const items = ARTWORKS.filter(item => item.mediums.includes(medium)); if (!items.length) return; const section = document.createElement('section'); section.id = `med-${slugify(medium)}`; const heading = document.createElement('h2'); heading.className = 'section-heading medium-heading'; heading.textContent = medium; section.appendChild(heading); renderGrid(items, section); gallery.appendChild(section); }); if (!gallery.children.length) gallery.innerHTML = '<p class="empty-state">No artworks are available.</p>'; }
+function renderMediumView() { gallery.innerHTML = ''; visibleArtworks = []; MEDIUM_ORDER.forEach(medium => { const items = ARTWORKS.filter(item => item.mediums.includes(medium)); if (!items.length) return; const section = document.createElement('section'); section.id = `med-${slugify(medium)}`; const heading = document.createElement('h2'); heading.className = `section-heading medium-heading medium-heading--${slugify(medium)}`; heading.textContent = medium; section.appendChild(heading); renderGrid(items, section); gallery.appendChild(section); }); if (!gallery.children.length) gallery.innerHTML = '<p class="empty-state">No artworks are available.</p>'; }
 function renderGlossaryChips() { glossaryChips.innerHTML = ''; GLOSSARY_TERMS.forEach(term => { const count = ARTWORKS.filter(item => item.tags.includes(term)).length; const button = document.createElement('button'); button.type = 'button'; button.className = 'glossary-chip' + (activeKeyword === term ? ' active' : ''); button.textContent = `${term} (${count})`; button.addEventListener('click', () => { activeKeyword = activeKeyword === term ? null : term; renderGlossaryChips(); renderSubjectView(); }); glossaryChips.appendChild(button); }); }
 function renderSubjectView() { gallery.innerHTML = ''; visibleArtworks = []; let filtered = activeKeyword ? ARTWORKS.filter(item => item.tags.includes(activeKeyword)) : ARTWORKS; const heading = document.createElement('h2'); heading.className = 'section-heading'; heading.textContent = activeKeyword ? `SUBJECT: ${activeKeyword} (${filtered.length})` : `ALL ARCHIVE ENTRIES (${filtered.length})`; gallery.appendChild(heading); if (!filtered.length) { gallery.innerHTML += '<p class="empty-state">No artworks match the selected subject.</p>'; return; } renderGrid(filtered, gallery); }
 function renderNameView() { gallery.innerHTML = ''; visibleArtworks = []; nameIndexList.innerHTML = ''; const sorted = [...ARTWORKS].sort((a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base' })); const grid = document.createElement('div'); grid.className = 'gallery-grid'; sorted.forEach(item => { const index = visibleArtworks.length; visibleArtworks.push(item); const li = document.createElement('li'); li.innerHTML = `<a href="#art-${slugify(item.title)}-${index}">${item.title}</a> <span class="index-meta">[${item.medium}]</span>`; nameIndexList.appendChild(li); const indexLink = li.querySelector('a'); indexLink.addEventListener('click', () => { nameIndexList.querySelectorAll('a').forEach(link => link.classList.remove('active')); indexLink.classList.add('active'); }); grid.appendChild(createCard(item, index)); }); if (!sorted.length) gallery.innerHTML = '<p class="empty-state">No artworks match the current search.</p>'; else gallery.appendChild(grid); }
