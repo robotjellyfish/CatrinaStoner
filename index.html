@@ -954,6 +954,43 @@
     footer .footer-links a:visited { color: #00A6A6 !important; }
     footer .footer-links a + a::before { color: #00A6A6 !important; }
   </style>
+
+  <style id="homepage-section-heroes">
+    .homepage-section-hero {
+      position: relative;
+      left: 50%;
+      width: 100vw;
+      margin: 0 0 1.5rem;
+      transform: translateX(-50%);
+      overflow: hidden;
+      background: rgba(0,0,0,.45);
+      text-align: left;
+    }
+    .homepage-section-hero .reference-hero-top {
+      min-height: clamp(180px, 27vw, 300px);
+      display: block;
+    }
+    .homepage-section-hero .reference-hero-copy {
+      width: min(1180px, calc(100% - 2rem));
+      padding: clamp(2rem, 5vw, 4rem) 1rem;
+    }
+    .homepage-section-hero .reference-hero-title-row { display: flex; align-items: flex-end; }
+    .homepage-section-hero .reference-hero-title-row h2 {
+      margin: 0;
+      color: var(--white) !important;
+      font: 400 clamp(3.3rem, 8vw, 7rem)/.9 var(--display);
+      letter-spacing: -.045em;
+      text-shadow: var(--shadow-text);
+      text-transform: uppercase;
+    }
+    .homepage-section-hero + .rainbow-divider { margin-bottom: 1.5rem; }
+    @media (max-width: 780px) {
+      .homepage-section-hero .reference-hero-top { min-height: 170px; }
+      .homepage-section-hero .reference-hero-copy { padding: 1.5rem .35rem 2.5rem 1rem; }
+      .homepage-section-hero .reference-hero-title-row h2 { font-size: clamp(2.5rem, 12vw, 5rem); }
+      .homepage-section-hero .reference-hero-intro { font-size: clamp(.85rem, 3.2vw, 1.35rem); }
+    }
+  </style>
 </head>
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-66F3QLKXBY"></script>
@@ -1017,9 +1054,7 @@
     </section>
 
      <section id="work" class="section content-block" aria-labelledby="work-title">
-<img class="bottom-jelly-banner"
-src="https://raw.githubusercontent.com/robotjellyfish/CatrinaStoner/refs/heads/main/jellybanner.png" alt="Jellyfish banner">
-      <h2 id="work-title" class="section-heading-green" data-rainbow-heading="GALLERIES">𝗚 𝗔 𝗟 𝗟 𝗘 𝗥 𝗜 𝗘 𝗦</h2>
+<div class="reference-hero homepage-section-hero"><div class="reference-hero-top"><img class="background" src="https://raw.githubusercontent.com/robotjellyfish/CatrinaStoner/refs/heads/main/background.jpg" alt="" aria-hidden="true"><div class="reference-hero-copy"><div class="reference-hero-accent"><p class="reference-hero-intro">THE</p><div class="reference-hero-title-row"><h2 id="work-title">GALLERIES</h2></div></div></div></div></div><div class="rainbow-divider"></div>
       <div class="gallery-grid">
         <article class="gallery-item">
           <div class="gallery-heading-row"><h3 class="subheading">PHOTOGRAPHY</h3><p>ʙᴇsᴛ sʜᴏᴛs ᴄᴀᴘᴛᴜʀᴇᴅ</p></div>
@@ -1037,8 +1072,7 @@ src="https://raw.githubusercontent.com/robotjellyfish/CatrinaStoner/refs/heads/m
 
 
     <section id="journals" class="section content-block" aria-labelledby="journals-title">
-<img class="bottom-jelly-banner" src="https://raw.githubusercontent.com/robotjellyfish/CatrinaStoner/refs/heads/main/jellybanner.png" alt="Jellyfish banner">
-      <h2 id="journals-title" class="section-heading-green" data-rainbow-heading="JOURNALS">𝗝 𝗢 𝗨 𝗥 𝗡 𝗔 𝗟 𝗦</h2>
+<div class="reference-hero homepage-section-hero"><div class="reference-hero-top"><img class="background" src="https://raw.githubusercontent.com/robotjellyfish/CatrinaStoner/refs/heads/main/background.jpg" alt="" aria-hidden="true"><div class="reference-hero-copy"><div class="reference-hero-accent"><p class="reference-hero-intro">VISCERAL VERSES</p><div class="reference-hero-title-row"><h2 id="journals-title">JOURNALS</h2></div></div></div></div></div><div class="rainbow-divider"></div>
     <p class="journal-reminder"><br>A thoughtful reminder to feed your mind some mindful food for thought until your mind is full so your mind gets blown to pieces but you find some peace of mind in mindlessness...<br>Mind Blown!</p>
 <div class="rainbow-divider"></div>
 
@@ -1120,9 +1154,7 @@ src="https://raw.githubusercontent.com/robotjellyfish/CatrinaStoner/refs/heads/m
     </section>
 
     <section id="projects" class="section content-block" aria-labelledby="projects-title">
-<img class="bottom-jelly-banner"
-src="https://raw.githubusercontent.com/robotjellyfish/CatrinaStoner/refs/heads/main/jellybanner.png" alt="Jellyfish banner">
-      <h2 id="projects-title" class="section-heading-green" data-rainbow-heading="PROJECTS">𝗣 𝗥 𝗢 𝗝 𝗘 𝗖 𝗧 𝗦</h2>
+<div class="reference-hero homepage-section-hero"><div class="reference-hero-top"><img class="background" src="https://raw.githubusercontent.com/robotjellyfish/CatrinaStoner/refs/heads/main/background.jpg" alt="" aria-hidden="true"><div class="reference-hero-copy"><div class="reference-hero-accent"><p class="reference-hero-intro">CONTAMIMAGINATION</p><div class="reference-hero-title-row"><h2 id="projects-title">PROJECTS</h2></div></div></div></div></div><div class="rainbow-divider"></div>
       <section class="project-subsection project-vespa" aria-labelledby="vespa-subsection-title">
         <div id="vespa-subsection-title" class="vespa-title-text" aria-label="The Vespa Veda"><span>The</span><strong>Vespa Veda</strong></div>
         <div class="project">
