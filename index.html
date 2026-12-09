@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="auto">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
@@ -1004,6 +1004,7 @@
       .project-alphabet .imaginarium-output { font-size: .9rem; }
     }
   </style>
+  <link rel="stylesheet" href="unicode.css">
 </head>
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-66F3QLKXBY"></script>
@@ -1251,13 +1252,16 @@ src="https://raw.githubusercontent.com/robotjellyfish/CatrinaStoner/refs/heads/m
 
     document.querySelectorAll('[data-rainbow-heading]').forEach((heading) => {
       const text = heading.dataset.rainbowHeading || heading.textContent.trim();
+      const graphemes = window.Intl?.Segmenter
+        ? [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text)].map(({ segment }) => segment)
+        : [...text];
       heading.textContent = '';
-      [...text].forEach((letter, index) => {
+      graphemes.forEach((grapheme, index) => {
         const span = document.createElement('span');
         span.className = 'rainbow-letter';
-        span.textContent = letter;
+        span.textContent = grapheme;
         heading.appendChild(span);
-        if (index < text.length - 1) heading.appendChild(document.createTextNode(' '));
+        if (index < graphemes.length - 1) heading.appendChild(document.createTextNode(' '));
       });
     });
 

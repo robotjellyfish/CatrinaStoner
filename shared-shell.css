@@ -216,3 +216,15 @@ footer.site-footer, footer { padding: 0; background: #000; border-top: 0; overfl
   .hero-listen button { width: 3.5rem; height: 3.5rem; }
   .hero-listen .listen-label { font-size: .78rem; }
 }
+
+/* Unicode-safe defaults: preserve directionality and provide broad glyph fallback. */
+html {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+body, button, input, textarea, select {
+  font-family: var(--body, "Noto Sans"), "Noto Sans Symbols 2", "Noto Color Emoji", "Segoe UI Symbol", "Arial Unicode MS", sans-serif;
+  unicode-bidi: plaintext;
+}
+[dir="rtl"] { direction: rtl; text-align: start; }
+[dir="ltr"] { direction: ltr; }

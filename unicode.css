@@ -1,0 +1,19 @@
+/* Unicode-safe defaults: preserve directionality and provide broad glyph fallback. */
+html {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+body, button, input, textarea, select {
+  font-family: var(--body, "Noto Sans"), "Noto Sans Symbols 2", "Noto Color Emoji", "Segoe UI Symbol", "Arial Unicode MS", sans-serif;
+  unicode-bidi: plaintext;
+}
+
+[dir="rtl"] {
+  direction: rtl;
+  text-align: start;
+}
+
+[dir="ltr"] {
+  direction: ltr;
+}
