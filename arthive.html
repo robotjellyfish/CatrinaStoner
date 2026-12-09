@@ -226,6 +226,7 @@
     .medium-heading {
       color: #fff;
       font-family: 'Road Rage', cursive;
+      text-transform: none;
     }
     .section-heading.medium-heading::after {
       background: linear-gradient(90deg, #FF00AA 0%, #FFF700 100%);
@@ -283,14 +284,14 @@
     .section-heading:nth-of-type(8) { --section-line: #FF8A3C; }
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);           /* 3 columns mobile portrait */
+      grid-template-columns: repeat(2, 1fr);           /* 2 columns mobile portrait */
       gap: 2px;                                        /* very tight spacing */
       margin-bottom: 2rem;
     }
 
     @media (min-width: 768px) {
       .gallery-grid {
-        grid-template-columns: repeat(4, 1fr);         /* 4 columns desktop */
+        grid-template-columns: repeat(3, 1fr);         /* 3 columns desktop */
       }
     }
 
