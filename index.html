@@ -955,40 +955,40 @@
     footer .footer-links a + a::before { color: #00A6A6 !important; }
   </style>
 
-  <style id="homepage-section-heroes">
-    .homepage-section-hero {
+  <style id="homepage-child-heroes">
+    .homepage-child-hero {
       position: relative;
-      left: 50%;
-      width: 100vw;
-      margin: 0 0 1.5rem;
-      transform: translateX(-50%);
       overflow: hidden;
+      margin: 0 0 1rem;
       background: rgba(0,0,0,.45);
       text-align: left;
     }
-    .homepage-section-hero .reference-hero-top {
-      min-height: clamp(180px, 27vw, 300px);
-      display: block;
-    }
-    .homepage-section-hero .reference-hero-copy {
-      width: min(1180px, calc(100% - 2rem));
-      padding: clamp(2rem, 5vw, 4rem) 1rem;
-    }
-    .homepage-section-hero .reference-hero-title-row { display: flex; align-items: flex-end; }
-    .homepage-section-hero .reference-hero-title-row h2 {
+    .homepage-child-hero .reference-hero-top { display: block; min-height: clamp(125px, 18vw, 220px); }
+    .homepage-child-hero .reference-hero-copy { width: 100%; padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem); }
+    .homepage-child-hero .reference-hero-title-row { display: flex; align-items: flex-end; }
+    .homepage-child-hero .reference-hero-title-row h3,
+    .homepage-child-hero .reference-hero-title-row h4 {
       margin: 0;
-      color: var(--white) !important;
-      font: 400 clamp(3.3rem, 8vw, 7rem)/.9 var(--display);
-      letter-spacing: -.045em;
+      color: #fff !important;
+      font: 400 clamp(2.6rem, 6vw, 5.2rem)/.9 var(--display);
+      letter-spacing: -.04em;
       text-shadow: var(--shadow-text);
       text-transform: uppercase;
     }
-    .homepage-section-hero + .rainbow-divider { margin-bottom: 1.5rem; }
+    .homepage-child-hero .reference-hero-intro { max-width: 34ch; margin-bottom: .35rem; }
+    .homepage-child-hero .child-hero-description { margin: .65rem 0 0; color: #f4edf7; font-size: clamp(.8rem, 1.5vw, 1rem); line-height: 1.2; }
+    .homepage-child-hero .child-hero-description:empty { display: none; }
+    .homepage-child-hero + .widget-box,
+    .homepage-child-hero + .preview-window { margin-top: 0; }
+    .journal-subsection > .homepage-child-hero,
+    .project-subsection > .homepage-child-hero { margin-bottom: 1rem; }
+    .homepage-child-hero .reference-hero-title-row h3 span { display: inline; }
     @media (max-width: 780px) {
-      .homepage-section-hero .reference-hero-top { min-height: 170px; }
-      .homepage-section-hero .reference-hero-copy { padding: 1.5rem .35rem 2.5rem 1rem; }
-      .homepage-section-hero .reference-hero-title-row h2 { font-size: clamp(2.5rem, 12vw, 5rem); }
-      .homepage-section-hero .reference-hero-intro { font-size: clamp(.85rem, 3.2vw, 1.35rem); }
+      .homepage-child-hero .reference-hero-top { min-height: 125px; }
+      .homepage-child-hero .reference-hero-copy { padding: 1.35rem .8rem 1.7rem; }
+      .homepage-child-hero .reference-hero-title-row h3,
+      .homepage-child-hero .reference-hero-title-row h4 { font-size: clamp(2.15rem, 10vw, 4.2rem); }
+      .homepage-child-hero .reference-hero-intro { font-size: clamp(.78rem, 3vw, 1.1rem); }
     }
   </style>
 </head>
@@ -1054,16 +1054,18 @@
     </section>
 
      <section id="work" class="section content-block" aria-labelledby="work-title">
-<div class="reference-hero homepage-section-hero"><div class="reference-hero-top"><img class="background" src="https://raw.githubusercontent.com/robotjellyfish/CatrinaStoner/refs/heads/main/background.jpg" alt="" aria-hidden="true"><div class="reference-hero-copy"><div class="reference-hero-accent"><p class="reference-hero-intro">THE</p><div class="reference-hero-title-row"><h2 id="work-title">GALLERIES</h2></div></div></div></div></div><div class="rainbow-divider"></div>
+<img class="bottom-jelly-banner"
+src="https://raw.githubusercontent.com/robotjellyfish/CatrinaStoner/refs/heads/main/jellybanner.png" alt="Jellyfish banner">
+      <h2 id="work-title" class="section-heading-green" data-rainbow-heading="GALLERIES">𝗚 𝗔 𝗟 𝗟 𝗘 𝗥 𝗜 𝗘 𝗦</h2>
       <div class="gallery-grid">
         <article class="gallery-item">
-          <div class="gallery-heading-row"><h3 class="subheading">PHOTOGRAPHY</h3><p>ʙᴇsᴛ sʜᴏᴛs ᴄᴀᴘᴛᴜʀᴇᴅ</p></div>
+          <div class="reference-hero homepage-child-hero"><div class="reference-hero-top"><img class="background" src="https://raw.githubusercontent.com/robotjellyfish/CatrinaStoner/refs/heads/main/background.jpg" alt="" aria-hidden="true"><div class="reference-hero-copy"><div class="reference-hero-accent"><p class="reference-hero-intro">BEST SHOTS CAPTURED</p><div class="reference-hero-title-row"><h3>PHOTOGRAPHY</h3></div></div></div></div></div>
           <div class="widget-box"><script src="https://elfsightcdn.com/platform.js" async></script><div class="elfsight-app-78a8a880-e0e6-44de-93f8-a3da8153a05e" data-elfsight-app-lazy></div></div>
          <a class="gallery-link" href="https://photos.app.goo.gl/pp1PdFq5dbE7Q2XaA" target="_blank" rel="noopener">𝗩𝗜𝗘𝗪 𝗔𝗟𝗕𝗨𝗠⎆</a>
         </article>
 
         <article class="gallery-item">
-          <div class="gallery-heading-row"><h3 class="subheading">THE <strong>ART</strong> HIVE</h3><p>ᴀɴ ᴀʀᴄʜɪᴠᴇ ᴏғ ᴀʀᴛᴡᴏʀᴋ</p></div>
+          <div class="reference-hero homepage-child-hero"><div class="reference-hero-top"><img class="background" src="https://raw.githubusercontent.com/robotjellyfish/CatrinaStoner/refs/heads/main/background.jpg" alt="" aria-hidden="true"><div class="reference-hero-copy"><div class="reference-hero-accent"><p class="reference-hero-intro">THE</p><div class="reference-hero-title-row"><h3>ART HIVE</h3></div><p class="child-hero-description">ᴀɴ ᴀʀᴄʜɪᴠᴇ ᴏғ ᴀʀᴛᴡᴏʀᴋ</p></div></div></div></div>
           <div class="widget-box"><script src="https://elfsightcdn.com/platform.js" async></script><div class="elfsight-app-b65e4ec4-6dc9-461d-ac58-723bf83e516f" data-elfsight-app-lazy></div></div>
           <a class="gallery-link" href="https://robotjellyfish.github.io/CatrinaStoner/arthive.html" target="_blank" rel="noopener">𝗘𝗡𝗧𝗘𝗥 𝗧𝗛𝗘 𝗔𝗥𝗧𝗛𝗜𝗩𝗘⎆</a>
         </article>
@@ -1072,13 +1074,14 @@
 
 
     <section id="journals" class="section content-block" aria-labelledby="journals-title">
-<div class="reference-hero homepage-section-hero"><div class="reference-hero-top"><img class="background" src="https://raw.githubusercontent.com/robotjellyfish/CatrinaStoner/refs/heads/main/background.jpg" alt="" aria-hidden="true"><div class="reference-hero-copy"><div class="reference-hero-accent"><p class="reference-hero-intro">VISCERAL VERSES</p><div class="reference-hero-title-row"><h2 id="journals-title">JOURNALS</h2></div></div></div></div></div><div class="rainbow-divider"></div>
+<img class="bottom-jelly-banner" src="https://raw.githubusercontent.com/robotjellyfish/CatrinaStoner/refs/heads/main/jellybanner.png" alt="Jellyfish banner">
+      <h2 id="journals-title" class="section-heading-green" data-rainbow-heading="JOURNALS">𝗝 𝗢 𝗨 𝗥 𝗡 𝗔 𝗟 𝗦</h2>
     <p class="journal-reminder"><br>A thoughtful reminder to feed your mind some mindful food for thought until your mind is full so your mind gets blown to pieces but you find some peace of mind in mindlessness...<br>Mind Blown!</p>
 <div class="rainbow-divider"></div>
 
       <section class="blog-feature" aria-labelledby="blog-feature-title">
         <div class="blog-feature-copy">
-          <p class="blog-kicker">BLOG</p>
+          <div class="reference-hero homepage-child-hero"><div class="reference-hero-top"><img class="background" src="https://raw.githubusercontent.com/robotjellyfish/CatrinaStoner/refs/heads/main/background.jpg" alt="" aria-hidden="true"><div class="reference-hero-copy"><div class="reference-hero-accent"><p class="reference-hero-intro">JOURNALS</p><div class="reference-hero-title-row"><h3>BLOG</h3></div></div></div></div></div>
 	<p>Trains of thought that got thought ALL THE WAY through, full circle, back to the first thought where the train of thought began. Only then does a thought really make sense... sometimes it</p><h3 id="blog-feature-title">...makes TOO MUCH sense...</h3>
           <div class="blog-slideshow" aria-label="Images from the blog posts">
             <img class="active" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhs6CGEaANW82gH4UnObqWnNu6Z_MtDvFZkUijWKjmf2QnTUW8evJfFG6vTw9_VRh-FKRYAEUGIR1Pi2gGXyThRMrOsfcNE4Ur3miav1No7neSZz3JAEsL2PblU_QVLpPaM8aFUb5cXBSeX8JjsuhOYKLWztCIGc6bnR78IDQThfblojcglQSQKkfGi-5A/w200-h93/4079.png" alt="Image from Recurring LSD Trips" loading="lazy">
@@ -1103,7 +1106,7 @@
 
 <div class="journal-pair">
         <section class="journal-subsection journal-brain-vomit" aria-labelledby="brain-vomit-subsection-title">
-          <div id="brain-vomit-subsection-title" class="brain-vomit-heading" aria-label="Schizophrenic Brain Vomit"><span>[Sc𝗛I႗꩜ƿᦩR℮𑫍႞∁]</span><strong>BRAIN VOMIT</strong></div>
+          <div id="brain-vomit-subsection-title" class="reference-hero homepage-child-hero" aria-label="Schizophrenic Brain Vomit"><div class="reference-hero-top"><img class="background" src="https://raw.githubusercontent.com/robotjellyfish/CatrinaStoner/refs/heads/main/background.jpg" alt="" aria-hidden="true"><div class="reference-hero-copy"><div class="reference-hero-accent"><p class="reference-hero-intro">[Sc𝗛I႗꩜ƿᦩR℮𑫍႞∁]</p><div class="reference-hero-title-row"><h3>BRAIN VOMIT</h3></div></div></div></div></div>
           <div class="preview-window brain-preview-wrap">
             <div class="brain-native-preview" aria-label="Scrollable Brain Vomit text preview">
               <div class="brain-hero">
@@ -1140,7 +1143,7 @@
 
         <section class="journal-subsection journal-poems" aria-labelledby="poems-subsection-title">
           <div class="preview-window poem-preview">
-            <div id="poems-subsection-title" class="poems-title-text">• POEMS •</div>
+            <div id="poems-subsection-title" class="reference-hero homepage-child-hero"><div class="reference-hero-top"><img class="background" src="https://raw.githubusercontent.com/robotjellyfish/CatrinaStoner/refs/heads/main/background.jpg" alt="" aria-hidden="true"><div class="reference-hero-copy"><div class="reference-hero-accent"><p class="reference-hero-intro">VISCERAL VERSES</p><div class="reference-hero-title-row"><h3>POEMS</h3></div></div></div></div></div>
             <div class="poem-title-grid" aria-label="Poem titles">
               <a class="poem-title-card poem1-title" href="https://robotjellyfish.github.io/CatrinaStoner/poems.html#:~:text=%F0%9D%97%94%20%F0%9D%97%9F%F0%9D%97%9C%F0%9D%97%A1%F0%9D%97%9A%F0%9D%97%A8%F0%9D%97%9C%F0%9D%97%A6%F0%9D%97%A7%F0%9D%97%9C%F0%9D%97%96%20%F0%9D%97%94%F0%9D%97%A7%F0%9D%97%A7%F0%9D%97%98%F0%9D%97%A0%F0%9D%97%A3%F0%9D%97%A7%20%F0%9D%97%A7%F0%9D%97%A2%20%F0%9D%97%97%F0%9D%97%98%F0%9D%97%A6%F0%9D%97%96%F0%9D%97%A5%F0%9D%97%9C%F0%9D%97%95%F0%9D%97%98%20%F0%9D%97%A0%F0%9D%97%AC%20%F0%9D%97%96%F0%9D%97%A2%F0%9D%97%9A%F0%9D%97%A1%F0%9D%97%9C%F0%9D%97%A7%F0%9D%97%9C%F0%9D%97%A9%F0%9D%97%98" target="_blank" rel="noopener">𝗔 𝗟𝗜𝗡𝗚𝗨𝗜𝗦𝗧𝗜𝗖 𝗔𝗧𝗧𝗘𝗠𝗣𝗧 𝗧𝗢 𝗗𝗘𝗦𝗖𝗥𝗜𝗕𝗘 𝗠𝗬 𝗖𝗢𝗚𝗡𝗜𝗧𝗜𝗩𝗘 [𝗦𝗘𝗟𝗙] 𝗥𝗘𝗙𝗟𝗘𝗖𝗧𝗜𝗢𝗡</a>
               <a class="poem-title-card poem2-title" href="https://robotjellyfish.github.io/CatrinaStoner/poems.html#:~:text=TRAIL%20MIX%20VENOM" target="_blank" rel="noopener">TRAIL MIX VENOM<small>FREEING A SOUL FROM CHOCOLATE &amp; SALT</small></a>
@@ -1154,9 +1157,11 @@
     </section>
 
     <section id="projects" class="section content-block" aria-labelledby="projects-title">
-<div class="reference-hero homepage-section-hero"><div class="reference-hero-top"><img class="background" src="https://raw.githubusercontent.com/robotjellyfish/CatrinaStoner/refs/heads/main/background.jpg" alt="" aria-hidden="true"><div class="reference-hero-copy"><div class="reference-hero-accent"><p class="reference-hero-intro">CONTAMIMAGINATION</p><div class="reference-hero-title-row"><h2 id="projects-title">PROJECTS</h2></div></div></div></div></div><div class="rainbow-divider"></div>
+<img class="bottom-jelly-banner"
+src="https://raw.githubusercontent.com/robotjellyfish/CatrinaStoner/refs/heads/main/jellybanner.png" alt="Jellyfish banner">
+      <h2 id="projects-title" class="section-heading-green" data-rainbow-heading="PROJECTS">𝗣 𝗥 𝗢 𝗝 𝗘 𝗖 𝗧 𝗦</h2>
       <section class="project-subsection project-vespa" aria-labelledby="vespa-subsection-title">
-        <div id="vespa-subsection-title" class="vespa-title-text" aria-label="The Vespa Veda"><span>The</span><strong>Vespa Veda</strong></div>
+        <div id="vespa-subsection-title" class="reference-hero homepage-child-hero" aria-label="The Vespa Veda"><div class="reference-hero-top"><img class="background" src="https://raw.githubusercontent.com/robotjellyfish/CatrinaStoner/refs/heads/main/background.jpg" alt="" aria-hidden="true"><div class="reference-hero-copy"><div class="reference-hero-accent"><p class="reference-hero-intro">THE</p><div class="reference-hero-title-row"><h3>VESPA VEDA</h3></div></div></div></div></div>
         <div class="project">
           <div class="project-copy"><img class="project-image" src="https://raw.githubusercontent.com/robotjellyfish/CatrinaStoner/refs/heads/main/vespa%20veda%20wasps.png" alt="Wasps from The Vespa Veda"><p>A decade of research exploring wasps and fungi as the hidden architects of religion, language, and human civilization.</p><a class="button" href="https://sites.google.com/view/thevespaveda" target="_blank" rel="noopener">𝗩𝗜𝗦𝗜𝗧 𝗦𝗜𝗧𝗘⎆</a></div>
 <div class="project-art vespa-art"><iframe title="The Vespa Veda video" src="https://www.youtube.com/embed/Rt63v9CMmpI?rel=0&amp;modestbranding=1&amp;playsinline=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
@@ -1166,7 +1171,7 @@
 <div class="rainbow-divider"></div>
 
       <section class="project-subsection project-alphabet" aria-labelledby="alphabet-subsection-title">
-        <h3 id="alphabet-subsection-title" class="subheading alphabet-heading"><span>ALPHABET</span><strong>IMAGINARIUM</strong><small>DECORATE TEXT USING UNICODE</small></h3>
+        <div id="alphabet-subsection-title" class="reference-hero homepage-child-hero" aria-label="Alphabet Imaginarium"><div class="reference-hero-top"><img class="background" src="https://raw.githubusercontent.com/robotjellyfish/CatrinaStoner/refs/heads/main/background.jpg" alt="" aria-hidden="true"><div class="reference-hero-copy"><div class="reference-hero-accent"><p class="reference-hero-intro">DECORATE TEXT USING UNICODE</p><div class="reference-hero-title-row"><h3>ALPHABET IMAGINARIUM</h3></div></div></div></div></div>
         <div class="project">
           <div class="project-copy"><p>This tool replaces letters with visually similar characters for decoration.</p><a class="button" href="https://robotjellyfish.github.io/Alphabet-Imaginarium/" target="_blank" rel="noopener">𝗩𝗜𝗦𝗜𝗧 𝗦𝗜𝗧𝗘⎆</a></div>
           <div class="project-art" aria-label="Unicode glyph scrambler preview">
