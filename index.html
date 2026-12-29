@@ -340,6 +340,13 @@ body, button, input, textarea, select {
 .nothing-section{display:grid;grid-template-columns:1fr;gap:clamp(1rem,3vw,2.5rem)}
 .nothing-section video.contamimagination-video{display:block;width:100%;height:auto;aspect-ratio:3 / 2;min-height:0;max-height:none;object-fit:cover}
 .nothing-section>div{width:100%;text-align:center}
+
+/* Art Hive background and full-height paired images */
+.arthive-section{background-image:linear-gradient(135deg,rgba(5,5,5,.78),rgba(18,5,28,.76)),url("background.jpg");background-size:cover;background-position:center;background-attachment:fixed}
+.caption-pair{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.caption-pair figure{height:100svh;min-height:520px}
+.caption-pair img{height:calc(100svh - 5.5rem);min-height:460px;object-fit:cover}
+@media(max-width:780px){.caption-pair{grid-template-columns:repeat(2,minmax(0,1fr))}.caption-pair figure{height:100svh;min-height:460px}.caption-pair img{height:calc(100svh - 5rem);min-height:400px}.caption-pair figcaption{padding:.65rem .3rem;font-size:clamp(.72rem,2.4vw,1.15rem)}}
 </style>
 </head>
 <body id="top">
@@ -399,12 +406,10 @@ body, button, input, textarea, select {
     <section class="arthive-section" aria-labelledby="arthive-title">
       <div class="arthive-shell">
         <div class="arthive-intro">
-          <p class="arthive-kicker">CATCH US LIVE</p>
           <div class="arthive-heading">
             <span class="arthive-the">The</span>
             <h2 id="arthive-title">ARTHIVE</h2>
           </div>
-          <p class="arthive-lede">A living archive of visual experiments, strange encounters, and beautiful evidence from the edge of the mind.</p>
           <a class="arthive-link" href="arthive.html">contamimagination <span aria-hidden="true">➤</span></a>
         </div>
 
@@ -413,13 +418,11 @@ body, button, input, textarea, select {
             <video autoplay muted loop playsinline preload="metadata" aria-label="Art Hive asset 6 video">
               <source src="asset6.mp4" type="video/mp4">
             </video>
-            <span class="arthive-tile-label">THE ARCHIVE IS WATCHING</span>
           </a>
           <a class="arthive-tile arthive-tile-a" href="arthive.html">
             <video autoplay muted loop playsinline preload="metadata" aria-label="Art Hive asset 7 video">
               <source src="asset7.mp4" type="video/mp4">
             </video>
-            <span class="arthive-tile-label">STOP PRAYING</span>
           </a>
           <a class="arthive-tile arthive-tile-b" href="arthive.html">
             <img src="asset8.png" alt="Art Hive asset 8 artwork" loading="lazy">
