@@ -284,6 +284,32 @@ body, button, input, textarea, select {
 .caption-pair img{display:block;width:100%;height:clamp(360px,50vw,720px);object-fit:cover}
 .caption-pair figcaption{min-height:4.5rem;padding:1rem;color:#fff;background:#050505;font:clamp(1.25rem,2.8vw,2.4rem)/1 var(--display);letter-spacing:.03em;text-align:center}
 @media(max-width:780px){.poster-hero{grid-template-columns:1fr;min-height:0}.poster-hero .hero-copy{order:1;padding-bottom:1rem}.poster-hero .hero-collage{order:2}.poster-hero .hero-headshot{height:clamp(420px,110vw,620px);min-height:0;object-position:center}.nothing-section{grid-template-columns:1fr;min-height:0;padding-block:2rem}.nothing-section video.contamimagination-video{height:clamp(300px,90vw,520px);min-height:0}.caption-pair{grid-template-columns:1fr}.caption-pair img{height:clamp(320px,90vw,560px)}}
+
+/* Art Hive rebuild inspired by the public Canva reference */
+.arthive-section{position:relative;overflow:hidden;padding:clamp(4rem,9vw,9rem) max(1rem,calc((100vw - 1180px)/2));background:radial-gradient(circle at 78% 18%,rgba(165,92,255,.24),transparent 32%),linear-gradient(135deg,#050505 0%,#12051c 52%,#050505 100%);border-top:12px solid var(--pink);border-bottom:12px solid var(--cyan)}
+.arthive-section::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 0 48%,rgba(255,11,145,.08) 48% 52%,transparent 52% 100%)}
+.arthive-shell{position:relative;z-index:1;width:min(1180px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(250px,.72fr) minmax(0,1.28fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.arthive-intro{position:relative;z-index:2}
+.arthive-kicker{margin:0 0 .8rem;color:var(--green);font:clamp(.9rem,1.8vw,1.25rem)/1 var(--display);letter-spacing:.2em;text-transform:uppercase}
+.arthive-heading{display:flex;flex-direction:column;align-items:flex-start;margin-bottom:1.5rem}
+.arthive-the{color:var(--yellow);font:clamp(2.2rem,5vw,4.8rem)/.8 var(--display);letter-spacing:.05em;transform:rotate(-5deg) translateX(.3rem)}
+.arthive-heading h2{margin:0;color:#fff;font:clamp(4.8rem,10vw,10rem)/.78 var(--display);letter-spacing:-.055em;text-shadow:7px 7px 0 var(--purple)}
+.arthive-lede{max-width:25ch;margin:0 0 2rem;color:#e7dced;font:clamp(1.05rem,2vw,1.45rem)/1.18 var(--body)}
+.arthive-link{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.15rem;color:#fff;background:var(--pink);border:3px solid var(--yellow);box-shadow:7px 7px 0 var(--purple);font:1.25rem/1 var(--display);letter-spacing:.04em;text-decoration:none;text-transform:uppercase;transition:transform .2s,background .2s}
+.arthive-link:hover,.arthive-link:focus-visible{color:#fff;background:var(--purple);transform:translate(-3px,-3px)}
+.arthive-gallery{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(92px,10vw,135px);gap:.8rem;transform:rotate(2deg)}
+.arthive-tile{position:relative;display:block;min-width:0;overflow:hidden;background:#111;border:3px solid var(--violet);box-shadow:8px 8px 0 rgba(0,0,0,.55);transition:transform .25s,border-color .25s,box-shadow .25s}
+.arthive-tile:hover,.arthive-tile:focus-visible{z-index:2;border-color:var(--yellow);box-shadow:10px 10px 0 var(--pink);transform:translateY(-6px) rotate(-2deg)}
+.arthive-tile img,.arthive-tile video{display:block;width:100%;height:100%;object-fit:cover}
+.arthive-feature{grid-column:span 4;grid-row:span 3}
+.arthive-tile-a{grid-column:span 2;grid-row:span 2}
+.arthive-tile-b{grid-column:span 2;grid-row:span 2}
+.arthive-tile-c{grid-column:span 2;grid-row:span 2}
+.arthive-tile-d{grid-column:span 2;grid-row:span 2}
+.arthive-tile-e{grid-column:span 2;grid-row:span 2}
+.arthive-tile-label{position:absolute;left:0;right:0;bottom:0;padding:.55rem .65rem;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.9));font:clamp(.8rem,1.5vw,1.15rem)/1 var(--display);letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:780px){.arthive-section{padding-block:4rem}.arthive-shell{grid-template-columns:1fr;gap:2.5rem}.arthive-intro{text-align:center}.arthive-heading{align-items:center}.arthive-lede{margin-inline:auto}.arthive-gallery{transform:none;grid-auto-rows:clamp(100px,24vw,165px);gap:.55rem}.arthive-feature{grid-column:span 4;grid-row:span 3}.arthive-tile-a,.arthive-tile-b,.arthive-tile-c,.arthive-tile-d,.arthive-tile-e{grid-column:span 2;grid-row:span 2}}
+@media(max-width:460px){.arthive-gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(130px,42vw,220px)}.arthive-feature{grid-column:span 2;grid-row:span 2}.arthive-tile-a,.arthive-tile-b,.arthive-tile-c,.arthive-tile-d,.arthive-tile-e{grid-column:span 1;grid-row:span 1}.arthive-heading h2{font-size:clamp(4.2rem,21vw,7rem)}}
 </style>
 </head>
 <body id="top">
@@ -341,14 +367,47 @@ body, button, input, textarea, select {
     </section>
 
     <section class="arthive-section" aria-labelledby="arthive-title">
-      <div class="section-title-row"><h2 id="arthive-title">THE <span>ART HIVE</span></h2><a class="poster-button" href="arthive.html">CONTAMIMAGINATION➤</a></div>
-      <div class="art-grid">
-        <a href="arthive.html" class="art-card tall"><video autoplay muted loop playsinline poster="asset10.mp4"><source src="asset10.mp4" type="video/mp4"></video><span>STOP PRAYING</span></a>
-        <a href="arthive.html" class="art-card"><video autoplay muted loop playsinline poster="asset11.mp4"><source src="asset11.mp4" type="video/mp4"></video></a>
-        <a href="arthive.html" class="art-card"><video autoplay muted loop playsinline poster="asset12.mp4"><source src="asset12.mp4" type="video/mp4"></video></a>
-        <a href="arthive.html" class="art-card wide"><img src="asset13.png" alt="Monochrome field of eyes"></a>
-        <a href="arthive.html" class="art-card"><img src="asset8.png" alt="Colorful illustrated scene"></a>
-        <a href="arthive.html" class="art-card"><video autoplay muted loop playsinline poster="asset9.mp4"><source src="asset9.mp4" type="video/mp4"></video></a>
+      <div class="arthive-shell">
+        <div class="arthive-intro">
+          <p class="arthive-kicker">CATCH US LIVE</p>
+          <div class="arthive-heading">
+            <span class="arthive-the">The</span>
+            <h2 id="arthive-title">ARTHIVE</h2>
+          </div>
+          <p class="arthive-lede">A living archive of visual experiments, strange encounters, and beautiful evidence from the edge of the mind.</p>
+          <a class="arthive-link" href="arthive.html">contamimagination <span aria-hidden="true">➤</span></a>
+        </div>
+
+        <div class="arthive-gallery" aria-label="Art Hive gallery">
+          <a class="arthive-tile arthive-feature" href="arthive.html">
+            <img src="asset13.png" alt="Monochrome field of eyes" loading="lazy">
+            <span class="arthive-tile-label">THE ARCHIVE IS WATCHING</span>
+          </a>
+          <a class="arthive-tile arthive-tile-a" href="arthive.html">
+            <video autoplay muted loop playsinline preload="metadata" aria-label="Abstract artwork video">
+              <source src="asset10.mp4" type="video/mp4">
+            </video>
+            <span class="arthive-tile-label">STOP PRAYING</span>
+          </a>
+          <a class="arthive-tile arthive-tile-b" href="arthive.html">
+            <video autoplay muted loop playsinline preload="metadata" aria-label="Experimental artwork video">
+              <source src="asset11.mp4" type="video/mp4">
+            </video>
+          </a>
+          <a class="arthive-tile arthive-tile-c" href="arthive.html">
+            <img src="asset8.png" alt="Colorful illustrated scene" loading="lazy">
+          </a>
+          <a class="arthive-tile arthive-tile-d" href="arthive.html">
+            <video autoplay muted loop playsinline preload="metadata" aria-label="Surreal artwork video">
+              <source src="asset12.mp4" type="video/mp4">
+            </video>
+          </a>
+          <a class="arthive-tile arthive-tile-e" href="arthive.html">
+            <video autoplay muted loop playsinline preload="metadata" aria-label="Moving art archive video">
+              <source src="asset9.mp4" type="video/mp4">
+            </video>
+          </a>
+        </div>
       </div>
     </section>
 
