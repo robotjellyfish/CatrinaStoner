@@ -310,6 +310,31 @@ body, button, input, textarea, select {
 .arthive-tile-label{position:absolute;left:0;right:0;bottom:0;padding:.55rem .65rem;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.9));font:clamp(.8rem,1.5vw,1.15rem)/1 var(--display);letter-spacing:.06em;text-transform:uppercase}
 @media(max-width:780px){.arthive-section{padding-block:4rem}.arthive-shell{grid-template-columns:1fr;gap:2.5rem}.arthive-intro{text-align:center}.arthive-heading{align-items:center}.arthive-lede{margin-inline:auto}.arthive-gallery{transform:none;grid-auto-rows:clamp(100px,24vw,165px);gap:.55rem}.arthive-feature{grid-column:span 4;grid-row:span 3}.arthive-tile-a,.arthive-tile-b,.arthive-tile-c,.arthive-tile-d,.arthive-tile-e,.arthive-tile-f{grid-column:span 2;grid-row:span 2}}
 @media(max-width:460px){.arthive-gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(130px,42vw,220px)}.arthive-feature{grid-column:span 2;grid-row:span 2}.arthive-tile-a,.arthive-tile-b,.arthive-tile-c,.arthive-tile-d,.arthive-tile-e,.arthive-tile-f{grid-column:span 1;grid-row:span 1}.arthive-heading h2{font-size:clamp(4.2rem,21vw,7rem)}}
+
+/* Keep Art Hive proportions on narrow screens; resize instead of stacking */
+@media(max-width:780px){
+  .arthive-section{padding:clamp(2rem,7vw,4rem) .65rem}
+  .arthive-shell{grid-template-columns:minmax(112px,.72fr) minmax(0,1.28fr);gap:clamp(.55rem,2.5vw,1.25rem)}
+  .arthive-intro{text-align:left}
+  .arthive-heading{align-items:flex-start;margin-bottom:.7rem}
+  .arthive-the{font-size:clamp(1.35rem,4.5vw,2.8rem)}
+  .arthive-heading h2{font-size:clamp(2.9rem,10vw,6rem)}
+  .arthive-kicker{font-size:clamp(.55rem,1.7vw,.85rem);letter-spacing:.1em}
+  .arthive-lede{font-size:clamp(.65rem,1.8vw,.95rem);margin-bottom:.9rem}
+  .arthive-link{padding:.55rem .65rem;border-width:2px;box-shadow:4px 4px 0 var(--purple);font-size:clamp(.62rem,1.8vw,.95rem)}
+  .arthive-gallery{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(42px,10vw,88px);gap:clamp(.25rem,1.1vw,.55rem);transform:none}
+  .arthive-feature{grid-column:span 4;grid-row:span 3}
+  .arthive-tile-a,.arthive-tile-b,.arthive-tile-c,.arthive-tile-d,.arthive-tile-e,.arthive-tile-f{grid-column:span 2;grid-row:span 2}
+  .arthive-tile{border-width:2px;box-shadow:4px 4px 0 rgba(0,0,0,.55)}
+  .arthive-tile-label{padding:.25rem;font-size:clamp(.45rem,1.25vw,.75rem)}
+}
+@media(max-width:460px){
+  .arthive-shell{grid-template-columns:minmax(92px,.72fr) minmax(0,1.28fr);gap:.4rem}
+  .arthive-gallery{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(34px,10vw,62px);gap:.25rem}
+  .arthive-heading h2{font-size:clamp(2.3rem,10vw,4.5rem)}
+  .arthive-lede{font-size:clamp(.55rem,1.8vw,.75rem)}
+  .arthive-link{font-size:clamp(.5rem,1.8vw,.75rem)}
+}
 </style>
 </head>
 <body id="top">
